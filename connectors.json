@@ -1,0 +1,271 @@
+{
+ "note": "Plugins and connectors used by the hubs. Nothing here holds a password or key: each account is connected by the user on each computer. kind: cli-plugin = install with the claude command; app-plugin = install from the Claude app plugin directory (Customize > Plugins, search the name); mcp = connector/server; builtin = comes with the Claude app.",
+ "marketplaces": [
+  {
+   "name": "claude-plugins-official",
+   "add": "claude plugin marketplace add anthropics/claude-plugins-official"
+  },
+  {
+   "name": "anthropic-agent-skills",
+   "add": "claude plugin marketplace add anthropics/skills"
+  },
+  {
+   "name": "knowledge-work-plugins",
+   "add": "claude plugin marketplace add anthropics/knowledge-work-plugins"
+  },
+  {
+   "name": "hyperframes",
+   "add": "claude plugin marketplace add heygen-com/hyperframes"
+  },
+  {
+   "name": "web-animation-skills",
+   "add": "claude plugin marketplace add iart-ai/web-animation-skills"
+  }
+ ],
+ "items": [
+  {
+   "id": "anthropic-skills",
+   "kind": "builtin",
+   "priority": "required",
+   "hubs": [
+    "research",
+    "book",
+    "finance",
+    "uiux"
+   ],
+   "what": "Word, PowerPoint, Excel, PDF and deep research (docx, pptx, xlsx, pdf, deep-research)",
+   "claude": "Built into the Claude desktop app. In Claude Code CLI only: claude plugin install document-skills@anthropic-agent-skills",
+   "codex": "Copy docx/pptx/xlsx/pdf skill folders from https://github.com/anthropics/skills/tree/main/skills into ~/.codex/skills"
+  },
+  {
+   "id": "paper-search",
+   "kind": "app-plugin",
+   "priority": "recommended",
+   "hubs": [
+    "research"
+   ],
+   "repo": "https://github.com/ykdojo/paper-search",
+   "what": "Search scientific papers",
+   "claude": "App plugin directory: Paper Search",
+   "codex": "Not available; research skills fall back to web search"
+  },
+  {
+   "id": "humanizer",
+   "kind": "app-plugin",
+   "priority": "recommended",
+   "hubs": [
+    "book",
+    "research"
+   ],
+   "repo": "https://github.com/adelaidasofia/humanizer",
+   "what": "Remove AI tone from text",
+   "claude": "App plugin directory: Humanizer",
+   "codex": "Not available; paper-writer has its own tone rules"
+  },
+  {
+   "id": "frontend-design",
+   "kind": "cli-plugin",
+   "priority": "recommended",
+   "hubs": [
+    "frontend"
+   ],
+   "what": "Official Anthropic frontend design skill",
+   "claude": "claude plugin install frontend-design@claude-plugins-official",
+   "codex": "Not available; use building-components and shadcn"
+  },
+  {
+   "id": "figma",
+   "kind": "cli-plugin",
+   "priority": "optional",
+   "hubs": [
+    "uiux",
+    "frontend"
+   ],
+   "account": "Figma",
+   "what": "Read and write Figma files",
+   "claude": "claude plugin install figma@claude-plugins-official",
+   "codex": "Not available"
+  },
+  {
+   "id": "design",
+   "kind": "app-plugin",
+   "priority": "recommended",
+   "hubs": [
+    "uiux"
+   ],
+   "repo": "https://github.com/anthropics/knowledge-work-plugins",
+   "what": "User research, design critique, design system, accessibility, UX copy, handoff",
+   "claude": "App plugin directory: Design (or claude plugin install design@knowledge-work-plugins)",
+   "codex": "Not available"
+  },
+  {
+   "id": "design-skills",
+   "kind": "app-plugin",
+   "priority": "optional",
+   "hubs": [
+    "uiux"
+   ],
+   "repo": "https://github.com/cuellarfr/design-skills",
+   "what": "Journey mapping and UX strategy",
+   "claude": "App plugin directory: Design Skills",
+   "codex": "Not available"
+  },
+  {
+   "id": "backend-design",
+   "kind": "app-plugin",
+   "priority": "recommended",
+   "hubs": [
+    "backend"
+   ],
+   "repo": "https://github.com/sheitabrk/backend-design",
+   "what": "Senior backend design discipline and reviewers",
+   "claude": "App plugin directory: Backend Design",
+   "codex": "Not available"
+  },
+  {
+   "id": "web-animation-skills",
+   "kind": "cli-plugin",
+   "priority": "optional",
+   "hubs": [
+    "frontend",
+    "motion"
+   ],
+   "what": "Web animation and micro-interactions",
+   "claude": "claude plugin install web-animation-skills@web-animation-skills",
+   "codex": "Not available"
+  },
+  {
+   "id": "hyperframes",
+   "kind": "cli-plugin",
+   "priority": "optional",
+   "hubs": [
+    "motion",
+    "film"
+   ],
+   "what": "HyperFrames video plugin (the hyperframes skills are also installed as normal skills)",
+   "claude": "claude plugin install hyperframes@hyperframes",
+   "codex": "Use the installed hyperframes skills"
+  },
+  {
+   "id": "finance",
+   "kind": "app-plugin",
+   "priority": "recommended",
+   "hubs": [
+    "finance"
+   ],
+   "repo": "https://github.com/anthropics/knowledge-work-plugins",
+   "what": "Accounting: statements, reconciliation, variance analysis",
+   "claude": "App plugin directory: Finance (or claude plugin install finance@knowledge-work-plugins)",
+   "codex": "Not available"
+  },
+  {
+   "id": "bigdata-com",
+   "kind": "cli-plugin",
+   "priority": "optional",
+   "hubs": [
+    "finance"
+   ],
+   "account": "Bigdata.com",
+   "what": "Company and market research data",
+   "claude": "claude plugin install bigdata-com@claude-plugins-official",
+   "codex": "Not available"
+  },
+  {
+   "id": "marketing",
+   "kind": "app-plugin",
+   "priority": "optional",
+   "hubs": [
+    "marketing"
+   ],
+   "repo": "https://github.com/anthropics/knowledge-work-plugins",
+   "what": "Campaign planning and marketing content",
+   "claude": "App plugin directory: Marketing (or claude plugin install marketing@knowledge-work-plugins)",
+   "codex": "Not available"
+  },
+  {
+   "id": "elevenlabs",
+   "kind": "mcp",
+   "priority": "optional",
+   "hubs": [
+    "film"
+   ],
+   "account": "ElevenLabs",
+   "what": "Voice, dubbing, music and sound effects",
+   "claude": "Claude app: Settings > Connectors > ElevenLabs",
+   "codex": "Add the ElevenLabs MCP server to ~/.codex/config.toml (see elevenlabs docs); key from the user"
+  },
+  {
+   "id": "higgsfield",
+   "kind": "mcp",
+   "priority": "optional",
+   "hubs": [
+    "film",
+    "motion"
+   ],
+   "account": "Higgsfield",
+   "what": "AI image and video generation",
+   "claude": "Claude app: Settings > Connectors > Higgsfield",
+   "codex": "Not configured"
+  },
+  {
+   "id": "kling-ai",
+   "kind": "app-plugin",
+   "priority": "optional",
+   "hubs": [
+    "film"
+   ],
+   "account": "Kling",
+   "what": "Kling video generation",
+   "claude": "App plugin directory: Kling AI",
+   "codex": "Not available"
+  },
+  {
+   "id": "earshot-engine",
+   "kind": "pip",
+   "priority": "recommended",
+   "hubs": [
+    "film",
+    "motion"
+   ],
+   "what": "Engine of the earshot skill: makes sound effects offline with code (Python 3.10+, ffmpeg optional). Without it the earshot skill cannot render.",
+   "claude": "pip install \"earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5\"   (audited commit; test: python -m earshot doctor)",
+   "codex": "pip install \"earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5\"   (same; the skill calls: python -m earshot make \"...\" -o file.wav)"
+  },
+  {
+   "id": "sfxwright-plugin",
+   "kind": "plugin",
+   "priority": "optional",
+   "hubs": [
+    "film",
+    "motion"
+   ],
+   "what": "SFXwright as a Claude Code plugin (the skill itself is already installed by install.py; the plugin adds updates). Needs ffmpeg for some steps; ComfyUI is optional.",
+   "claude": "claude plugin marketplace add m4bwav/sfxwright ; claude plugin install sfxwright@sfxwright",
+   "codex": "Not needed: install.py copies the skill folder; run its scripts with python."
+  },
+  {
+   "id": "earshot-mcp",
+   "kind": "mcp",
+   "priority": "optional",
+   "hubs": [
+    "film",
+    "motion"
+   ],
+   "what": "earshot as an MCP server/plugin (extra tools and /make commands). Not required: the CLI already works.",
+   "claude": "pip install \"earshot[mcp] @ git+https://github.com/Leonxlnx/earshot@7a7f7c5\" ; npx skills add Leonxlnx/earshot",
+   "codex": "Not needed."
+  },
+  {
+   "id": "openverse-api",
+   "kind": "web-api",
+   "priority": "recommended",
+   "hubs": [
+    "film",
+    "motion"
+   ],
+   "what": "Free sound-effect catalogue (no account, no key); used by the openverse-sfx skill, Freesound + CC0 only. Limits: 100 requests/min, 1000/day.",
+   "claude": "Nothing to install. Test: python <skills>/openverse-sfx/scripts/openverse.py search whoosh",
+   "codex": "Same."
+  }
+ ]
+}

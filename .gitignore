@@ -1,0 +1,6 @@
+incoming/
+local.json
+INSTALL_REPORT.md
+*.bak
+__pycache__/
+dist/tools/
