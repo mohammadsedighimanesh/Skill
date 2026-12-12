@@ -135,7 +135,7 @@
   },
   "app-store-screenshots": {
    "repo": "ParthJadhav/app-store-screenshots",
-   "ref": "HEAD",
+   "ref": "e889033b68f418952cc65ba897fe2b1ec63d1564",
    "path": "skills/app-store-screenshots",
    "domain": "app"
   },
@@ -147,13 +147,13 @@
   },
   "apple-hig-design": {
    "repo": "dickwu/apple-design-skill",
-   "ref": "HEAD",
+   "ref": "244c4464ceac61de5aedbf5e406fe4734bade999",
    "path": "plugin/skills/apple-design",
    "domain": "frontend"
   },
   "apple-liquid-glass": {
    "repo": "xenitV1/liquid-glass-skill",
-   "ref": "HEAD",
+   "ref": "8cf508b2e5474c80d4ad6a649186f505b8548307",
    "path": "",
    "domain": "frontend"
   },
@@ -177,7 +177,7 @@
   },
   "async-python-patterns": {
    "repo": "wshobson/agents",
-   "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+   "ref": "f5d8faa5170b377dd9d4dacf3e16a7de6c4aef0f",
    "path": "plugins/python-development/skills/async-python-patterns",
    "domain": "backend"
   },
@@ -272,7 +272,7 @@
   },
   "building-pydantic-ai-agents": {
    "repo": "pydantic/skills",
-   "ref": "HEAD",
+   "ref": "06d0f39341721a983bd6ac931e3629d2006ed70d",
    "path": "plugins/ai/skills/building-pydantic-ai-agents",
    "domain": "backend"
   },
@@ -338,49 +338,49 @@
   },
   "capacitor-app-creation": {
    "repo": "capawesome-team/skills",
-   "ref": "HEAD",
+   "ref": "02edce5e2b5ec3535941334863fe2bf536cd424f",
    "path": "skills/capacitor-app-creation",
    "domain": "app"
   },
   "capacitor-app-development": {
    "repo": "capawesome-team/skills",
-   "ref": "HEAD",
+   "ref": "02edce5e2b5ec3535941334863fe2bf536cd424f",
    "path": "skills/capacitor-app-development",
    "domain": "app"
   },
   "capacitor-app-store": {
    "repo": "Cap-go/capgo-skills",
-   "ref": "HEAD",
+   "ref": "425277d1cb93c3d1af7d8430bab84ebe958e0305",
    "path": "plugins/capacitor-deployment/skills/capacitor-app-store",
    "domain": "app"
   },
   "capacitor-expert": {
    "repo": "capawesome-team/skills",
-   "ref": "HEAD",
+   "ref": "02edce5e2b5ec3535941334863fe2bf536cd424f",
    "path": "skills/capacitor-expert",
    "domain": "app"
   },
   "capacitor-offline-first": {
    "repo": "Cap-go/capgo-skills",
-   "ref": "HEAD",
+   "ref": "425277d1cb93c3d1af7d8430bab84ebe958e0305",
    "path": "plugins/capacitor-features/skills/capacitor-offline-first",
    "domain": "app"
   },
   "capacitor-plugins": {
    "repo": "capawesome-team/skills",
-   "ref": "HEAD",
+   "ref": "02edce5e2b5ec3535941334863fe2bf536cd424f",
    "path": "skills/capacitor-plugins",
    "domain": "app"
   },
   "capacitor-react": {
    "repo": "capawesome-team/skills",
-   "ref": "HEAD",
+   "ref": "02edce5e2b5ec3535941334863fe2bf536cd424f",
    "path": "skills/capacitor-react",
    "domain": "app"
   },
   "capacitor-security": {
    "repo": "Cap-go/capgo-skills",
-   "ref": "HEAD",
+   "ref": "425277d1cb93c3d1af7d8430bab84ebe958e0305",
    "path": "plugins/capacitor-quality/skills/capacitor-security",
    "domain": "app"
   },
@@ -626,7 +626,7 @@
   },
   "core-web-vitals": {
    "repo": "addyosmani/web-quality-skills",
-   "ref": "HEAD",
+   "ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
    "path": "skills/core-web-vitals",
    "domain": "frontend"
   },
@@ -674,7 +674,7 @@
   },
   "data-quality-checker": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "e7ef57c9f1a2e1fe252db2199de94f43701fcfee",
    "path": "skills/data-quality-checker",
    "domain": "finance"
   },
@@ -710,19 +710,19 @@
   },
   "design-it": {
    "repo": "sickn33/agentic-awesome-skills",
-   "ref": "HEAD",
+   "ref": "7de30a6ffb7852ad7c4fc51a8c75cb918cef42cc",
    "path": "skills/design-it",
    "domain": "frontend"
   },
   "design-postgres-tables": {
    "repo": "timescale/pg-aiguide",
-   "ref": "HEAD",
+   "ref": "973ba41773a676669857252c3d84e650e66fcf4b",
    "path": "skills/design-postgres-tables",
    "domain": "backend"
   },
   "design-style": {
    "repo": "yanliudesign/design-style-skill",
-   "ref": "HEAD",
+   "ref": "5b68c88801f1fb5e590b8dd27054bad9a4dc1755",
    "path": "",
    "domain": "frontend"
   },
@@ -782,13 +782,13 @@
   },
   "django-celery-expert": {
    "repo": "vintasoftware/django-ai-plugins",
-   "ref": "HEAD",
+   "ref": "b8af2688d994747666e6a793d441365807d6772f",
    "path": "plugins/django-celery-expert/skills/django-celery-expert",
    "domain": "backend"
   },
   "django-expert": {
    "repo": "vintasoftware/django-ai-plugins",
-   "ref": "HEAD",
+   "ref": "b8af2688d994747666e6a793d441365807d6772f",
    "path": "plugins/django-expert/skills/django-expert",
    "domain": "backend"
   },
@@ -800,7 +800,7 @@
   },
   "django-safe-migration": {
    "repo": "vintasoftware/django-ai-plugins",
-   "ref": "HEAD",
+   "ref": "b8af2688d994747666e6a793d441365807d6772f",
    "path": "plugins/django-safe-migration/skills/django-safe-migration",
    "domain": "backend"
   },
@@ -812,13 +812,13 @@
   },
   "docker-build-strategies": {
    "repo": "docker/skills",
-   "ref": "HEAD",
+   "ref": "8dda0341f9789928a2bc94d76b5fa822500ad830",
    "path": "skills/docker-build-strategies",
    "domain": "backend"
   },
   "docker-compose-patterns": {
    "repo": "docker/skills",
-   "ref": "HEAD",
+   "ref": "8dda0341f9789928a2bc94d76b5fa822500ad830",
    "path": "skills/docker-compose-patterns",
    "domain": "backend"
   },
@@ -878,7 +878,7 @@
   },
   "edge-to-edge": {
    "repo": "android/skills",
-   "ref": "HEAD",
+   "ref": "3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
    "path": "system/edge-to-edge",
    "domain": "app"
   },
@@ -1015,13 +1015,13 @@
   },
   "exposure-coach": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "e7ef57c9f1a2e1fe252db2199de94f43701fcfee",
    "path": "skills/exposure-coach",
    "domain": "finance"
   },
   "fastapi": {
    "repo": "fastapi/fastapi",
-   "ref": "HEAD",
+   "ref": "a11076c7e22a1d756f3641e7e4a8d8b4b886b229",
    "path": "fastapi/.agents/skills/fastapi",
    "domain": "backend"
   },
@@ -1068,7 +1068,7 @@
   },
   "flutter-add-integration-test": {
    "repo": "flutter/agent-plugins",
-   "ref": "HEAD",
+   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
    "path": "skills/flutter-add-integration-test",
    "domain": "app"
   },
@@ -1098,7 +1098,7 @@
   },
   "flutter-fix-layout-issues": {
    "repo": "flutter/agent-plugins",
-   "ref": "HEAD",
+   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
    "path": "skills/flutter-fix-layout-issues",
    "domain": "app"
   },
@@ -1232,7 +1232,7 @@
   },
   "gsap-performance": {
    "repo": "greensock/gsap-skills",
-   "ref": "HEAD",
+   "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
    "path": "skills/gsap-performance",
    "domain": "frontend"
   },
@@ -1244,7 +1244,7 @@
   },
   "gsap-react": {
    "repo": "greensock/gsap-skills",
-   "ref": "HEAD",
+   "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
    "path": "skills/gsap-react",
    "domain": "frontend"
   },
@@ -1472,19 +1472,19 @@
   },
   "hyperframes": {
    "repo": "heygen-com/hyperframes",
-   "ref": "HEAD",
+   "ref": "ecd51b3938a26859aefcce91ff9d4e46e8b4a313",
    "path": "skills/hyperframes",
    "domain": "motion"
   },
   "hyperframes-cli": {
    "repo": "heygen-com/hyperframes",
-   "ref": "HEAD",
+   "ref": "ecd51b3938a26859aefcce91ff9d4e46e8b4a313",
    "path": "skills/hyperframes-cli",
    "domain": "motion"
   },
   "hyperframes-registry": {
    "repo": "heygen-com/hyperframes",
-   "ref": "HEAD",
+   "ref": "ecd51b3938a26859aefcce91ff9d4e46e8b4a313",
    "path": "skills/hyperframes-registry",
    "domain": "motion"
   },
@@ -1622,7 +1622,7 @@
   },
   "logfire-instrumentation": {
    "repo": "pydantic/skills",
-   "ref": "HEAD",
+   "ref": "06d0f39341721a983bd6ac931e3629d2006ed70d",
    "path": "plugins/logfire/skills/logfire-instrumentation",
    "domain": "backend"
   },
@@ -1711,7 +1711,7 @@
   },
   "material-design-3": {
    "repo": "skydashnet/material-design-3-ui-skill",
-   "ref": "HEAD",
+   "ref": "82783f76de4a5b08a60421cae935cf8de7ca1ee8",
    "path": "",
    "domain": "frontend"
   },
@@ -1849,7 +1849,7 @@
   },
   "media-use": {
    "repo": "heygen-com/hyperframes",
-   "ref": "HEAD",
+   "ref": "ecd51b3938a26859aefcce91ff9d4e46e8b4a313",
    "path": "skills/media-use",
    "domain": "motion"
   },
@@ -1891,13 +1891,13 @@
   },
   "mongodb-query-optimizer": {
    "repo": "mongodb/agent-skills",
-   "ref": "HEAD",
+   "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
    "path": "skills/mongodb-query-optimizer",
    "domain": "backend"
   },
   "mongodb-schema-design": {
    "repo": "mongodb/agent-skills",
-   "ref": "HEAD",
+   "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
    "path": "skills/mongodb-schema-design",
    "domain": "backend"
   },
@@ -1939,7 +1939,7 @@
   },
   "motionmaxxing": {
    "repo": "Tejashmakwana/motionmaxxing",
-   "ref": "HEAD",
+   "ref": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
    "path": "",
    "domain": "motion"
   },
@@ -2136,7 +2136,7 @@
   },
   "mysql": {
    "repo": "planetscale/database-skills",
-   "ref": "HEAD",
+   "ref": "f6ed002d03084cb39c01d1d58904d47a36f5322a",
    "path": "skills/mysql",
    "domain": "backend"
   },
@@ -2388,7 +2388,7 @@
   },
   "offline-first-pwa": {
    "repo": "mattiasgeniar/offline-first-pwa",
-   "ref": "HEAD",
+   "ref": "295ccd331bf58428f39d306e1e5e385b6b9eea73",
    "path": "",
    "domain": "frontend"
   },
@@ -2412,7 +2412,7 @@
   },
   "owasp-security": {
    "repo": "agamm/claude-code-owasp",
-   "ref": "HEAD",
+   "ref": "1ae29cb22518560e3625d77f2ae64f61647d9201",
    "path": ".claude/skills/owasp-security",
    "domain": "backend"
   },
@@ -2448,7 +2448,7 @@
   },
   "pgvector-semantic-search": {
    "repo": "timescale/pg-aiguide",
-   "ref": "HEAD",
+   "ref": "973ba41773a676669857252c3d84e650e66fcf4b",
    "path": "skills/pgvector-semantic-search",
    "domain": "backend"
   },
@@ -2460,7 +2460,7 @@
   },
   "play-policy-insights": {
    "repo": "android/skills",
-   "ref": "HEAD",
+   "ref": "3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
    "path": "play/play-policy-insights",
    "domain": "app"
   },
@@ -2496,13 +2496,13 @@
   },
   "postgres": {
    "repo": "timescale/pg-aiguide",
-   "ref": "HEAD",
+   "ref": "973ba41773a676669857252c3d84e650e66fcf4b",
    "path": "skills/postgres",
    "domain": "backend"
   },
   "postgres-database-migration": {
    "repo": "timescale/pg-aiguide",
-   "ref": "HEAD",
+   "ref": "973ba41773a676669857252c3d84e650e66fcf4b",
    "path": "skills/postgres-database-migration",
    "domain": "backend"
   },
@@ -2610,7 +2610,7 @@
   },
   "pydantic": {
    "repo": "pydantic/skills",
-   "ref": "HEAD",
+   "ref": "06d0f39341721a983bd6ac931e3629d2006ed70d",
    "path": "plugins/pydantic/skills/pydantic",
    "domain": "backend"
   },
@@ -2663,7 +2663,7 @@
   },
   "redis-core": {
    "repo": "redis/agent-skills",
-   "ref": "HEAD",
+   "ref": "74708dab4b3f81a9845803c3f642a4f7d443af69",
    "path": "plugins/redis-development/skills/redis-core",
    "domain": "backend"
   },
@@ -2734,7 +2734,7 @@
   },
   "reverse-any-video": {
    "repo": "heygen-com/hyperframes",
-   "ref": "HEAD",
+   "ref": "ecd51b3938a26859aefcce91ff9d4e46e8b4a313",
    "path": "skills/reverse-any-video",
    "domain": "motion"
   },
@@ -2770,7 +2770,7 @@
   },
   "ruff": {
    "repo": "astral-sh/agent-plugins",
-   "ref": "HEAD",
+   "ref": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
    "path": "plugins/astral/skills/ruff",
    "domain": "backend"
   },
@@ -3046,7 +3046,7 @@
   },
   "sql-optimization-patterns": {
    "repo": "sickn33/agentic-awesome-skills",
-   "ref": "HEAD",
+   "ref": "7de30a6ffb7852ad7c4fc51a8c75cb918cef42cc",
    "path": "skills/sql-optimization-patterns",
    "domain": "backend"
   },
@@ -3076,7 +3076,7 @@
   },
   "style-sampling": {
    "repo": "heygen-com/hyperframes",
-   "ref": "HEAD",
+   "ref": "ecd51b3938a26859aefcce91ff9d4e46e8b4a313",
    "path": "skills/style-sampling",
    "domain": "motion"
   },
@@ -3378,7 +3378,7 @@
   },
   "uv": {
    "repo": "astral-sh/agent-plugins",
-   "ref": "HEAD",
+   "ref": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
    "path": "plugins/astral/skills/uv",
    "domain": "backend"
   },
@@ -3533,13 +3533,13 @@
   },
   "web-quality-audit": {
    "repo": "addyosmani/web-quality-skills",
-   "ref": "HEAD",
+   "ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
    "path": "skills/web-quality-audit",
    "domain": "frontend"
   },
   "webapp-to-capacitor": {
    "repo": "Cap-go/capgo-skills",
-   "ref": "HEAD",
+   "ref": "425277d1cb93c3d1af7d8430bab84ebe958e0305",
    "path": "plugins/capacitor-app-migrations/skills/webapp-to-capacitor",
    "domain": "app"
   },

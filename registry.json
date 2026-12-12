@@ -6169,277 +6169,277 @@
   "design-it": {
    "domain": "frontend",
    "fa": "انتخاب و اجرای یکی از ۴۸ سبک رابط: شیشه‌ای، بنتو، نئوبروتالیست، سایبرپانک و …",
-   "source": "https://github.com/sickn33/agentic-awesome-skills/tree/HEAD/skills/design-it"
+   "source": "https://github.com/sickn33/agentic-awesome-skills/tree/7de30a6ffb7852ad7c4fc51a8c75cb918cef42cc/skills/design-it"
   },
   "design-style": {
    "domain": "frontend",
    "fa": "پیشنهاد، مقایسه و اجرای سبک از کتابخانهٔ ۶۷ سبک بصری",
-   "source": "https://github.com/yanliudesign/design-style-skill"
+   "source": "https://github.com/yanliudesign/design-style-skill/tree/5b68c88801f1fb5e590b8dd27054bad9a4dc1755"
   },
   "apple-hig-design": {
    "domain": "frontend",
    "fa": "بازبینی و ساخت رابط بر پایهٔ راهنمای رابط انسانی اپل (HIG)",
-   "source": "https://github.com/dickwu/apple-design-skill/tree/HEAD/plugin/skills/apple-design"
+   "source": "https://github.com/dickwu/apple-design-skill/tree/244c4464ceac61de5aedbf5e406fe4734bade999/plugin/skills/apple-design"
   },
   "apple-liquid-glass": {
    "domain": "frontend",
    "fa": "زبان طراحی شیشهٔ مایع اپل برای وب، اندروید، فلاتر و دسکتاپ با جایگزین دسترس‌پذیر",
-   "source": "https://github.com/xenitV1/liquid-glass-skill"
+   "source": "https://github.com/xenitV1/liquid-glass-skill/tree/8cf508b2e5474c80d4ad6a649186f505b8548307"
   },
   "material-design-3": {
    "domain": "frontend",
    "fa": "طراحی و ساخت رابط با Material Design 3 و Material 3 Expressive",
-   "source": "https://github.com/skydashnet/material-design-3-ui-skill"
+   "source": "https://github.com/skydashnet/material-design-3-ui-skill/tree/82783f76de4a5b08a60421cae935cf8de7ca1ee8"
   },
   "offline-first-pwa": {
    "domain": "frontend",
    "fa": "قواعد ساخت PWA که آفلاین و فوری باز می‌شود؛ سرویس‌ورکر، به‌روزرسانی، آیفون",
-   "source": "https://github.com/mattiasgeniar/offline-first-pwa"
+   "source": "https://github.com/mattiasgeniar/offline-first-pwa/tree/295ccd331bf58428f39d306e1e5e385b6b9eea73"
   },
   "web-quality-audit": {
    "domain": "frontend",
    "fa": "ممیزی کامل کیفیت وب: سرعت، دسترس‌پذیری، سئو و روش‌های درست",
-   "source": "https://github.com/addyosmani/web-quality-skills/tree/HEAD/skills/web-quality-audit"
+   "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/web-quality-audit"
   },
   "core-web-vitals": {
    "domain": "frontend",
    "fa": "بهبود LCP، INP و CLS با شواهد واقعی",
-   "source": "https://github.com/addyosmani/web-quality-skills/tree/HEAD/skills/core-web-vitals"
+   "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/core-web-vitals"
   },
   "gsap-react": {
    "domain": "frontend",
    "fa": "نسخهٔ رسمی: GSAP در React با useGSAP و پاک‌سازی درست",
-   "source": "https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-react"
+   "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react"
   },
   "gsap-performance": {
    "domain": "frontend",
    "fa": "نسخهٔ رسمی: روان نگه داشتن انیمیشن‌های GSAP",
-   "source": "https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-performance"
+   "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance"
   },
   "fastapi": {
    "domain": "backend",
    "fa": "روش‌های درست FastAPI از خود سازندهٔ آن",
-   "source": "https://github.com/fastapi/fastapi/tree/HEAD/fastapi/.agents/skills/fastapi"
+   "source": "https://github.com/fastapi/fastapi/tree/a11076c7e22a1d756f3641e7e4a8d8b4b886b229/fastapi/.agents/skills/fastapi"
   },
   "django-expert": {
    "domain": "backend",
    "fa": "راهنمای تخصصی Django: مدل، نما، API، کوئری، امنیت و استقرار",
-   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/HEAD/plugins/django-expert/skills/django-expert"
+   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/b8af2688d994747666e6a793d441365807d6772f/plugins/django-expert/skills/django-expert"
   },
   "django-celery-expert": {
    "domain": "backend",
    "fa": "کارهای پس‌زمینه و صف با Celery در Django",
-   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/HEAD/plugins/django-celery-expert/skills/django-celery-expert"
+   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/b8af2688d994747666e6a793d441365807d6772f/plugins/django-celery-expert/skills/django-celery-expert"
   },
   "django-safe-migration": {
    "domain": "backend",
    "fa": "تغییر جدول در Django بدون قطع سرویس",
-   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/HEAD/plugins/django-safe-migration/skills/django-safe-migration"
+   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/b8af2688d994747666e6a793d441365807d6772f/plugins/django-safe-migration/skills/django-safe-migration"
   },
   "uv": {
    "domain": "backend",
    "fa": "مدیریت بسته و پروژهٔ پایتون با uv، از سازنده",
-   "source": "https://github.com/astral-sh/agent-plugins/tree/HEAD/plugins/astral/skills/uv"
+   "source": "https://github.com/astral-sh/agent-plugins/tree/5909ea5a409ca1c5cd089c5129fcd0c3467cf67f/plugins/astral/skills/uv"
   },
   "ruff": {
    "domain": "backend",
    "fa": "بررسی و مرتب‌سازی کد پایتون با Ruff، از سازنده",
-   "source": "https://github.com/astral-sh/agent-plugins/tree/HEAD/plugins/astral/skills/ruff"
+   "source": "https://github.com/astral-sh/agent-plugins/tree/5909ea5a409ca1c5cd089c5129fcd0c3467cf67f/plugins/astral/skills/ruff"
   },
   "pydantic": {
    "domain": "backend",
    "fa": "اعتبارسنجی داده با Pydantic، از سازنده",
-   "source": "https://github.com/pydantic/skills/tree/HEAD/plugins/pydantic/skills/pydantic"
+   "source": "https://github.com/pydantic/skills/tree/06d0f39341721a983bd6ac931e3629d2006ed70d/plugins/pydantic/skills/pydantic"
   },
   "building-pydantic-ai-agents": {
    "domain": "backend",
    "fa": "ساخت عامل هوش مصنوعی در پایتون با Pydantic AI",
-   "source": "https://github.com/pydantic/skills/tree/HEAD/plugins/ai/skills/building-pydantic-ai-agents"
+   "source": "https://github.com/pydantic/skills/tree/06d0f39341721a983bd6ac931e3629d2006ed70d/plugins/ai/skills/building-pydantic-ai-agents"
   },
   "logfire-instrumentation": {
    "domain": "backend",
    "fa": "پایش و ردگیری برنامه با Logfire (سرویس ابری، با اجازه)",
-   "source": "https://github.com/pydantic/skills/tree/HEAD/plugins/logfire/skills/logfire-instrumentation"
+   "source": "https://github.com/pydantic/skills/tree/06d0f39341721a983bd6ac931e3629d2006ed70d/plugins/logfire/skills/logfire-instrumentation"
   },
   "docker-compose-patterns": {
    "domain": "backend",
    "fa": "الگوهای رسمی Docker Compose",
-   "source": "https://github.com/docker/skills/tree/HEAD/skills/docker-compose-patterns"
+   "source": "https://github.com/docker/skills/tree/8dda0341f9789928a2bc94d76b5fa822500ad830/skills/docker-compose-patterns"
   },
   "docker-build-strategies": {
    "domain": "backend",
    "fa": "ساخت ایمیج کوچک، سریع و امن، از خود Docker",
-   "source": "https://github.com/docker/skills/tree/HEAD/skills/docker-build-strategies"
+   "source": "https://github.com/docker/skills/tree/8dda0341f9789928a2bc94d76b5fa822500ad830/skills/docker-build-strategies"
   },
   "redis-core": {
    "domain": "backend",
    "fa": "مدل‌سازی داده در Redis، از سازنده",
-   "source": "https://github.com/redis/agent-skills/tree/HEAD/plugins/redis-development/skills/redis-core"
+   "source": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/plugins/redis-development/skills/redis-core"
   },
   "async-python-patterns": {
    "domain": "backend",
    "fa": "الگوهای asyncio و همزمانی در پایتون",
-   "source": "https://github.com/wshobson/agents/tree/HEAD/plugins/python-development/skills/async-python-patterns"
+   "source": "https://github.com/wshobson/agents/tree/f5d8faa5170b377dd9d4dacf3e16a7de6c4aef0f/plugins/python-development/skills/async-python-patterns"
   },
   "owasp-security": {
    "domain": "backend",
    "fa": "بازبینی امنیت با OWASP Top 10:2025، ASVS 5 و امنیت برنامه‌های هوش مصنوعی",
-   "source": "https://github.com/agamm/claude-code-owasp/tree/HEAD/.claude/skills/owasp-security"
+   "source": "https://github.com/agamm/claude-code-owasp/tree/1ae29cb22518560e3625d77f2ae64f61647d9201/.claude/skills/owasp-security"
   },
   "postgres": {
    "domain": "backend",
    "fa": "نقطهٔ شروع کار با PostgreSQL، از Timescale",
-   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/postgres"
+   "source": "https://github.com/timescale/pg-aiguide/tree/973ba41773a676669857252c3d84e650e66fcf4b/skills/postgres"
   },
   "design-postgres-tables": {
    "domain": "backend",
    "fa": "طراحی جدول، نوع داده، قید و ایندکس در PostgreSQL",
-   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/design-postgres-tables"
+   "source": "https://github.com/timescale/pg-aiguide/tree/973ba41773a676669857252c3d84e650e66fcf4b/skills/design-postgres-tables"
   },
   "pgvector-semantic-search": {
    "domain": "backend",
    "fa": "جستجوی معنایی و RAG با pgvector",
-   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/pgvector-semantic-search"
+   "source": "https://github.com/timescale/pg-aiguide/tree/973ba41773a676669857252c3d84e650e66fcf4b/skills/pgvector-semantic-search"
   },
   "postgres-database-migration": {
    "domain": "backend",
    "fa": "برنامه‌ریزی و آزمون تغییر ساختار PostgreSQL",
-   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/postgres-database-migration"
+   "source": "https://github.com/timescale/pg-aiguide/tree/973ba41773a676669857252c3d84e650e66fcf4b/skills/postgres-database-migration"
   },
   "mysql": {
    "domain": "backend",
    "fa": "طراحی، ایندکس و سرعت MySQL، از PlanetScale",
-   "source": "https://github.com/planetscale/database-skills/tree/HEAD/skills/mysql"
+   "source": "https://github.com/planetscale/database-skills/tree/f6ed002d03084cb39c01d1d58904d47a36f5322a/skills/mysql"
   },
   "mongodb-schema-design": {
    "domain": "backend",
    "fa": "طراحی مدل داده در MongoDB، از سازنده",
-   "source": "https://github.com/mongodb/agent-skills/tree/HEAD/skills/mongodb-schema-design"
+   "source": "https://github.com/mongodb/agent-skills/tree/967cbea1a51e6b9387304e1e88ebf57151207c70/skills/mongodb-schema-design"
   },
   "mongodb-query-optimizer": {
    "domain": "backend",
    "fa": "سرعت پرس‌وجو و ایندکس در MongoDB، از سازنده",
-   "source": "https://github.com/mongodb/agent-skills/tree/HEAD/skills/mongodb-query-optimizer"
+   "source": "https://github.com/mongodb/agent-skills/tree/967cbea1a51e6b9387304e1e88ebf57151207c70/skills/mongodb-query-optimizer"
   },
   "sql-optimization-patterns": {
    "domain": "backend",
    "fa": "پیدا کردن علت کندی SQL با نقشهٔ اجرا و سنجش اصلاح",
-   "source": "https://github.com/sickn33/agentic-awesome-skills/tree/HEAD/skills/sql-optimization-patterns"
+   "source": "https://github.com/sickn33/agentic-awesome-skills/tree/7de30a6ffb7852ad7c4fc51a8c75cb918cef42cc/skills/sql-optimization-patterns"
   },
   "capacitor-expert": {
    "domain": "app",
    "fa": "نقطهٔ شروع Capacitor: مفاهیم، نسخه‌ها، افزونه‌ها",
-   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-expert"
+   "source": "https://github.com/capawesome-team/skills/tree/02edce5e2b5ec3535941334863fe2bf536cd424f/skills/capacitor-expert"
   },
   "capacitor-app-creation": {
    "domain": "app",
    "fa": "ساخت اپ Capacitor از صفر",
-   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-app-creation"
+   "source": "https://github.com/capawesome-team/skills/tree/02edce5e2b5ec3535941334863fe2bf536cd424f/skills/capacitor-app-creation"
   },
   "capacitor-app-development": {
    "domain": "app",
    "fa": "کار روزانه با Capacitor: تنظیم، پیوند، ناحیهٔ امن، رفع اشکال",
-   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-app-development"
+   "source": "https://github.com/capawesome-team/skills/tree/02edce5e2b5ec3535941334863fe2bf536cd424f/skills/capacitor-app-development"
   },
   "capacitor-plugins": {
    "domain": "app",
    "fa": "نصب و استفاده از افزونه‌های Capacitor (دوربین، اعلان، فایل و …)",
-   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-plugins"
+   "source": "https://github.com/capawesome-team/skills/tree/02edce5e2b5ec3535941334863fe2bf536cd424f/skills/capacitor-plugins"
   },
   "capacitor-react": {
    "domain": "app",
    "fa": "اپ Capacitor با React",
-   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-react"
+   "source": "https://github.com/capawesome-team/skills/tree/02edce5e2b5ec3535941334863fe2bf536cd424f/skills/capacitor-react"
   },
   "webapp-to-capacitor": {
    "domain": "app",
    "fa": "تبدیل سایت یا وب‌اپ موجود به اپ موبایل",
-   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-app-migrations/skills/webapp-to-capacitor"
+   "source": "https://github.com/Cap-go/capgo-skills/tree/425277d1cb93c3d1af7d8430bab84ebe958e0305/plugins/capacitor-app-migrations/skills/webapp-to-capacitor"
   },
   "capacitor-offline-first": {
    "domain": "app",
    "fa": "دادهٔ آفلاین و همگام‌سازی در اپ Capacitor",
-   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-features/skills/capacitor-offline-first"
+   "source": "https://github.com/Cap-go/capgo-skills/tree/425277d1cb93c3d1af7d8430bab84ebe958e0305/plugins/capacitor-features/skills/capacitor-offline-first"
   },
   "capacitor-security": {
    "domain": "app",
    "fa": "امنیت اپ Capacitor: ذخیره‌سازی، شبکه، WebView",
-   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-quality/skills/capacitor-security"
+   "source": "https://github.com/Cap-go/capgo-skills/tree/425277d1cb93c3d1af7d8430bab84ebe958e0305/plugins/capacitor-quality/skills/capacitor-security"
   },
   "capacitor-app-store": {
    "domain": "app",
    "fa": "انتشار اپ Capacitor در اپ‌استور و گوگل‌پلی",
-   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-deployment/skills/capacitor-app-store"
+   "source": "https://github.com/Cap-go/capgo-skills/tree/425277d1cb93c3d1af7d8430bab84ebe958e0305/plugins/capacitor-deployment/skills/capacitor-app-store"
   },
   "flutter-fix-layout-issues": {
    "domain": "app",
    "fa": "رفع خطاهای چیدمان Flutter، از سازنده",
-   "source": "https://github.com/flutter/agent-plugins/tree/HEAD/skills/flutter-fix-layout-issues"
+   "source": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-fix-layout-issues"
   },
   "flutter-add-integration-test": {
    "domain": "app",
    "fa": "تست کامل اپ Flutter، از سازنده",
-   "source": "https://github.com/flutter/agent-plugins/tree/HEAD/skills/flutter-add-integration-test"
+   "source": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-add-integration-test"
   },
   "edge-to-edge": {
    "domain": "app",
    "fa": "صفحهٔ لبه‌تالبه در اندروید، از تیم Android",
-   "source": "https://github.com/android/skills/tree/HEAD/system/edge-to-edge"
+   "source": "https://github.com/android/skills/tree/3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9/system/edge-to-edge"
   },
   "play-policy-insights": {
    "domain": "app",
    "fa": "بررسی اپ با قوانین گوگل‌پلی، از تیم Android",
-   "source": "https://github.com/android/skills/tree/HEAD/play/play-policy-insights"
+   "source": "https://github.com/android/skills/tree/3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9/play/play-policy-insights"
   },
   "app-store-screenshots": {
    "domain": "app",
    "fa": "ساخت تصویرهای فروشگاه اپ",
-   "source": "https://github.com/ParthJadhav/app-store-screenshots/tree/HEAD/skills/app-store-screenshots"
+   "source": "https://github.com/ParthJadhav/app-store-screenshots/tree/e889033b68f418952cc65ba897fe2b1ec63d1564/skills/app-store-screenshots"
   },
   "motionmaxxing": {
    "domain": "motion",
    "fa": "کارگردانی موشن‌گرافیک حرفه‌ای و دور از ظاهر آمادهٔ هوش مصنوعی",
-   "source": "https://github.com/Tejashmakwana/motionmaxxing"
+   "source": "https://github.com/Tejashmakwana/motionmaxxing/tree/8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c"
   },
   "exposure-coach": {
    "domain": "finance",
    "fa": "جمع‌بندی یک‌صفحه‌ای وضعیت بازار و سقف درگیری سرمایه (آموزشی)",
-   "source": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/exposure-coach"
+   "source": "https://github.com/tradermonty/claude-trading-skills/tree/e7ef57c9f1a2e1fe252db2199de94f43701fcfee/skills/exposure-coach"
   },
   "data-quality-checker": {
    "domain": "finance",
    "fa": "بررسی درستی داده و اعداد بازار پیش از تحلیل",
-   "source": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/data-quality-checker"
+   "source": "https://github.com/tradermonty/claude-trading-skills/tree/e7ef57c9f1a2e1fe252db2199de94f43701fcfee/skills/data-quality-checker"
   },
   "hyperframes": {
    "domain": "motion",
    "fa": "نسخهٔ رسمی و جدید: ساخت، ویرایش و رندر ویدیوی HTML",
-   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/hyperframes"
+   "source": "https://github.com/heygen-com/hyperframes/tree/ecd51b3938a26859aefcce91ff9d4e46e8b4a313/skills/hyperframes"
   },
   "hyperframes-cli": {
    "domain": "motion",
    "fa": "نسخهٔ رسمی: دستورهای HyperFrames برای بررسی، پیش‌نمایش و رندر",
-   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/hyperframes-cli"
+   "source": "https://github.com/heygen-com/hyperframes/tree/ecd51b3938a26859aefcce91ff9d4e46e8b4a313/skills/hyperframes-cli"
   },
   "hyperframes-registry": {
    "domain": "motion",
    "fa": "حدود ۴۵۰ قطعهٔ آمادهٔ HyperFrames؛ شیشه‌ای، ترنزیشن، تیتر، نمودار",
-   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/hyperframes-registry"
+   "source": "https://github.com/heygen-com/hyperframes/tree/ecd51b3938a26859aefcce91ff9d4e46e8b4a313/skills/hyperframes-registry"
   },
   "media-use": {
    "domain": "motion",
    "fa": "صدا، موسیقی، تصویر و رسانه برای پروژهٔ HyperFrames",
-   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/media-use"
+   "source": "https://github.com/heygen-com/hyperframes/tree/ecd51b3938a26859aefcce91ff9d4e46e8b4a313/skills/media-use"
   },
   "style-sampling": {
    "domain": "motion",
    "fa": "ساخت قسمت تازه در یک سبک ویدیویی آزموده",
-   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/style-sampling"
+   "source": "https://github.com/heygen-com/hyperframes/tree/ecd51b3938a26859aefcce91ff9d4e46e8b4a313/skills/style-sampling"
   },
   "reverse-any-video": {
    "domain": "motion",
    "fa": "بازسازی یک ویدیو به شکل پروژهٔ قابل ویرایش",
-   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/reverse-any-video"
+   "source": "https://github.com/heygen-com/hyperframes/tree/ecd51b3938a26859aefcce91ff9d4e46e8b4a313/skills/reverse-any-video"
   },
   "novarvand-Motion-00-Studio": {
    "domain": "motion",
