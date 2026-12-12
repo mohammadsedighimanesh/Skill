@@ -68,3 +68,8 @@
 | 60 | writing-rules.md §5 | «هر شکل تولیدی به‌صورت XML سازگار با draw.io» برای همهٔ شکل‌ها | XML draw.io فقط برای نمودارهای مفهومی که باید از نو کشیده شوند؛ نمودارهای داده فقط از خروجی واقعی؛ همه در figures_sourcing.md | دقیق‌سازی؛ نمودار داده را نمی‌توان در draw.io ساخت |
 
 تعداد کل تغییرات: ۶۰ (از جمله ۵ مورد «افزوده»: ردیف‌های ۳، ۴۴، ۴۵، ۵۰، ۵۵؛ ردیف ۴۸ بخشی افزوده است).
+
+## 2026-12-12: novarvand-Article-Structure (formerly paper-writer)
+- Step 0 added: field menu, complete structure, owner's changes, check against the journal.
+- New profiles: medical-clinical, humanities-social, review-article (written for this skill from common reporting guidelines, not from the owner's prompts).
+- The thesis workflow moved to novarvand-Article-Thesiss.

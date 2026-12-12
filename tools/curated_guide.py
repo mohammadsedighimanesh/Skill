@@ -6,8 +6,8 @@ import catalogue as K
 
 GO = [("فیلم", "film-studio", "filmguard ← sw-story-structure ← shotlist-and-visual-breakdown ← cinematic-video-prompting ← continuity-check و video-qa"),
       ("موشن‌گرافیک", "motion-studio", "motion-art-direction ← hyperframes یا remotion-create"),
-      ("مقاله و پایان‌نامه", "research-studio", "research-topic-finder ← literature-review ← paper-writer یا thesis-writer ← academic-paper-reviewer"),
-      ("کتاب", "book-studio", "scientific-book-writer (علمی) یا story-init ← chapter-writing (داستان)"),
+      ("مقاله و پایان‌نامه", "research-studio", "novarvand-Article-TopicSearch ← literature-review ← novarvand-Article-Structure ← academic-paper-reviewer"),
+      ("کتاب", "book-studio", "novarvand-Book-TopicSearch ← novarvand-Book-Structure (علمی) یا story-init ← chapter-writing (داستان)"),
       ("طراحی رابط", "uiux-studio", "uupm-ui-ux-pro-max ← impeccable"),
       ("فرانت‌اند", "frontend-studio", "shadcn و vercel-react-best-practices"),
       ("بک‌اند", "backend-studio", "api-and-interface-design ← postgres-patterns ← security-review ← production-audit"),
@@ -25,8 +25,11 @@ CMDS = [("/film-studio", "فیلم، فیلمنامه، دکوپاژ، پرام�
         ("/app-studio", "اپ موبایل و دسکتاپ چندسکویی", "/app-studio یک اپ فروشگاهی با Expo شروع کن"),
         ("/finance-studio", "ارزش‌گذاری، سهام، سبد، مدیریت ریسک", "/finance-studio ارزش‌گذاری DCF این شرکت را انجام بده"),
         ("/marketing-studio", "بازاریابی، سئو، تبلیغات، کپی‌رایتینگ", "/marketing-studio برنامهٔ بازاریابی ۹۰ روزه بنویس")]
-OWN = [("/research-topic-finder", "پیدا کردن عنوان مقاله یا پایان‌نامه"), ("/paper-writer", "نوشتن مقاله از نتایج یا پایان‌نامه"),
-       ("/thesis-writer", "نوشتن پایان‌نامه فصل به فصل"), ("/scientific-book-writer", "نوشتن کتاب علمی و آموزشی"),
+OWN = [("/novarvand-Article-TopicSearch", "موضوع و عنوان مقاله"), ("/novarvand-Article-Structure", "ساختار و نوشتن مقاله"),
+       ("/novarvand-Article-Writing", "نگارش مقاله و بررسی منابع"), ("/novarvand-Book-Writing", "نگارش کتاب"),
+       ("/novarvand-Article-Thesiss", "مقاله از پایان‌نامه"), ("/novarvand-Book-TopicSearch", "موضوع و عنوان کتاب"),
+       ("/novarvand-Book-Thesiss", "کتاب از پایان‌نامه"), ("/research-topic-finder", "موضوع پایان‌نامه"),
+       ("/thesis-writer", "نوشتن پایان‌نامه فصل به فصل"), ("/novarvand-Book-Structure", "فصل‌بندی و نوشتن کتاب"),
        ("/earshot", "ساخت افکت صوتی رایگان و آفلاین"), ("/sfxwright", "لیست و کنترل افکت‌ها با منبع و مجوز"), ("/openverse-sfx", "افکت واقعی CC0 از Openverse"),
        ("/filmguard", "نظارت سخت‌گیرانهٔ تداوم فیلم"), ("/continuity-check", "بررسی اتصال نماها"), ("/video-qa", "کنترل کیفیت کلیپ"),
        ("/skill-manager", "افزودن، حذف، بایگانی و برگرداندن اسکیل")]

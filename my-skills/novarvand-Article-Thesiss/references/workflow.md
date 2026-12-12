@@ -21,7 +21,7 @@ thesis are dropped.
 The manuscript never mentions the thesis, directly or indirectly ("in this thesis",
 "as shown in Chapter 4", "this dissertation", "extracted from"). It is written as an
 independent article. Self-citation of a published thesis only if the user asks and
-the journal allows it.
+the journal allows it. Disclosure to the journal is handled separately (see SKILL.md).
 
 ## Inputs
 
@@ -36,11 +36,11 @@ the journal allows it.
 
 ## Steps
 
-1. **Spec** → `paper/00_spec.md`: as in workflow-from-results.md, with publisher
+1. **Spec** → `paper/00_spec.md`: as in `novarvand-Article-Structure`, with publisher
    template (IEEE | Elsevier | Springer | Wiley | other) and citation style
    (IEEE | APA | Harvard | Vancouver), plus the thesis file location.
 2. **Reference map + thesis→paper mapping** → `paper/01_reference_map.md`: numbered
-   structure from the profile with budgets and planned figures/tables, and for each
+   structure agreed with the owner with budgets and planned figures/tables, and for each
    paper section: the thesis chapter/section it comes from, its type (data-based |
    literature-based), and the intended operation (summarise | rewrite | condense).
    List the key terms and symbols to keep uniform. Wait for approval; mark LOCKED.
@@ -64,4 +64,4 @@ the journal allows it.
    last-five-years share, share of each of the three sources, open
    `[Citation needed]` tags) → reviewer notes → Yes/No quality check (meaning preserved,
    word budgets met, citations correct and sufficient, numbers consistent, natural
-   prose, no thesis mention, revision needed) → checklists.md A and B.
+   prose, no thesis mention, revision needed) → `checklists.md` A and B of `novarvand-Article-Structure`.

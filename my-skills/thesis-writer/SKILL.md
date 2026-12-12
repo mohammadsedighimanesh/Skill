@@ -1,6 +1,6 @@
 ---
 name: thesis-writer
-description: "Write a master's thesis or PhD dissertation chapter by chapter from the user's own spec, data and sources: ask only missing variables, lock a numbered chapter map, write one chapter (or one section) per turn into files, keep a continuity file and run a quality check after each chapter. No fabricated data, numbers or references. Talks with the user in Persian; writes in the language the user chooses. Use when the user wants to write, continue or revise a thesis, plan its chapters or write one chapter. Triggers: پایان‌نامه، رساله، نگارش پایان‌نامه، فصل پایان‌نامه، فصل‌بندی پایان‌نامه، نوشتن فصل دوم؛ thesis, dissertation, thesis chapter, write my thesis. Not for picking a topic (research-topic-finder) or for journal papers (paper-writer)."
+description: "Write a master's thesis or PhD dissertation chapter by chapter from the user's own spec, data and sources: ask only missing variables, lock a numbered chapter map, write one chapter (or one section) per turn into files, keep a continuity file and run a quality check after each chapter. No fabricated data, numbers or references. Talks with the user in Persian; writes in the language the user chooses. Use when the user wants to write, continue or revise a thesis, plan its chapters or write one chapter. Triggers: پایان‌نامه، رساله، نگارش پایان‌نامه، فصل پایان‌نامه، فصل‌بندی پایان‌نامه، نوشتن فصل دوم؛ thesis, dissertation, thesis chapter, write my thesis. Not for picking a topic (research-topic-finder) or for journal papers (novarvand-Article-Structure)."
 ---
 
 # Thesis writer
@@ -81,7 +81,8 @@ When all chapters are approved, fill `thesis/final_checks.md` (part B): merged r
 - `citation-management`: verify references and format the bibliography.
 - `humanizer:humanizer`: optional pass when a chapter reads machine-like (never changes facts, numbers or citations).
 - `anthropic-skills:docx`: export the approved chapters to Word in the spec's format; for LaTeX, write `.tex` directly.
-- `paper-writer`: turn a finished thesis into a journal paper.
+- `novarvand-Book-Thesiss`: turn a finished thesis into a book.
+- `novarvand-Article-Thesiss`: turn a finished thesis into a journal paper.
 
 ## References
 - `references/spec-fields.md`: variables, options, defaults.

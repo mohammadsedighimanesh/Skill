@@ -13,15 +13,26 @@ User's proposal: N chapters. Assessment: balanced / not balanced, because ... (t
 Agreed count: N
 
 ## Phase 2: chapters
-| No. | Chapter / heading | Share (words or pages) | Status |
+Front matter: title page, legal page, dedication (optional), preface, contents, lists - N pages
+
+### Chapter 1: title - 18 pages, 6,000 words (10%) - status: todo
+Goal: ... After this chapter the reader can: ...
+| No. | Section / subsection | Pages | Content in one line | Figures, tables, examples, exercises |
+|---|---|---|---|---|
+| 1.0 | Introduction of the chapter | 1 | | |
+| 1.1 | Section | 5 | | Figure 1.1 |
+| 1.1.1 | Subsection | 2 | | |
+| 1.1.2 | Subsection | 3 | | Example 1.1 |
+| 1.2 | Section | 10 | | Table 1.1 |
+| 1.9 | Summary, key points, exercises | 2 | | |
+
+### Chapter 2: ... (every chapter is written out in full; none is left as "similar")
+
+Back matter: glossary, appendices, references, index - N pages
+
+| Chapter | Pages | Words | Share |
 |---|---|---|---|
-| 1 | Chapter title | 6,000 (10%) | todo |
-| 1.0 | Chapter introduction | | |
-| 1.1 | Body heading | | |
-| 1.2 | Body heading | | |
-| 1.9 | Chapter summary | | |
-| 2 | ... | | |
-| | **Total** | must equal target | |
+| **Total** | must equal target | | 100% |
 
 Status values: todo | drafting | written (awaiting approval) | approved
 

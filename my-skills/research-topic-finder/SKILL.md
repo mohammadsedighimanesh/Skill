@@ -1,6 +1,6 @@
 ---
 name: research-topic-finder
-description: Suggests research topics for a journal paper or a thesis/dissertation, each tied to a real research gap and real, traceable base papers, with honest scoring, a comparison table and a final recommendation. Three routes - direct (model knowledge), search-assisted (searches the literature itself), or the 3-stage Scopus AI method (search prompts, analysis of pasted results, proposals). Use when the user asks for a paper topic, thesis topic, research idea or Scopus search prompts. Triggers: موضوع مقاله، موضوع پایان‌نامه، پیشنهاد موضوع، ایدهٔ پژوهش، جستجوی اسکوپوس، پرامپت اسکوپوس؛ research topic, thesis topic, paper topic, dissertation topic, research gap, Scopus search, Scopus AI.
+description: "Suggests thesis and dissertation topics (master's, PhD), each tied to a real research gap and real, traceable base papers, with honest scoring, a comparison table and a recommendation. Routes: direct, search-assisted, or the 3-stage Scopus AI method. Triggers: موضوع پایان‌نامه، موضوع رساله، پیشنهاد موضوع پایان‌نامه، ایدهٔ پایان‌نامه؛ thesis topic, dissertation topic, thesis idea. For paper topics use novarvand-Article-TopicSearch; for book titles novarvand-Book-TopicSearch."
 ---
 
 # Research Topic Finder
@@ -78,7 +78,7 @@ Start each file with a short header: target, field, route, date, inputs used. If
 ## Hand-off
 After the user picks a topic:
 - Confirm the chosen title and record it at the top of `topics/03_proposals.md` as `Selected topic:`.
-- Suggest the next skill: `paper-writer` for papers, `thesis-writer` for theses. Pass on the chosen proposal, its base paper and references, and `topics/02_analysis.md`.
+- Suggest the next skill: `novarvand-Article-Structure` for papers, `thesis-writer` for theses. Pass on the chosen proposal, its base paper and references, and `topics/02_analysis.md`.
 - If the user wants a deeper literature review first, suggest `literature-review`.
 
 ## Quality checklist (before delivering)

@@ -1,6 +1,6 @@
 # book/00_spec.md: fields
 
-Ask only the fields the user has not already given. Ask in Persian, show options, offer the default. Fields marked (stage 1) are needed only when the user has no title yet.
+Ask only the fields the user has not already given. Ask in Persian, show options, offer the default. Fields marked (stage 1) are used by `novarvand-Book-TopicSearch`.
 
 ```markdown
 # Book spec
@@ -15,9 +15,11 @@ Status: DRAFT | LOCKED
 - Number of title proposals (stage 1) (تعداد عنوان): default at least 4
 - Selected title, Persian / English (عنوان منتخب):
 - Book goal (هدف کتاب):
-- Target length (حجم هدف): words or pages
+- Target length (حجم هدف): pages (and the words from page_budget.py)
+- Trim size (قطع): vaziri | roqei | rahli | a4 | 6x9 | 7x10      # default: vaziri
+- Layout (قلم، اندازه، فاصلهٔ سطر، حاشیه): see layout.md; saved in book/layout.json
 - Proposed number of chapters (تعداد فصل پیشنهادی کاربر):
-- Mandatory parts of every chapter (اجزای اجباری فصل): default chapter introduction + body + chapter summary
+- Mandatory parts of every chapter (اجزای اجباری فصل): default chapter introduction + body + chapter summary; optional: learning goals, worked examples, exercises, key terms, further reading
 - Citation policy (سیاست ارجاع): in-text + list | end list only     # default: in-text + list
 - Citation style (سبک استناد): APA7 | MLA9 | IEEE | Chicago (17th)  # default: APA7
 - Fixed keywords and terms (کلیدواژه‌ها و اصطلاحات ثابت):

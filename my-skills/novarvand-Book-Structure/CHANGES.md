@@ -31,3 +31,7 @@
 | ۲۵ | دامنه | تعریف نشده بود | فقط کتاب علمی، آموزشی و غیرداستانی؛ رمان به اسکیل‌های `book-studio` (`developmental-editor`، `chapter-writing`) و غیرداستانی روایی به `narrative-nonfiction` | جلوگیری از هم‌پوشانی با اسکیل‌های داستانی |
 | ۲۶ | زبان | اسناد فارسی | SKILL.md و references انگلیسی؛ گفت‌وگو فارسی؛ زبان متن طبق مشخصات | تصمیم کاربر: یک منبع انگلیسی |
 | ۲۷ | ابزارهای کمکی | نبود | `paper-search:paper-search`، `citation-management`، `humanizer:humanizer`، `anthropic-skills:docx` | منبع واقعی، تأیید ارجاع، خروجی Word |
+
+## 2026-12-12: novarvand-Book-Structure (formerly scientific-book-writer)
+- Page budget, layout rules, outline down to every subsection, Word builder.
+- Title search moved to novarvand-Book-TopicSearch.

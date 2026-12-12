@@ -13,6 +13,12 @@
    "path": "skills/ab-testing",
    "domain": "marketing"
   },
+  "academic-humanizer": {
+   "repo": "AIScientists-Dev/academic-humanizer",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "research"
+  },
   "academic-paper": {
    "repo": "Imbad0202/academic-research-skills",
    "ref": "140a4d60ec045f841b12718bf68f77cb14a1a4bc",
@@ -347,6 +353,12 @@
    "ref": "main",
    "path": "skills/cinematic-video-prompting",
    "domain": "aivideo"
+  },
+  "citation-check-skill": {
+   "repo": "serenakeyitan/citation-check-skill",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "research"
   },
   "citation-management": {
    "repo": "K-Dense-AI/scientific-agent-skills",
@@ -2142,6 +2154,12 @@
    "path": "plugins/wealth-management/skills/performance-metrics",
    "domain": "finance"
   },
+  "persian-writing": {
+   "repo": "ali2000hos/persian-writing",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "research"
+  },
   "pick-ui-library": {
    "repo": "emilkowalski/skills",
    "ref": "main",
@@ -2369,6 +2387,12 @@
    "path": "skills/research-grants",
    "domain": "research"
   },
+  "research-paper-writing": {
+   "repo": "Master-cai/Research-Paper-Writing-Skills",
+   "ref": "main",
+   "path": "research-paper-writing",
+   "domain": "research"
+  },
   "return-calculations": {
    "repo": "JoelLewis/finance_skills",
    "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
@@ -2451,6 +2475,12 @@
    "repo": "K-Dense-AI/scientific-agent-skills",
    "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
    "path": "skills/scientific-writing",
+   "domain": "research"
+  },
+  "sciwrite": {
+   "repo": "labarba/sciwrite",
+   "ref": "main",
+   "path": "skills/sciwrite",
    "domain": "research"
   },
   "script-scene-writer": {

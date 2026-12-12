@@ -1109,7 +1109,12 @@
     "خاطره‌نویسی",
     "کتاب علمی",
     "کتاب آموزشی",
-    "تألیف کتاب"
+    "تألیف کتاب",
+    "نوآروند کتاب",
+    "فصل‌بندی کتاب",
+    "عنوان کتاب",
+    "تبدیل پایان‌نامه به کتاب",
+    "نگارش کتاب"
    ],
    "triggers_en": [
     "book",
@@ -1124,7 +1129,11 @@
     "editing",
     "publishing",
     "textbook",
-    "scientific book"
+    "scientific book",
+    "Novarvand book",
+    "book structure",
+    "thesis to book",
+    "book writing"
    ],
    "intro": "The author's voice comes first. Editing skills diagnose and suggest; they do not silently rewrite the author's prose.",
    "rules": [
@@ -1133,12 +1142,15 @@
    ],
    "stages": [
     {
-     "title": "کتاب علمی و آموزشی (روش شما)",
+     "title": "کتاب علمی و آموزشی (نوآروند)",
      "skills": [
-      "scientific-book-writer",
-      "narrative-nonfiction"
+      "novarvand-Book-TopicSearch",
+      "novarvand-Book-Structure",
+      "novarvand-Book-Writing",
+      "novarvand-Book-Thesiss",
+      "persian-writing"
      ],
-     "note": "for scientific, educational and non-fiction books; novels continue with the stages below",
+     "note": "title: novarvand-Book-TopicSearch; chapters: novarvand-Book-Structure; prose and sources: novarvand-Book-Writing; from a thesis: novarvand-Book-Thesiss; popular non-fiction: narrative-nonfiction; novels continue with the stages below",
      "output": "book/"
     },
     {
@@ -1291,7 +1303,13 @@
     "داوری",
     "پروپوزال",
     "روش تحقیق",
-    "تحلیل آماری"
+    "تحلیل آماری",
+    "نوآروند مقاله",
+    "موضوع مقاله",
+    "ساختار مقاله",
+    "مقاله از پایان‌نامه",
+    "نگارش مقاله",
+    "بررسی رفرنس"
    ],
    "triggers_en": [
     "research",
@@ -1304,7 +1322,12 @@
     "proposal",
     "grant",
     "methodology",
-    "statistics"
+    "statistics",
+    "Novarvand article",
+    "paper topic",
+    "paper structure",
+    "article writing",
+    "verify DOI"
    ],
    "intro": "Academic work must be checkable. Every factual claim needs a real, verified source.",
    "rules": [
@@ -1323,11 +1346,13 @@
     {
      "title": "موضوع و سؤال پژوهش",
      "skills": [
+      "novarvand-Article-TopicSearch",
       "research-topic-finder",
       "hypothesis-generation",
       "brainstorming-research-ideas"
      ],
-     "output": "01_question.md"
+     "output": "01_question.md",
+     "note": "paper topic: novarvand-Article-TopicSearch; thesis topic: research-topic-finder"
     },
     {
      "title": "جست‌وجو و مرور ادبیات",
@@ -1343,9 +1368,11 @@
      "title": "منابع و ارجاع",
      "skills": [
       "citation-management",
-      "citation-verification"
+      "citation-verification",
+      "citation-check-skill"
      ],
-     "output": "references.bib"
+     "output": "references.bib",
+     "note": "real DOI, retraction and passage checks: scripts of novarvand-Article-Writing"
     },
     {
      "title": "روش، داده و آمار",
@@ -1364,15 +1391,27 @@
      "output": "figures/"
     },
     {
-     "title": "نگارش مقاله",
+     "title": "ساختار مقاله",
      "skills": [
-      "paper-writer",
-      "scientific-writing",
+      "novarvand-Article-Structure",
+      "novarvand-Article-Thesiss",
       "venue-templates",
       "academic-paper"
      ],
-     "note": "ML venues: ml-paper-writing; whole pipeline: academic-pipeline",
+     "note": "paper from a thesis: novarvand-Article-Thesiss; ML venues: ml-paper-writing; whole pipeline: academic-pipeline",
      "output": "paper.md / paper.docx"
+    },
+    {
+     "title": "نگارش مقاله (فارسی یا انگلیسی)",
+     "skills": [
+      "novarvand-Article-Writing",
+      "persian-writing",
+      "academic-humanizer",
+      "sciwrite",
+      "scientific-writing"
+     ],
+     "note": "start with novarvand-Article-Writing: it picks the language skill; Persian: persian-writing; English: academic-humanizer then sciwrite; computer science: research-paper-writing",
+     "output": "paper/sections/"
     },
     {
      "title": "خودارزیابی و داوری",
@@ -1385,7 +1424,7 @@
     {
      "title": "پاسخ به داوران و بازنگری",
      "skills": [
-      "paper-writer",
+      "novarvand-Article-Structure",
       "review-response"
      ],
      "output": "response_letter.md"
@@ -1395,7 +1434,7 @@
      "skills": [
       "thesis-writer"
      ],
-     "note": "paper from a thesis: paper-writer",
+     "note": "paper from a thesis: novarvand-Article-Thesiss; book from a thesis: novarvand-Book-Thesiss",
      "output": "thesis/"
     },
     {
@@ -1414,7 +1453,7 @@
     }
    ],
    "notes": [
-    "The user's own method comes first: research-topic-finder, paper-writer and thesis-writer (from the user's prompts). Use the other skills as helpers.",
+    "The user's own method comes first: the Novarvand skills (novarvand-Article-TopicSearch, novarvand-Article-Structure, novarvand-Article-Writing, novarvand-Article-Thesiss), research-topic-finder for thesis topics and thesis-writer. Use the other skills as helpers.",
     "academic-paper, academic-paper-reviewer, academic-pipeline and deep-research are licensed CC BY-NC 4.0: free for personal and academic use, not for commercial resale.",
     "For a Word file use anthropic-skills:docx."
    ]
@@ -3802,24 +3841,14 @@
    "source": "plugin",
    "plugin": true
   },
-  "paper-writer": {
-   "domain": "research",
-   "fa": "نگارش مقالهٔ Q1 بخش‌به‌بخش با روش شما، از نتایج یا از پایان‌نامه، با پروفایل رشته",
-   "source": "my-skills"
-  },
   "research-topic-finder": {
    "domain": "research",
-   "fa": "پیشنهاد موضوع مقاله یا پایان‌نامه با منابع واقعی؛ مستقیم، با جست‌وجو یا روش Scopus AI",
+   "fa": "پیشنهاد موضوع پایان‌نامه و رساله با منابع واقعی",
    "source": "my-skills"
   },
   "thesis-writer": {
    "domain": "research",
    "fa": "نگارش پایان‌نامه و رساله فصل‌به‌فصل با نقشهٔ قفل‌شده و یادداشت پیوستگی",
-   "source": "my-skills"
-  },
-  "scientific-book-writer": {
-   "domain": "book",
-   "fa": "کتاب علمی و آموزشی: موضوع، فصل‌بندی و نگارش فصل‌به‌فصل",
    "source": "my-skills"
   },
   "gpt-image-prompt-library": {
@@ -5806,6 +5835,71 @@
    "source": "Vivix Studio app (the app installs and updates this skill itself)",
    "plugin": true,
    "external": true
+  },
+  "novarvand-Article-TopicSearch": {
+   "domain": "research",
+   "fa": "نوآروند، مقاله، گام ۱: موضوع و عنوان مقاله؛ پرسیدن روش جستجو، پرامپت برای Scopus AI و دیگر پایگاه‌ها، مقالهٔ بیس و شکاف",
+   "source": "my-skills"
+  },
+  "novarvand-Article-Structure": {
+   "domain": "research",
+   "fa": "نوآروند، مقاله، گام ۲: ساختار کامل مقاله به تفکیک رشته، تغییر و قفل، سپس نگارش بخش‌به‌بخش از نتایج",
+   "source": "my-skills"
+  },
+  "novarvand-Article-Thesiss": {
+   "domain": "research",
+   "fa": "نوآروند: استخراج مقالهٔ کامل از پایان‌نامه فقط با دادهٔ همان پایان‌نامه، با بررسی عددها",
+   "source": "my-skills"
+  },
+  "novarvand-Book-TopicSearch": {
+   "domain": "book",
+   "fa": "نوآروند، کتاب، گام ۱: موضوع و عنوان کتاب با پشتوانهٔ علمی و بررسی کتاب‌های رقیب",
+   "source": "my-skills"
+  },
+  "novarvand-Book-Structure": {
+   "domain": "book",
+   "fa": "نوآروند، کتاب، گام ۲: فصل‌بندی کامل تا زیربخش، صفحه و فونت و قطع، نگارش فصل‌ها و فایل Word",
+   "source": "my-skills"
+  },
+  "novarvand-Book-Thesiss": {
+   "domain": "book",
+   "fa": "نوآروند: تبدیل کامل پایان‌نامه یا رساله به کتاب با فصل‌بندی نو",
+   "source": "my-skills"
+  },
+  "novarvand-Article-Writing": {
+   "domain": "research",
+   "fa": "نوآروند، مقاله، گام ۳: نگارش علمی و انسانی فارسی یا انگلیسی، منبع واقعی برای هر ادعا، بررسی DOI و تکرار",
+   "source": "my-skills"
+  },
+  "novarvand-Book-Writing": {
+   "domain": "book",
+   "fa": "نوآروند، کتاب، گام ۳: نگارش علمی و انسانی فصل‌ها، فارسی یا انگلیسی، منبع واقعی و رفع تکرار بین فصل‌ها",
+   "source": "my-skills"
+  },
+  "persian-writing": {
+   "domain": "research",
+   "fa": "نگارش فارسی طبیعی و علمی، رفع نشانه‌های متن ماشینی، نیم‌فاصله و سند راست‌به‌چپ",
+   "source": "https://github.com/ali2000hos/persian-writing"
+  },
+  "academic-humanizer": {
+   "domain": "research",
+   "fa": "طبیعی کردن متن علمی انگلیسی و هم‌اندازه کردن ادعا با شاهد",
+   "source": "https://github.com/AIScientists-Dev/academic-humanizer"
+  },
+  "sciwrite": {
+   "domain": "research",
+   "fa": "ویرایش علمی انگلیسی: حذف حشو، فعل روشن، ساختار جمله و پاراگراف",
+   "source": "https://github.com/labarba/sciwrite/tree/main/skills/sciwrite"
+  },
+  "citation-check-skill": {
+   "domain": "research",
+   "fa": "بررسی ادعا به ادعا: آیا منبع هست و همان را می‌گوید",
+   "source": "https://github.com/serenakeyitan/citation-check-skill"
+  },
+  "research-paper-writing": {
+   "domain": "research",
+   "fa": "نگارش بخش‌به‌بخش مقالهٔ یادگیری ماشین، بینایی و زبان",
+   "source": "https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing"
   }
  },
  "system": [
@@ -5829,7 +5923,15 @@
   "cinatech-09-sound",
   "cinatech-10-qc",
   "cinatech-11-export",
-  "cinatech-12-release"
+  "cinatech-12-release",
+  "novarvand-Article-TopicSearch",
+  "novarvand-Article-Structure",
+  "novarvand-Article-Thesiss",
+  "novarvand-Book-TopicSearch",
+  "novarvand-Book-Structure",
+  "novarvand-Book-Thesiss",
+  "novarvand-Article-Writing",
+  "novarvand-Book-Writing"
  ],
  "archived": {
   "3d-asset-generation": {
@@ -10248,6 +10350,8 @@
   "cinatech-export": "cinatech-11-export",
   "cinatech-release": "cinatech-12-release",
   "cinatech-state": "cinatech-tool-state",
-  "cinatech-resolve": "cinatech-tool-resolve"
+  "cinatech-resolve": "cinatech-tool-resolve",
+  "paper-writer": "novarvand-Article-Structure",
+  "scientific-book-writer": "novarvand-Book-Structure"
  }
 }

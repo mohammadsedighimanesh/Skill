@@ -18,7 +18,7 @@ Follow these steps exactly. Talk to the user in Persian.
    - updating a computer that already has the system: `git pull`, then `python install.py --target both --update-own`. `--update-own` refreshes the user's own skills (`my-skills/`) that changed; the old copy is moved to `skills_backup` next to the skills folder, never deleted. Without it existing skill folders are left untouched.
 4. Read `INSTALL_REPORT.md`. Tell the user how many skills were installed, list any failures, and show the table of plugins and connectors to set up.
 5. Plugins and connectors: for Claude Code you may run the `claude plugin marketplace add ...` and `claude plugin install ...` commands listed in the report after the user agrees. App-directory plugins and connectors that need an account (Figma, ElevenLabs, Higgsfield, Kling, Bigdata) must be connected by the user; never ask for or type passwords or API keys.
-6. Tell the user to restart Claude Code / Codex, then test with a sentence such as «می‌خواهم یک مقالهٔ مهندسی از نتایج پروژه‌ام بنویسم» (should open research-studio, then paper-writer).
+6. Tell the user to restart Claude Code / Codex, then test with a sentence such as «می‌خواهم یک مقالهٔ مهندسی از نتایج پروژه‌ام بنویسم» (should open research-studio, then novarvand-Article-Structure).
 
 Free tools: add `--tools` to the install command (or run `python tools/setup_tools.py --install [--dir <folder>]`) to install what is missing: FFmpeg through winget, Real-ESRGAN (portable build from its official GitHub release, sha256 checked before unpacking) and the Python packages python-docx, faster-whisper, opentimelineio, pymupdf. `python tools/setup_tools.py` alone only checks and changes nothing. It writes the paths it found to `~/.claude/cinatech_tools.json`. The owner installs Blender and DaVinci Resolve (Studio) by hand on every computer; the tool only reports whether they are found. Local video models and the Higgsfield / ElevenLabs / Vivix accounts are not part of this package: never connect accounts or download models without asking. After install, test with «می‌خواهم با سیناتک یک فیلم کوتاه بسازم» (should open `cinatech-00-studio`). The usage guide is `docs/۵_راهنمای_سیناتک.docx`.
 
@@ -37,7 +37,7 @@ Rules: never overwrite an existing skill folder (except through `--update-own`, 
 ## Using it
 
 - Just describe the task; the matching hub opens by itself. Or name it: Claude `/research-studio`, Codex `$research-studio`.
-- Writing papers, theses and books with the user's own method: `research-topic-finder`, `paper-writer`, `thesis-writer`, `scientific-book-writer`.
+- Writing papers, theses and books with the user's own method: the eight `novarvand-` skills (Article and Book: TopicSearch, Structure, Writing, Thesiss), `research-topic-finder`, `thesis-writer`.
 - Manage skills by message (skill-manager): «این اسکیل را به دستهٔ مالی اضافه کن: <لینک>», «یک دستهٔ جدید بساز», «اسکیل X را بایگانی کن».
 
 ## Folder contents

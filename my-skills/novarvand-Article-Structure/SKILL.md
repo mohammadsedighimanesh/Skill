@@ -1,17 +1,22 @@
 ---
-name: paper-writer
-description: "Write a Q1 journal research article section by section from the user's own code and results or from their thesis: ask only missing specs, lock a numbered reference map, write one section per turn into files, keep a continuity file and run quality checks. Profiles: engineering, business/accounting/finance, medical AI, sports science AI, CS/AI; concise or detailed mode. Never fabricates numbers, references or DOIs. Talks with the user in Persian; writes the manuscript in English or Persian. Use when the user wants to write, plan, continue or revise a journal paper or one of its sections. Triggers: نوشتن مقاله، مقالهٔ Q1، مقاله از پایان‌نامه، مقاله از نتایج، ساختار مقاله، نگارش مقالهٔ ژورنالی؛ write paper, Q1 paper, journal article, paper from thesis, paper from results, paper structure. Not for picking a topic (research-topic-finder) or writing a thesis (thesis-writer)."
+name: novarvand-Article-Structure
+description: "نوآروند، مقاله، گام ۲: انتخاب ساختار مقاله و نگارش بخش‌به‌بخش. Shows a separate, complete article structure for each field (engineering; computer science and AI; clinical medicine; medical AI; sports science; management and business; accounting and finance; humanities; social sciences and education; review articles), lets the owner add, remove or change any part, checks it against the target journal, locks it, then writes the paper section by section from the owner's own results. Never fabricates numbers, references or DOIs. Triggers: نوآروند ساختار مقاله، ساختار مقاله، استراکچر مقاله، قالب مقاله، نوشتن مقاله، مقالهٔ Q1، مقاله از نتایج؛ article structure, paper outline, IMRaD, write paper, Q1 paper, paper from results. Not for topics (novarvand-Article-TopicSearch), papers from a thesis (novarvand-Article-Thesiss) or writing a thesis (thesis-writer)."
 ---
 
-# Paper writer
+# Novarvand - Article - Structure
 
-Write a journal article the way a senior Q1 reviewer, PhD supervisor and language
-editor would write it: real results only, real sources only, continuous human prose,
-no AI signature. The user's own guides are the authority; this skill turns their
-copy-paste prompt workflow into files.
+Two jobs: (1) choose, adjust and lock the article structure for the field; (2) write the article on it, one section per turn: real results only, real sources only, natural prose. The owner's own guides are the authority.
 
-Talk to the user in Persian. Write the manuscript in the language set in the spec.
-Keep messages short; put long material in files.
+Talk to the owner in Persian; section titles of English papers are shown in English with a Persian explanation. Keep messages short; long material goes to files. If the owner wants only the structure, stop after Step 2 and give it as a Word file.
+
+## Show first (Persian, one line)
+«نوآروند، مقاله، گام ۲ از ۳: ساختار | قبلی: `novarvand-Article-TopicSearch` | بعدی: `novarvand-Article-Writing` | مقاله از پایان‌نامه: `novarvand-Article-Thesiss`»
+
+## Step 0 - Choose the structure
+1. Show the menu in [references/structures.md](references/structures.md) and ask which one. If the topic is known (`topics/03_proposals.md`), recommend one with the reason; the owner decides.
+2. Read that single profile and **show the complete structure**: a numbered Persian table with section, subsections, word budget, what goes in it, data-based or literature-based, and its tables, figures and equations.
+3. Ask what to change: add, remove, merge, rename, reorder, word budget. After each change show the new table and say if it breaks something reviewers or the reporting guideline expect. The owner's choice wins; note the risk in the spec.
+4. Offer to check it online: the target journal's author guidelines (sections, word limit, abstract form, reference style), the current reporting guideline (see `structures.md`) and 2-3 recent papers of the same type in that journal. Report differences and proposed edits with links. Never state a journal limit that was not seen.
 
 ## Files to read
 
@@ -19,17 +24,13 @@ Keep messages short; put long material in files.
 |---|---|
 | Always, before writing any section | `references/writing-rules.md` |
 | Source is code/results/simulation output | `references/workflow-from-results.md` |
-| Source is a thesis | `references/workflow-from-thesis.md` |
-| After the profile is chosen | exactly one of `references/profiles/engineering.md`, `business-management.md`, `medical-ai.md`, `sports-science-ai.md`, `computer-science-ai.md` |
+| Source is a thesis | stop and open `novarvand-Article-Thesiss` |
+| Choosing the structure | `references/structures.md` |
+| After the structure is chosen | exactly one file of `references/profiles/` |
 | Creating or updating continuity | `references/continuity-note.md` |
 | After each section and at the end | `references/checklists.md` |
 
-Choosing the profile: optimisation/system models → engineering; empirical
-management, accounting, finance, economics → business-management; patient data →
-medical-ai; athlete/movement/sport data → sports-science-ai; a new model, algorithm or
-benchmark as the main contribution → computer-science-ai. Mixed cases: pick the
-profile of the dominant scientific question and borrow single subsections from another
-profile only if the user agrees; record this in the spec.
+Mixed cases: use the structure of the dominant scientific question; borrow single subsections from another only if the owner agrees, and record it in the spec.
 
 ## Step 1 — Spec (ask only what is missing)
 
@@ -48,7 +49,7 @@ Ask in one short Persian message only for the missing items:
    (paper list, PDFs, or permission to search with keywords/years/databases)
 
 Length version (standard | compact | extended) follows from the journal; ask only if
-unclear. If the user has no topic yet, suggest `research-topic-finder`. If they want a
+unclear. If the user has no topic yet, suggest `novarvand-Article-TopicSearch`. If they want a
 thesis, not a paper, suggest `thesis-writer`.
 
 Write `paper/00_spec.md` (all answers, profile, mode, length version, input locations,
@@ -58,7 +59,7 @@ instead of starting over.
 
 ## Step 2 — Reference map (then lock)
 
-Build `paper/01_reference_map.md` from the profile, adapted to the journal's rules:
+Build `paper/01_reference_map.md` from the structure agreed in Step 0, adapted to the journal's rules:
 
 - numbered sections and subsections with word budgets (detailed mode: per subsection);
 - for each section: type **data-based** or **literature-based** and its source
@@ -75,6 +76,9 @@ no section is added or removed unless the map marks it optional. Then create
 `paper/continuity.md` from the template.
 
 ## Step 3 — One section per turn
+
+**Before the first section open `novarvand-Article-Writing`.** It settles language, voice and sources, and adds the
+evidence, reference and style checks to every section below.
 
 For each section, in map order unless the user asks otherwise:
 
@@ -135,7 +139,9 @@ reviewers (checklists.md D), Word export.
 | Build the literature base for Section 2 | `literature-review` |
 | Final tone pass against AI-like prose (never changes numbers or claims) | `humanizer:humanizer` |
 | Read a .docx thesis or export the manuscript to Word | `anthropic-skills:docx` |
-| No topic yet | `research-topic-finder` |
+| Language, voice, real sources, repetition | `novarvand-Article-Writing` |
+| No topic yet | `novarvand-Article-TopicSearch` |
+| The paper comes from a thesis | `novarvand-Article-Thesiss` |
 | Writing a thesis instead of a paper | `thesis-writer` |
 
 Use searches only with the user's permission and only to find real sources; record

@@ -60,7 +60,7 @@
    "repo": "https://github.com/adelaidasofia/humanizer",
    "what": "Remove AI tone from text",
    "claude": "App plugin directory: Humanizer",
-   "codex": "Not available; paper-writer has its own tone rules"
+   "codex": "Not available; novarvand-Article-Structure has its own tone rules"
   },
   {
    "id": "frontend-design",

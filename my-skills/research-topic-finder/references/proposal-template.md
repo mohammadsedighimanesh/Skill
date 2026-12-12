@@ -45,4 +45,4 @@ Use short qualitative values (low / medium / high) for Difficulty and Time; numb
 
 ## Closing
 - List of all remaining `[needs-verification]` items (proposal number + reference), and an offer to verify them by search.
-- Ask the user to choose a topic; then hand off to `paper-writer` or `thesis-writer`.
+- Ask the user to choose a topic; then hand off to `novarvand-Article-Structure` or `thesis-writer`.

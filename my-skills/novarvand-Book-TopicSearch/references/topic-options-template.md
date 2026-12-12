@@ -1,5 +1,7 @@
 # book/01_topic_options.md: template (stage 1)
 
+Form `titles` is a table only: Persian title, English title, reason, real source. `base` and `full` use the blocks below.
+
 Order is mandatory: search first, then derive titles from the findings. If the user gives a different proposal template, use theirs.
 
 ```markdown
@@ -14,7 +16,9 @@ Search basis: databases/sources searched, keywords, time window, date of search
 - Audience:
 - Level and type:
 - Scientific basis (the real finding or source this title comes from, with DOI/URL):
+- Competing books (real, with year and publisher) and what they miss:
 - Novelty / distinction:
+- `full` only: draft chapters (one line each) and risks:
 
 ## Option 2
 ...
