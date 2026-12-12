@@ -232,6 +232,15 @@ def main():
             if report[n].startswith("installed") and not a.dry_run:
                 localise(os.path.join(sd, n, "SKILL.md"))
 
+    for old, new in reg.get("renamed", {}).items():      # skills that got a new name: move the old folder aside
+        o = os.path.join(sd, old)
+        if os.path.isdir(o) and not a.dry_run and os.path.isfile(os.path.join(sd, new, "SKILL.md")):
+            import datetime
+            bak = os.path.join(sd + "_backup", old + "_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+            os.makedirs(os.path.dirname(bak), exist_ok=True)
+            shutil.move(o, bak)
+            log(f"   renamed: {old} -> {new} (old copy in skills_backup)")
+
     wanted = [n for n, s in reg["skills"].items() if not s.get("plugin") and n not in report]
     missing_lock = [n for n in wanted if n not in lock]
     wanted = [n for n in wanted if n in lock]

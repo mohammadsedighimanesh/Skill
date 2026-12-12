@@ -1,0 +1,169 @@
+---
+name: cinatech-07-video
+description: "سیناتک، مرحلهٔ ۷ از ۱۲: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
+---
+
+# ویدیو: تولید، بازبینی و انتخاب برداشت — cinatech-07-video
+
+Answer the owner in Persian. Keep technical names, file names and statuses in English.
+
+Purpose: for one clip at a time, produce takes, review them with evidence, let the owner choose one take, and hand the real last used frame of that take to the next clip. This is the most expensive hub: every request is planned, estimated and permitted before it is sent.
+
+## Stage line (always show first)
+
+Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
+
+> **سیناتک، مرحلهٔ ۷ از ۱۲: ساخت ویدیو** | قبلی: ۶ قاب‌های هر کلیپ | بعدی: ۸ تدوین، رنگ و مستر
+
+Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
+
+## Not this hub's job
+
+- Changing the model, mode or interface of a clip. That is `cinatech-02-route`.
+- Lip-sync repair, retiming, VFX, colour, editing. That is `cinatech-08-post`.
+- Making start or end frames. That is `cinatech-06-image`.
+- Upscaling. No upscaling anywhere in this hub, of takes or of frames. The take stays at the resolution the model produced; upscaling exists only in `cinatech-08-post` entry `finish`.
+- Generating dialogue audio (`cinatech-04-voice`) or sound effects and mix (`cinatech-09-sound`).
+
+## Before you start
+
+- Open `filmguard` and keep it active.
+- Open `cinatech-tool-state` (read `~/.claude/skills/cinatech-tool-state/SKILL.md`; Codex uses the same path) and run its "session start" procedure: lock, `validate`, read `state/project_state.json`. If you are not the coordinator, you are a worker: write only inside your own handoff folder and report.
+- Prerequisites for the clip you are about to make:
+
+| Prerequisite | Provided by | If missing |
+|---|---|---|
+| Clip plan: model, mode, interface, resolution, `target_frames`, `capability_ref`, budget | `cinatech-02-route` entry `final` (or a temporary scope from `pilot`) | BLOCKED. Send back to `cinatech-02-route`. Do not pick a model yourself. |
+| Every input the chosen mode needs (start frame, end frame, references) with review result PASS and a recorded sha256 | `cinatech-06-image`, `cinatech-03-assets` | BLOCKED. Send back to the providing hub. |
+| Motion reference video, when the plan asks for one | `cinatech-05-previs` entry `match` | BLOCKED until it exists, or `cinatech-02-route` changes the plan. |
+| In continuous motion: the previous clip has a take that is PASS and selected, and its `last_used_frame` is recorded | this hub, previous turn of the loop | Do not order this clip. Finish the previous clip first. |
+| Locked voice take, when the model is driven by audio | `cinatech-04-voice` | BLOCKED. |
+
+## Steps
+
+One clip per pass. Never open more than two skills in one step.
+
+| # | Step | Skill to open | Condition | Output |
+|---|---|---|---|---|
+| 1 | Gate B for this clip | `filmguard` (internal method 1) | always | Gate B record in `events.jsonl` |
+| 2 | Write the video prompt | `higgsfield-video-prompting` | Higgsfield branch | `prompt.txt` beside the clip |
+| 2 | Write the video prompt | `locked-set-vivix` | Vivix in a locked room | `prompt.txt` |
+| 2 | Write the video prompt | `model-adaptation` | any other model | `prompt.txt` |
+| 3 | Paid-request procedure | `~/.claude/skills/cinatech-tool-state/references/paid-requests.md` (internal method 2) | every request that spends or leaves the machine | one row in `requests.csv`, one `attempt` |
+| 4 | Technical review of the take | `video-qa` | every take that arrived | QA report, `technical` result |
+| 5 | Join with the neighbours | `continuity-check` | clip has a neighbour (previous clip, or a cut already planned) | join result per boundary |
+| 6 | Owner's artistic choice | internal method 3 | at least one take is PASS | `selected_take`, `selection` |
+| 7 | Extract the real last used frame | internal method 4 | a take is selected | PNG + sha256, `last_used_frame` |
+
+### Internal method 1: Gate B
+
+1. Read the clip plan from state. Confirm model, mode and interface match a row of the capability file named in `capability_ref`. A capability proven on one interface is not assumed on another.
+2. For every input, check the file exists and its sha256 equals the one in state. A file with the right name and another hash is a FAIL of Gate B.
+3. Confirm the join plan is written: how this clip starts (cut, or continuous from the previous clip's `last_used_frame`) and how it ends.
+4. Confirm no input is an upscaled or otherwise "improved" copy. The start frame sent to the model is the approved frame itself.
+5. Record PASS or the exact missing item. Without PASS, stop.
+
+### Internal method 2: paid request (summary; the reference file rules)
+
+1. Gate B PASS for this clip.
+2. Get the cost estimate from the tool of the same interface that will be used. The hub rule wins over any skill text that says to skip the estimate. Show the estimate to the owner.
+3. Ask the owner for decision 3 (send these files to this service) and decision 4 (spend this amount). Decision 4 covers exactly one request.
+4. The coordinator creates `intent_id` and `request_key`, writes status RESERVED, then SUBMITTING, and saves the file before sending.
+5. Send once. On a job id: SUBMITTED. Follow the same job to DONE or FAILED_SERVICE, then SETTLED with the real cost from the account history.
+6. If no id came back or the agent stopped, the request reads as UNKNOWN at next entry. UNKNOWN blocks resubmission; the reservation is not released; only the owner can say "send again", which is a new `intent_id` and a new decision 4.
+7. There is no automatic paid retry. Reconciliation through the Higgsfield connection has not been run or tested; for Vivix and ElevenLabs it is UNVERIFIED. The procedure lowers the chance of paying twice; it does not guarantee "exactly once".
+
+### Internal method 3: owner's artistic choice
+
+1. Show the owner only takes whose `technical` result is PASS, with the QA report and the join result.
+2. The owner picks one take or rejects all. Record who and when. A clip has at most one `selected_take`.
+3. A technical PASS is never recorded as a choice, and a choice never repairs a technical FAIL.
+
+### Internal method 4: real last used frame
+
+1. Work on the ORIGINAL selected take file. Never on a corrected, retimed, graded or upscaled copy.
+2. Count frames and read fps and size with `ffprobe`; compare with the take record in state.
+3. Decide the frame index: the last frame of the take that the clip plan uses (the final frame unless the plan trims the tail). Indexes start at 0.
+4. Extract that single frame to PNG beside the take, named with the frame number, e.g. `T02_f119.png`. Template, to be confirmed at first run: `ffmpeg -i T02.mp4 -vf "select=eq(n\,119)" -frames:v 1 T02_f119.png`.
+5. Open the PNG and look at it: it must be the intended frame, not a black, duplicated or blended frame.
+6. Hash it with `state_check.py hash` and report `take_id`, `frame`, `path`, `sha256` to the coordinator. This PNG is the start frame of the next continuous clip, with source `last_frame_of:<take_id>`.
+
+## Conditional skills
+
+| Skill | Open only when |
+|---|---|
+| `higgsfield-acting` | the clip is a performance and the prompt needs acting direction |
+| `higgsfield-seedance-2-5` | the plan uses a mode of that model |
+| `higgsfield-troubleshoot` | the service returned an error (service fault, not a quality failure) |
+| `prompt-iteration-and-diagnostics` | after a quality FAIL, before asking permission for a second attempt |
+| `model-adaptation` | the plan names a model that has no dedicated prompting skill |
+| `kling-official` | the plan uses the direct Kling API |
+| `ltx2` | the plan names it. It runs in the cloud on Modal and is paid: decisions 3 and 4 apply. It is not "local free". |
+| `comfyui` | the plan names it AND the OpenMontage tools are installed. Their installation on this machine is not established; check first, otherwise BLOCKED. It is not "local free" by default. |
+
+Local models: the local route is the launchers listed in `G:\AI_Tools\MODELS.md`. Read that file before use, follow it, and load one model at a time. A local run needs no decision 4, but its output still goes through steps 4 to 7.
+
+## Ask the owner
+
+- Decision 3 and decision 4 for each request, with the estimate shown.
+- Which PASS take is selected, or that none is.
+- After an UNKNOWN request that reconciliation could not find: whether to send again.
+- Permission for a second attempt after a quality FAIL.
+
+## Never ask
+
+Anything already in state: the model, mode, interface, resolution, duration, budget cap, the inputs, the join plan, the timeline fps.
+
+## Outputs
+
+- `shots/SC01-SH003/C01/takes/T01.mp4` (raw take, never modified).
+- `shots/SC01-SH003/C01/takes/T01_qa.md` (`video-qa` evidence; the owner-facing report is Word).
+- `shots/SC01-SH003/C01/takes/T02_f119.png` (last used frame of the selected take).
+- `shots/SC01-SH003/C01/prompt.txt`.
+- Corrected outputs (any repaired or re-encoded copy) go to a separate file with its own name and hash. Raw and corrected never share a file name and the raw file is kept.
+- Accepted outputs are never overwritten; a new take gets a new number.
+
+## What to record in state
+
+Through the coordinator, using `state_check.py write`; never edit `state/` files from this hub.
+
+- `attempts` (requests): `attempt_id`, `intent_id`, `request_key`, `status`, `job_id`, `estimate`, `actual`, `unit`, `take_id`. A failed request has no take. Unknown cost is `null`, not zero.
+- `takes` (media), separate from attempts: `take_id`, `path`, `sha256`, `frames`, `fps_num`, `fps_den`, `width`, `height` as measured with `ffprobe`, and `technical` {result, by, evidence, fault}.
+- `selected_take`, `selection` {by, date}, `last_used_frame` {take_id, frame, path, sha256}.
+- `permissions` for decisions 3 and 4; Gate B and Gate C events.
+- Service fault and quality failure are recorded as different things.
+
+## Acceptance
+
+FilmGuard Gate C for the clip:
+
+- The video was actually watched: first, middle and last frame, the motion in playback, and the audio if the take has any. Without watching, the status is UNVERIFIED.
+- Identity, costume, props and set match the inputs; no object appears or disappears.
+- Measured frame count, fps and size are recorded; a difference from the timeline fps is recorded, not hidden (it is resolved in `cinatech-08-post` entry `finish`).
+- Each boundary with a neighbour has a `continuity-check` result.
+- The reviewer of a take is not the agent that produced it.
+
+## Owner decisions
+
+(1) technical result: by the reviewing agent, tied to the take hash. (2) artistic choice: the selected take. (3) permission to send: for each service and set of files, also when the cloud run is free. (4) permission to spend: one request each time. Decision 5 does not apply here. One never implies another.
+
+## On FAIL / UNVERIFIED / BLOCKED
+
+- FAIL (quality): write the exact fault with frame number; the dependent chain stops; the next clip is not ordered. A new attempt needs a new `intent_id` and a new decision 4.
+- After two quality failures of the same clip: stop and return that shot to `cinatech-02-route` for redesign. Service faults do not count toward the two.
+- FAILED_SERVICE: record as a service fault; open `higgsfield-troubleshoot` if it applies.
+- UNVERIFIED: neither continue nor reject; arrange a review by another agent or the owner.
+- BLOCKED: name the hub that must supply the missing input.
+- STALE: if a start frame, an asset version or the selected take changes, follow `~/.claude/skills/cinatech-tool-state/references/stale-table.md`. If the new selected take has the same last-used-frame hash, the next clip need not be remade.
+
+## N/A cases
+
+A shot that the route plan fills with a still image, a title card or existing footage has no generation step: record N/A with the reason. Steps 4 to 7 still apply to any moving media that enters the film.
+
+## Next hub
+
+`cinatech-06-image` for the next clip (in continuous motion it starts from this clip's last used frame), or `cinatech-08-post` entry `edit` when the takes of a sequence are selected.
+
+## Cost and context
+
+Most expensive hub. A low-resolution draft is allowed only if the model has a "finalise" path from that draft. Keep one clip in context at a time; read only the skill of the current step.

@@ -64,20 +64,20 @@
     "Ask once about format (short film, series, short drama, documentary, teaser, ad), length, genre, audience and the video tools.",
     "For production open the specialist hub of each job: images `image-studio`, AI video `aivideo-studio`, voice and sound effects `audio-studio`, music and lyrics `music-studio`, editing and delivery `edit-studio`. Keep FilmGuard active in all of them.",
     "Clone a voice only with the owner's permission.",
-    "CinaTech: when the owner wants a whole AI film, series or short drama made from idea to release, names CinaTech (سیناتک), says «ادامه بده» on a film project, or the folder contains `state/project_state.json`, open `cinatech-studio` first instead of walking the stage table below. It restores the project state and then runs the twelve CinaTech hubs in order (development, route, assets, voice, previs, image, video, post, sound, qc, export, release), each of which opens the specialist skills it needs."
+    "CinaTech: when the owner wants a whole AI film, series or short drama made from idea to release, names CinaTech (سیناتک), says «ادامه بده» on a film project, or the folder contains `state/project_state.json`, open `cinatech-00-studio` first instead of walking the stage table below. It restores the project state and then runs the twelve CinaTech hubs in order (development, route, assets, voice, previs, image, video, post, sound, qc, export, release), each of which opens the specialist skills it needs."
    ],
    "stages": [
     {
      "title": "سیناتک: ساخت کامل فیلم از ایده تا انتشار (مسیر پیشنهادی)",
      "skills": [
-      "cinatech-studio",
-      "cinatech-state",
-      "cinatech-development",
-      "cinatech-route",
-      "cinatech-previs"
+      "cinatech-00-studio",
+      "cinatech-tool-state",
+      "cinatech-01-development",
+      "cinatech-02-route",
+      "cinatech-05-previs"
      ],
      "output": "state/project_state.json, HANDOFF.md",
-     "note": "cinatech-studio = ورودی هر نشست. ترتیب کامل ۱۲ هاب و اسکیل‌های هر گام: docs/۵_راهنمای_سیناتک.docx"
+     "note": "cinatech-00-studio = ورودی هر نشست. ترتیب کامل ۱۲ هاب و اسکیل‌های هر گام: docs/۵_راهنمای_سیناتک.docx"
     },
     {
      "title": "راه‌اندازی پروژهٔ شورت‌درام",
@@ -262,7 +262,7 @@
     "Always open `filmguard` (FilmGuard) first and follow it at every stage: screenplay, storyboard, images, video or motion generation, review and assembly. Never create unplanned paid assets or retry without explicit approval. (for film or story images)",
     "Write image prompts in English unless the user asks otherwise; explain them in Persian.",
     "Generation on Higgsfield, ElevenLabs, Kling, fal or any cloud model costs credits: show the model, count and cost first and wait for a clear yes. Never retry a failed paid generation automatically.",
-    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-assets` and `cinatech-image`."
+    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-03-assets` and `cinatech-06-image`."
    ],
    "stages": [
     {
@@ -331,8 +331,8 @@
     {
      "title": "سیناتک: دارایی و قاب‌های هر کلیپ",
      "skills": [
-      "cinatech-assets",
-      "cinatech-image"
+      "cinatech-03-assets",
+      "cinatech-06-image"
      ],
      "output": "03_assets/, shots/<ID>/Cnn/frames/"
     }
@@ -376,7 +376,7 @@
     "Write video prompts in English unless the user asks otherwise; explain them in Persian.",
     "Generation on Higgsfield, ElevenLabs, Kling, fal or any cloud model costs credits: show the model, count and cost first and wait for a clear yes. Never retry a failed paid generation automatically.",
     "The `higgsfield` root skill names its sub-skills as `skills/<name>/SKILL.md`; on this computer they live next to it as `~\\.claude\\skills\\<name>\\SKILL.md` (higgsfield-prompt, higgsfield-seedance, higgsfield-stack ...).",
-    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-video` (and `cinatech-route` to choose the model)."
+    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-07-video` (and `cinatech-02-route` to choose the model)."
    ],
    "stages": [
     {
@@ -480,8 +480,8 @@
     {
      "title": "سیناتک: حلقهٔ ساخت هر کلیپ",
      "skills": [
-      "cinatech-video",
-      "cinatech-route"
+      "cinatech-07-video",
+      "cinatech-02-route"
      ],
      "output": "shots/<ID>/Cnn/takes/"
     }
@@ -527,7 +527,7 @@
     "Generation on Higgsfield, ElevenLabs, Kling, fal or any cloud model costs credits: show the model, count and cost first and wait for a clear yes. Never retry a failed paid generation automatically.",
     "Clone or change a voice only with the owner's permission.",
     "Check every audio file for clipping and loudness (ffmpeg volumedetect / ebur128) before handing it on.",
-    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-voice` and `cinatech-sound`."
+    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-04-voice` and `cinatech-09-sound`."
    ],
    "stages": [
     {
@@ -567,8 +567,8 @@
     {
      "title": "سیناتک: گفتار و صدای فیلم",
      "skills": [
-      "cinatech-voice",
-      "cinatech-sound"
+      "cinatech-04-voice",
+      "cinatech-09-sound"
      ],
      "output": "04_voice/, 09_sound/"
     }
@@ -745,7 +745,7 @@
     "Always open `filmguard` (FilmGuard) first and follow it at every stage: screenplay, storyboard, images, video or motion generation, review and assembly. Never create unplanned paid assets or retry without explicit approval.",
     "Never overwrite source footage or an approved render; version every output.",
     "Downloading footage from the web needs the user's yes for each source and a check of its licence.",
-    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-post` (edit, finish, master), `cinatech-qc`, then `cinatech-export`."
+    "Inside a CinaTech project (a folder with `state/project_state.json`) use the CinaTech hub of this job; it keeps the shared state, the coordinator lock and the owner's five decisions: `cinatech-08-post` (edit, finish, master), `cinatech-10-qc`, then `cinatech-11-export`."
    ],
    "stages": [
     {
@@ -810,22 +810,22 @@
      "title": "تحویل و خروجی نهایی",
      "skills": [
       "video-delivery-specs",
-      "cinatech-export",
+      "cinatech-11-export",
       "ffmpeg"
      ],
      "output": "delivery/",
-     "note": "CinaTech final delivery (3 films, teaser, publish texts, covers): cinatech-export, always at the end"
+     "note": "CinaTech final delivery (3 films, teaser, publish texts, covers): cinatech-11-export, always at the end"
     },
     {
      "title": "سیناتک: تدوین، پایان‌کاری با DaVinci Resolve، افزایش وضوح، مستر و کنترل کیفیت",
      "skills": [
-      "cinatech-post",
-      "cinatech-resolve",
-      "cinatech-qc",
-      "cinatech-export"
+      "cinatech-08-post",
+      "cinatech-tool-resolve",
+      "cinatech-10-qc",
+      "cinatech-11-export"
      ],
      "output": "08_post/, 10_qc/, 11_export/",
-     "note": "cinatech-resolve و افزایش وضوح تا «آزمون پایان» تأییدنشده‌اند؛ روش افزایش وضوح در cinatech-post/references/upscale.md"
+     "note": "cinatech-tool-resolve و افزایش وضوح تا «آزمون پایان» تأییدنشده‌اند؛ روش افزایش وضوح در cinatech-08-post/references/upscale.md"
     }
    ],
    "notes": []
@@ -2438,7 +2438,7 @@
     {
      "title": "سیناتک: انتشار فیلم",
      "skills": [
-      "cinatech-release"
+      "cinatech-12-release"
      ],
      "output": "12_release/"
     }
@@ -3887,7 +3887,7 @@
    "fa": "قواعد دقیق نوشتن پرامپت ویدئو برای مدل‌های Higgsfield (MAGI-2، Seedance، Kling، Wan، DoP) و برنامه‌ریزی اعتبار.",
    "source": "my-skills"
   },
-  "cinatech-export": {
+  "cinatech-11-export": {
    "domain": "edit",
    "fa": "خروجی نهایی هر فیلم سیناتک: سه فیلم (آرشیو، یوتیوب و سایت با واترمارک چرخان، اینستاگرام)، تیزر عمودی ۶۰ ثانیه، دو متن انتشار، پرامپت کاور و بازبینی",
    "source": "https://github.com/mohammadsedighimanesh/Skill",
@@ -5716,85 +5716,85 @@
    "source": "my-skills",
    "from_github_2026_12": true
   },
-  "cinatech-studio": {
+  "cinatech-00-studio": {
    "domain": "film",
    "fa": "ورودی سیناتک: پروژهٔ فیلم را می‌شناسد، وضعیت را بازیابی می‌کند، صف کار را نشان می‌دهد و هاب بعدی را پیشنهاد می‌دهد (ساخت کامل فیلم با هوش مصنوعی از ایده تا انتشار).",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-state": {
+  "cinatech-tool-state": {
    "domain": "film",
    "fa": "اسکیل خدماتی سیناتک: ثبت یگانهٔ وضعیت پروژه (نما، برداشت، تدوین، درخواست پولی، حقوق) با قفل هماهنگ‌کننده، شمارهٔ نسخه، کنترل هش و ابزار state_check.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-development": {
+  "cinatech-01-development": {
    "domain": "film",
    "fa": "هاب توسعهٔ سیناتک: از ایده یا متن موجود تا فیلمنامهٔ قفل‌شده و فهرست نمای زمان‌دار با شناسهٔ ثابت (Gate A).",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-route": {
+  "cinatech-02-route": {
    "domain": "film",
    "fa": "هاب مسیر سیناتک: با شاهد تعیین می‌کند هر نما با کدام مدل، رابط و حالت ساخته شود (امکان‌سنجی، آزمون اولیه، برنامهٔ نهایی) و مشخصات مستر و قرارداد پایان را ثبت می‌کند.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-assets": {
+  "cinatech-03-assets": {
    "domain": "image",
    "fa": "هاب دارایی سیناتک: مرجع‌های بصری مستقل از پلتفرم (نگاه، شخصیت، لباس، مکان، اشیا) را می‌سازد و قفل می‌کند.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-voice": {
+  "cinatech-04-voice": {
    "domain": "audio",
    "fa": "هاب گفتار سیناتک: اجرای صوتی قفل‌شدنی برای هر جمله با زمان‌بندی دقیق به فریم، تلفظ فارسی و ثبت رضایت صاحب صدا.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-previs": {
+  "cinatech-05-previs": {
    "domain": "film",
    "fa": "هاب پیش‌نمایش سیناتک: چیدمان سه‌بعدی و دوربین در Blender، استوری‌برد، انیماتیک و ویدیوی مرجع هم‌قاب، پیش از هر هزینه.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-image": {
+  "cinatech-06-image": {
    "domain": "image",
    "fa": "هاب تصویر سیناتک: قاب‌های مصرفی هر کلیپ (شروع، پایان، پل) و بستهٔ سفارش تصویر برای مالک و Codex، با بازبینی پیش از ویدیو.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-video": {
+  "cinatech-07-video": {
    "domain": "aivideo",
    "fa": "هاب ویدیوی سیناتک: حلقهٔ ساخت هر کلیپ با Gate B، روال درخواست پولی، بازبینی هر برداشت، انتخاب هنری مالک و فریم آخر واقعی برای کلیپ بعد.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-post": {
+  "cinatech-08-post": {
    "domain": "edit",
    "fa": "هاب پس‌تولید سیناتک: تدوین تا قفل تصویر با قرارداد edit.json، پایان‌کاری (لب، جلوه، افزایش وضوح، رنگ) از مسیر FFmpeg یا DaVinci Resolve، و ساخت مستر.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-resolve": {
+  "cinatech-tool-resolve": {
    "domain": "edit",
-   "fa": "اسکیل تخصصی DaVinci Resolve زیر نظر cinatech-post: آمادگی و تشخیص نسخه، ورود تایم‌لاین و تطبیق، Super Scale، LUT پایه، نشانه‌ها و صف خروجی با اسکریپت رسمی (هنوز روی Resolve آزموده نشده).",
+   "fa": "اسکیل تخصصی DaVinci Resolve زیر نظر cinatech-08-post: آمادگی و تشخیص نسخه، ورود تایم‌لاین و تطبیق، Super Scale، LUT پایه، نشانه‌ها و صف خروجی با اسکریپت رسمی (هنوز روی Resolve آزموده نشده).",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-sound": {
+  "cinatech-09-sound": {
    "domain": "audio",
    "fa": "هاب صدای سیناتک بعد از قفل تصویر: فهرست نیاز صدا با حقوق و منبع، افکت آماده پیش از تولید، موسیقی، میکس و لایه‌ها هم‌طول تدوین.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-qc": {
+  "cinatech-10-qc": {
    "domain": "edit",
    "fa": "هاب کنترل کیفیت سیناتک: بازبینی کامل مستر نامزد (Gate D، ایراد هوش مصنوعی، مشخصات فنی، صدا، زیرنویس، حقوق) توسط بازبینی که سازنده نیست.",
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-release": {
+  "cinatech-12-release": {
    "domain": "marketing",
    "fa": "هاب انتشار سیناتک: کنترل حقوق و شرایط مقصد، اجازهٔ انتشار مالک، متن‌های انتشار، رسید، بایگانی و مرور هزینهٔ واقعی.",
    "source": "my-skills",
@@ -5817,19 +5817,19 @@
   "test-driven-development",
   "verification-before-completion",
   "writing-plans",
-  "cinatech-studio",
-  "cinatech-development",
-  "cinatech-route",
-  "cinatech-assets",
-  "cinatech-voice",
-  "cinatech-previs",
-  "cinatech-image",
-  "cinatech-video",
-  "cinatech-post",
-  "cinatech-sound",
-  "cinatech-qc",
-  "cinatech-export",
-  "cinatech-release"
+  "cinatech-00-studio",
+  "cinatech-01-development",
+  "cinatech-02-route",
+  "cinatech-03-assets",
+  "cinatech-04-voice",
+  "cinatech-05-previs",
+  "cinatech-06-image",
+  "cinatech-07-video",
+  "cinatech-08-post",
+  "cinatech-09-sound",
+  "cinatech-10-qc",
+  "cinatech-11-export",
+  "cinatech-12-release"
  ],
  "archived": {
   "3d-asset-generation": {
@@ -10228,9 +10228,26 @@
  "report_rules": [
   "LANGUAGE: Everything the user reads (answers, questions, progress notes, summaries, final reports) must be in Persian, whatever language the prompt, the skill file, the tool output or the source material is in. Keep code, commands, file names, API names and established technical terms in English inside the Persian text.",
   "FINAL REPORT: When a task or stage ends, give a complete Persian report with these headings: «درخواست» (what was asked), «کارهای انجام‌شده» (every step done, skills and tools used, files created or changed with full paths, measured numbers), «نتیجه و کیفیت» (what was checked and what was not), «مشکلات و راه‌حل‌ها», «کارهای باقی‌مانده» (what is left, what is blocked, what needs the user's decision or approval) and «گام بعدی پیشنهادی». Be honest: say plainly what failed, what was skipped and what nobody has verified. Never write only «done».",
-  "SAVE EVERY REPORT: Save each final report as a Word file (.docx) only, no .md copy, in the project's `گزارش‌ها` folder, named `YYYY-MM-DD_HHMM_<موضوع>.docx` (create the folder if missing, never overwrite an older report). Draft in Markdown in the scratchpad and convert it (cinatech-export `scripts/to_word.py`). The same Word-only rule applies to every deliverable document. Outputs of the specialist skills you used (QA reports, continuity logs, source lists, checklists) are saved there too or linked from the report.",
+  "SAVE EVERY REPORT: Save each final report as a Word file (.docx) only, no .md copy, in the project's `گزارش‌ها` folder, named `YYYY-MM-DD_HHMM_<موضوع>.docx` (create the folder if missing, never overwrite an older report). Draft in Markdown in the scratchpad and convert it (cinatech-11-export `scripts/to_word.py`). The same Word-only rule applies to every deliverable document. Outputs of the specialist skills you used (QA reports, continuity logs, source lists, checklists) are saved there too or linked from the report.",
   "PROJECT HISTORY: Keep an append-only journal `گزارش‌ها/پرونده_پروژه.md`. At the start of work in a project, if this file exists, read it and continue from it instead of starting over. At the end of every task or stage, append one dated entry: what was done, decisions made and why, files and tools used, what is still open. Never delete or rewrite older entries; to correct one, add a new entry that says so.",
   "WHERE: In a real project folder use that folder. If the work is in a scratch workspace, home folder or drive root, save the same files in `Documents\\گزارش‌های_کار\\<نام پروژه>\\` in the user's home folder (a scratch workspace is deleted with the session) and tell the user the path.",
   "PRIVACY: Never write passwords, API keys, tokens or the user's private data into reports or the journal. Report what was sent to or paid at an outside service (service name, what, cost) but not the secrets."
- ]
+ ],
+ "renamed": {
+  "cinatech-studio": "cinatech-00-studio",
+  "cinatech-development": "cinatech-01-development",
+  "cinatech-route": "cinatech-02-route",
+  "cinatech-assets": "cinatech-03-assets",
+  "cinatech-voice": "cinatech-04-voice",
+  "cinatech-previs": "cinatech-05-previs",
+  "cinatech-image": "cinatech-06-image",
+  "cinatech-video": "cinatech-07-video",
+  "cinatech-post": "cinatech-08-post",
+  "cinatech-sound": "cinatech-09-sound",
+  "cinatech-qc": "cinatech-10-qc",
+  "cinatech-export": "cinatech-11-export",
+  "cinatech-release": "cinatech-12-release",
+  "cinatech-state": "cinatech-tool-state",
+  "cinatech-resolve": "cinatech-tool-resolve"
+ }
 }

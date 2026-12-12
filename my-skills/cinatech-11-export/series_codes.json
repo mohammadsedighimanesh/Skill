@@ -1,0 +1,40 @@
+{
+  "_about": "Series code registry for cinatech-11-export. Add a new series the first time it is exported (the skill asks once). folder = the series folder name under G:\\04) CinaTech Studio.",
+  "series": {
+    "QC": {
+      "fa": "قصه‌های شب چله",
+      "en": "Yalda Night Tales",
+      "folder": "04- قصه‌های شب چله",
+      "kids": true,
+      "world_color": "#FFC53D"
+    },
+    "SL": {
+      "fa": "سرزمین لالایی",
+      "en": "Lullaby Land",
+      "folder": "05- سرزمین لالایی",
+      "kids": true,
+      "world_color": "#A99BF0"
+    },
+    "DK": {
+      "fa": "دیوهای کوچک",
+      "en": "Little Divs",
+      "folder": "02- دیوهای کوچک",
+      "kids": true,
+      "world_color": "#FFC53D"
+    },
+    "MK": {
+      "fa": "مثنوی کوچک",
+      "en": "Little Masnavi",
+      "folder": "03- مثنوی کوچک",
+      "kids": true,
+      "world_color": "#FFC53D"
+    },
+    "SHB": {
+      "fa": "موزیک ویدئو شب تموم شد",
+      "en": "Shab Tamoom Shod",
+      "folder": "شب تموم شد - موزیک ویدئو",
+      "kids": false,
+      "world_color": "#FFC53D"
+    }
+  }
+}
