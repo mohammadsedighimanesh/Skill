@@ -133,11 +133,29 @@
    "path": "skills/api-design",
    "domain": "backend"
   },
+  "app-store-screenshots": {
+   "repo": "ParthJadhav/app-store-screenshots",
+   "ref": "HEAD",
+   "path": "skills/app-store-screenshots",
+   "domain": "app"
+  },
   "apple-design": {
    "repo": "emilkowalski/skills",
    "ref": "main",
    "path": "skills/apple-design",
-   "domain": "uiux"
+   "domain": "frontend"
+  },
+  "apple-hig-design": {
+   "repo": "dickwu/apple-design-skill",
+   "ref": "HEAD",
+   "path": "plugin/skills/apple-design",
+   "domain": "frontend"
+  },
+  "apple-liquid-glass": {
+   "repo": "xenitV1/liquid-glass-skill",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "frontend"
   },
   "architecture-decision-records": {
    "repo": "affaan-m/ECC",
@@ -156,6 +174,12 @@
    "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
    "path": "plugins/wealth-management/skills/asset-allocation",
    "domain": "finance"
+  },
+  "async-python-patterns": {
+   "repo": "wshobson/agents",
+   "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+   "path": "plugins/python-development/skills/async-python-patterns",
+   "domain": "backend"
   },
   "attribution": {
    "repo": "coreyhaines31/marketingskills",
@@ -199,6 +223,12 @@
    "path": "plugins/quantitative-trading/skills/backtesting-frameworks",
    "domain": "finance"
   },
+  "bang-motion": {
+   "repo": "bangtutorial/bang-motion",
+   "ref": "c1aa65e921c970d858705fcb4a53a8294d1a4131",
+   "path": "",
+   "domain": "motion"
+  },
   "beat-sync-editing": {
    "repo": "iart-ai/motion-design-skills",
    "ref": "main",
@@ -220,13 +250,13 @@
    "repo": "anthropics/skills",
    "ref": "main",
    "path": "skills/brand-guidelines",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "brand-motion-guidelines": {
    "repo": "iart-ai/freelance-motion-skills",
    "ref": "main",
    "path": "skills/brand-motion-guidelines",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "break-ui": {
    "repo": "emilkowalski/skills",
@@ -239,6 +269,12 @@
    "ref": "0861fbcfe4f78c50eaafc202f5fb7661d641ddff",
    "path": "skills/building-components",
    "domain": "frontend"
+  },
+  "building-pydantic-ai-agents": {
+   "repo": "pydantic/skills",
+   "ref": "HEAD",
+   "path": "plugins/ai/skills/building-pydantic-ai-agents",
+   "domain": "backend"
   },
   "bw-album-conceptualizer": {
    "repo": "bitwize-music-studio/claude-ai-music-skills",
@@ -299,6 +335,54 @@
    "ref": "main",
    "path": "skills/cinematography/camera-lighting",
    "domain": "film"
+  },
+  "capacitor-app-creation": {
+   "repo": "capawesome-team/skills",
+   "ref": "HEAD",
+   "path": "skills/capacitor-app-creation",
+   "domain": "app"
+  },
+  "capacitor-app-development": {
+   "repo": "capawesome-team/skills",
+   "ref": "HEAD",
+   "path": "skills/capacitor-app-development",
+   "domain": "app"
+  },
+  "capacitor-app-store": {
+   "repo": "Cap-go/capgo-skills",
+   "ref": "HEAD",
+   "path": "plugins/capacitor-deployment/skills/capacitor-app-store",
+   "domain": "app"
+  },
+  "capacitor-expert": {
+   "repo": "capawesome-team/skills",
+   "ref": "HEAD",
+   "path": "skills/capacitor-expert",
+   "domain": "app"
+  },
+  "capacitor-offline-first": {
+   "repo": "Cap-go/capgo-skills",
+   "ref": "HEAD",
+   "path": "plugins/capacitor-features/skills/capacitor-offline-first",
+   "domain": "app"
+  },
+  "capacitor-plugins": {
+   "repo": "capawesome-team/skills",
+   "ref": "HEAD",
+   "path": "skills/capacitor-plugins",
+   "domain": "app"
+  },
+  "capacitor-react": {
+   "repo": "capawesome-team/skills",
+   "ref": "HEAD",
+   "path": "skills/capacitor-react",
+   "domain": "app"
+  },
+  "capacitor-security": {
+   "repo": "Cap-go/capgo-skills",
+   "ref": "HEAD",
+   "path": "plugins/capacitor-quality/skills/capacitor-security",
+   "domain": "app"
   },
   "caption-animation": {
    "repo": "iart-ai/tiktok-video-skills",
@@ -388,6 +472,12 @@
    "repo": "addyosmani/agent-skills",
    "ref": "main",
    "path": "skills/code-review-and-quality",
+   "domain": "backend"
+  },
+  "code-simplification": {
+   "repo": "addyosmani/agent-skills",
+   "ref": "main",
+   "path": "skills/code-simplification",
    "domain": "backend"
   },
   "codex-canvas-design": {
@@ -534,6 +624,12 @@
    "path": "skills/copywriting",
    "domain": "marketing"
   },
+  "core-web-vitals": {
+   "repo": "addyosmani/web-quality-skills",
+   "ref": "HEAD",
+   "path": "skills/core-web-vitals",
+   "domain": "frontend"
+  },
   "counterparty-risk": {
    "repo": "JoelLewis/finance_skills",
    "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
@@ -576,6 +672,12 @@
    "path": ".claude/skills/d3-viz",
    "domain": "general"
   },
+  "data-quality-checker": {
+   "repo": "tradermonty/claude-trading-skills",
+   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "path": "skills/data-quality-checker",
+   "domain": "finance"
+  },
   "database-migrations": {
    "repo": "affaan-m/ECC",
    "ref": "main",
@@ -605,6 +707,24 @@
    "ref": "main",
    "path": "skills/deployment-patterns",
    "domain": "backend"
+  },
+  "design-it": {
+   "repo": "sickn33/agentic-awesome-skills",
+   "ref": "HEAD",
+   "path": "skills/design-it",
+   "domain": "frontend"
+  },
+  "design-postgres-tables": {
+   "repo": "timescale/pg-aiguide",
+   "ref": "HEAD",
+   "path": "skills/design-postgres-tables",
+   "domain": "backend"
+  },
+  "design-style": {
+   "repo": "yanliudesign/design-style-skill",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "frontend"
   },
   "developmental-editor": {
    "repo": "Calliope-Editor/writing-skills",
@@ -654,16 +774,52 @@
    "path": "skills/dispatching-parallel-agents",
    "domain": "general"
   },
+  "diversification": {
+   "repo": "JoelLewis/finance_skills",
+   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "path": "plugins/wealth-management/skills/diversification",
+   "domain": "finance"
+  },
+  "django-celery-expert": {
+   "repo": "vintasoftware/django-ai-plugins",
+   "ref": "HEAD",
+   "path": "plugins/django-celery-expert/skills/django-celery-expert",
+   "domain": "backend"
+  },
+  "django-expert": {
+   "repo": "vintasoftware/django-ai-plugins",
+   "ref": "HEAD",
+   "path": "plugins/django-expert/skills/django-expert",
+   "domain": "backend"
+  },
   "django-patterns": {
    "repo": "affaan-m/ECC",
    "ref": "main",
    "path": "skills/django-patterns",
    "domain": "backend"
   },
+  "django-safe-migration": {
+   "repo": "vintasoftware/django-ai-plugins",
+   "ref": "HEAD",
+   "path": "plugins/django-safe-migration/skills/django-safe-migration",
+   "domain": "backend"
+  },
   "django-security": {
    "repo": "affaan-m/ECC",
    "ref": "main",
    "path": "skills/django-security",
+   "domain": "backend"
+  },
+  "docker-build-strategies": {
+   "repo": "docker/skills",
+   "ref": "HEAD",
+   "path": "skills/docker-build-strategies",
+   "domain": "backend"
+  },
+  "docker-compose-patterns": {
+   "repo": "docker/skills",
+   "ref": "HEAD",
+   "path": "skills/docker-compose-patterns",
    "domain": "backend"
   },
   "docker-patterns": {
@@ -720,6 +876,12 @@
    "path": "plugins/expo/skills/eas-app-stores",
    "domain": "app"
   },
+  "edge-to-edge": {
+   "repo": "android/skills",
+   "ref": "HEAD",
+   "path": "system/edge-to-edge",
+   "domain": "app"
+  },
   "editorial-review": {
    "repo": "danjdewhurst/story-skills",
    "ref": "main",
@@ -766,7 +928,7 @@
    "repo": "emilkowalski/skills",
    "ref": "main",
    "path": "skills/emil-design-eng",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "error-handling": {
    "repo": "affaan-m/ECC",
@@ -851,6 +1013,18 @@
    "path": "plugins/expo/skills/expo-upgrade",
    "domain": "app"
   },
+  "exposure-coach": {
+   "repo": "tradermonty/claude-trading-skills",
+   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "path": "skills/exposure-coach",
+   "domain": "finance"
+  },
+  "fastapi": {
+   "repo": "fastapi/fastapi",
+   "ref": "HEAD",
+   "path": "fastapi/.agents/skills/fastapi",
+   "domain": "backend"
+  },
   "fastapi-patterns": {
    "repo": "affaan-m/ECC",
    "ref": "main",
@@ -892,10 +1066,22 @@
    "path": "skills/fix-layout-shift",
    "domain": "frontend"
   },
+  "flutter-add-integration-test": {
+   "repo": "flutter/agent-plugins",
+   "ref": "HEAD",
+   "path": "skills/flutter-add-integration-test",
+   "domain": "app"
+  },
   "flutter-add-widget-test": {
    "repo": "flutter/skills",
    "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
    "path": "skills/flutter-add-widget-test",
+   "domain": "app"
+  },
+  "flutter-animating-apps": {
+   "repo": "nexu-io/open-design",
+   "ref": "main",
+   "path": "skills/flutter-animating-apps",
    "domain": "app"
   },
   "flutter-apply-architecture-best-practices": {
@@ -908,6 +1094,12 @@
    "repo": "flutter/skills",
    "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
    "path": "skills/flutter-build-responsive-layout",
+   "domain": "app"
+  },
+  "flutter-fix-layout-issues": {
+   "repo": "flutter/agent-plugins",
+   "ref": "HEAD",
+   "path": "skills/flutter-fix-layout-issues",
    "domain": "app"
   },
   "flutter-setup-declarative-routing": {
@@ -927,6 +1119,12 @@
    "ref": "main",
    "path": ".claude/skills/flux-best-practices",
    "domain": "image"
+  },
+  "forward-risk": {
+   "repo": "JoelLewis/finance_skills",
+   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "path": "plugins/wealth-management/skills/forward-risk",
+   "domain": "finance"
   },
   "frame-build-minimal": {
    "repo": "nexu-io/open-design",
@@ -1011,6 +1209,11 @@
    "path": "skills/gestures",
    "domain": "frontend"
   },
+  "glisse": {
+   "vendor": true,
+   "repo": "0kzh/glisse",
+   "domain": "frontend"
+  },
   "google-ads-audit": {
    "repo": "irinabuht12-oss/marketing-skills",
    "ref": "main",
@@ -1027,11 +1230,23 @@
    "path": ".agents/skills/gsap-core",
    "domain": "motion"
   },
+  "gsap-performance": {
+   "repo": "greensock/gsap-skills",
+   "ref": "HEAD",
+   "path": "skills/gsap-performance",
+   "domain": "frontend"
+  },
   "gsap-plugins": {
    "repo": "openmontageinc/openmontage",
    "ref": "main",
    "path": ".agents/skills/gsap-plugins",
    "domain": "motion"
+  },
+  "gsap-react": {
+   "repo": "greensock/gsap-skills",
+   "ref": "HEAD",
+   "path": "skills/gsap-react",
+   "domain": "frontend"
   },
   "gsap-scrolltrigger": {
    "repo": "openmontageinc/openmontage",
@@ -1243,6 +1458,12 @@
    "path": "skills/higgsfield-workspaces",
    "domain": "aivideo"
   },
+  "historical-risk": {
+   "repo": "JoelLewis/finance_skills",
+   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "path": "plugins/wealth-management/skills/historical-risk",
+   "domain": "finance"
+  },
   "huashu-art-motion": {
    "repo": "nexu-io/open-design",
    "ref": "main",
@@ -1250,33 +1471,21 @@
    "domain": "motion"
   },
   "hyperframes": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/hyperframes",
+   "repo": "heygen-com/hyperframes",
+   "ref": "HEAD",
+   "path": "skills/hyperframes",
    "domain": "motion"
   },
-  "hyperframes-animation": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/hyperframes-animation",
+  "hyperframes-cli": {
+   "repo": "heygen-com/hyperframes",
+   "ref": "HEAD",
+   "path": "skills/hyperframes-cli",
    "domain": "motion"
   },
-  "hyperframes-core": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/hyperframes-core",
-   "domain": "motion"
-  },
-  "hyperframes-creative": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/hyperframes-creative",
-   "domain": "motion"
-  },
-  "hyperframes-media": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/hyperframes-media",
+  "hyperframes-registry": {
+   "repo": "heygen-com/hyperframes",
+   "ref": "HEAD",
+   "path": "skills/hyperframes-registry",
    "domain": "motion"
   },
   "hypothesis-generation": {
@@ -1301,7 +1510,7 @@
    "repo": "pbakaus/impeccable",
    "ref": "main",
    "path": ".pi/skills/impeccable",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "improve-animations": {
    "repo": "emilkowalski/skills",
@@ -1333,6 +1542,12 @@
    "path": "skills/isometric-animation",
    "domain": "motion"
   },
+  "karaoke-captions": {
+   "repo": "AI-Builder-Club/skills",
+   "ref": "main",
+   "path": "skills/karaoke-captions",
+   "domain": "motion"
+  },
   "kinetic-typography": {
    "repo": "iart-ai/kinetic-typography-skills",
    "ref": "main",
@@ -1357,6 +1572,12 @@
    "path": "skills/launch",
    "domain": "marketing"
   },
+  "launch-video": {
+   "repo": "iart-ai/ad-video-skills",
+   "ref": "main",
+   "path": "skills/launch-video",
+   "domain": "motion"
+  },
   "lbo-model": {
    "repo": "anthropics/financial-services",
    "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
@@ -1373,7 +1594,7 @@
    "repo": "emilkowalski/skills",
    "ref": "main",
    "path": "skills/learn-taste",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "line-editing": {
    "repo": "danjdewhurst/story-skills",
@@ -1399,6 +1620,12 @@
    "path": "skills/literature-review",
    "domain": "research"
   },
+  "logfire-instrumentation": {
+   "repo": "pydantic/skills",
+   "ref": "HEAD",
+   "path": "plugins/logfire/skills/logfire-instrumentation",
+   "domain": "backend"
+  },
   "logo-animation": {
    "repo": "iart-ai/motion-design-skills",
    "ref": "main",
@@ -1408,7 +1635,7 @@
   "logo-design": {
    "vendor": true,
    "repo": "kaankiziltug/logo-design-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "lottie-bodymovin": {
    "repo": "openmontageinc/openmontage",
@@ -1481,6 +1708,12 @@
    "ref": "main",
    "path": "skills/marketing-psychology",
    "domain": "marketing"
+  },
+  "material-design-3": {
+   "repo": "skydashnet/material-design-3-ui-skill",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "frontend"
   },
   "mc-ai-tell-audit": {
    "repo": "jtydhr88/music-composition-skills",
@@ -1614,6 +1847,12 @@
    "path": "plugins/music-composition/skills/mc-workflow",
    "domain": "music"
   },
+  "media-use": {
+   "repo": "heygen-com/hyperframes",
+   "ref": "HEAD",
+   "path": "skills/media-use",
+   "domain": "motion"
+  },
   "meta-ads-audit": {
    "repo": "irinabuht12-oss/marketing-skills",
    "ref": "main",
@@ -1638,11 +1877,29 @@
    "path": "skills/mobile-native",
    "domain": "app"
   },
+  "mockup-device-3d": {
+   "repo": "nexu-io/open-design",
+   "ref": "main",
+   "path": "skills/mockup-device-3d",
+   "domain": "frontend"
+  },
   "model-adaptation": {
    "repo": "0xhughs/director-skills",
    "ref": "main",
    "path": "skills/model-adaptation",
    "domain": "aivideo"
+  },
+  "mongodb-query-optimizer": {
+   "repo": "mongodb/agent-skills",
+   "ref": "HEAD",
+   "path": "skills/mongodb-query-optimizer",
+   "domain": "backend"
+  },
+  "mongodb-schema-design": {
+   "repo": "mongodb/agent-skills",
+   "ref": "HEAD",
+   "path": "skills/mongodb-schema-design",
+   "domain": "backend"
   },
   "motion-art-direction": {
    "repo": "iart-ai/motion-design-skills",
@@ -1668,12 +1925,6 @@
    "path": "skills/motion-design",
    "domain": "motion"
   },
-  "motion-graphics": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/motion-graphics",
-   "domain": "motion"
-  },
   "motion-pricing": {
    "repo": "iart-ai/freelance-motion-skills",
    "ref": "main",
@@ -1684,6 +1935,12 @@
    "repo": "mattypark/Motion-graphics-skill",
    "ref": "main",
    "path": "skills/motion-video-director",
+   "domain": "motion"
+  },
+  "motionmaxxing": {
+   "repo": "Tejashmakwana/motionmaxxing",
+   "ref": "HEAD",
+   "path": "",
    "domain": "motion"
   },
   "mp-diagnosing-bugs": {
@@ -1703,6 +1960,11 @@
    "ref": "main",
    "path": "skills/productivity/handoff",
    "domain": "general"
+  },
+  "mp-resolving-merge-conflicts": {
+   "vendor": true,
+   "repo": "mattpocock/skills",
+   "domain": "backend"
   },
   "mp-teach": {
    "repo": "mattpocock/skills",
@@ -1872,11 +2134,11 @@
    "path": "zustand-state-management",
    "domain": "frontend"
   },
-  "music-to-video": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/music-to-video",
-   "domain": "motion"
+  "mysql": {
+   "repo": "planetscale/database-skills",
+   "ref": "HEAD",
+   "path": "skills/mysql",
+   "domain": "backend"
   },
   "narrative-nonfiction": {
    "repo": "rhavekost/author-toolkit",
@@ -1900,13 +2162,13 @@
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/critique",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-dashboard": {
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/dashboard",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-digital-eguide": {
    "repo": "nexu-io/open-design",
@@ -2032,7 +2294,7 @@
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/mobile-app",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-pm-spec": {
    "repo": "nexu-io/open-design",
@@ -2040,11 +2302,23 @@
    "path": "design-templates/pm-spec",
    "domain": "docs"
   },
+  "od-tpl-pricing-page": {
+   "repo": "nexu-io/open-design",
+   "ref": "main",
+   "path": "design-templates/pricing-page",
+   "domain": "frontend"
+  },
   "od-tpl-replit-deck": {
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/replit-deck",
    "domain": "docs"
+  },
+  "od-tpl-saas-landing": {
+   "repo": "nexu-io/open-design",
+   "ref": "main",
+   "path": "design-templates/saas-landing",
+   "domain": "frontend"
   },
   "od-tpl-social-carousel": {
    "repo": "nexu-io/open-design",
@@ -2068,7 +2342,7 @@
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/tweaks",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-waitlist-page": {
    "repo": "nexu-io/open-design",
@@ -2080,37 +2354,43 @@
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/web-prototype",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-wireframe-annotated": {
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/wireframe-annotated",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-wireframe-greybox": {
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/wireframe-greybox",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-wireframe-mobile-flow": {
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/wireframe-mobile-flow",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "od-tpl-wireframe-sketch": {
    "repo": "nexu-io/open-design",
    "ref": "main",
    "path": "design-templates/wireframe-sketch",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "offers": {
    "repo": "coreyhaines31/marketingskills",
    "ref": "main",
    "path": "skills/offers",
    "domain": "marketing"
+  },
+  "offline-first-pwa": {
+   "repo": "mattiasgeniar/offline-first-pwa",
+   "ref": "HEAD",
+   "path": "",
+   "domain": "frontend"
   },
   "onboarding": {
    "repo": "coreyhaines31/marketingskills",
@@ -2129,6 +2409,12 @@
    "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
    "path": "skills/options-strategy-advisor",
    "domain": "finance"
+  },
+  "owasp-security": {
+   "repo": "agamm/claude-code-owasp",
+   "ref": "HEAD",
+   "path": ".claude/skills/owasp-security",
+   "domain": "backend"
   },
   "paper-self-review": {
    "repo": "Galaxy-Dawn/claude-scholar",
@@ -2160,11 +2446,23 @@
    "path": "",
    "domain": "research"
   },
+  "pgvector-semantic-search": {
+   "repo": "timescale/pg-aiguide",
+   "ref": "HEAD",
+   "path": "skills/pgvector-semantic-search",
+   "domain": "backend"
+  },
   "pick-ui-library": {
    "repo": "emilkowalski/skills",
    "ref": "main",
    "path": "skills/pick-ui-library",
    "domain": "frontend"
+  },
+  "play-policy-insights": {
+   "repo": "android/skills",
+   "ref": "HEAD",
+   "path": "play/play-policy-insights",
+   "domain": "app"
   },
   "playwright-recording": {
    "repo": "openmontageinc/openmontage",
@@ -2195,6 +2493,18 @@
    "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
    "path": "skills/position-sizer",
    "domain": "finance"
+  },
+  "postgres": {
+   "repo": "timescale/pg-aiguide",
+   "ref": "HEAD",
+   "path": "skills/postgres",
+   "domain": "backend"
+  },
+  "postgres-database-migration": {
+   "repo": "timescale/pg-aiguide",
+   "ref": "HEAD",
+   "path": "skills/postgres-database-migration",
+   "domain": "backend"
   },
   "postgres-patterns": {
    "repo": "affaan-m/ECC",
@@ -2278,7 +2588,7 @@
    "repo": "emilkowalski/skills",
    "ref": "main",
    "path": "skills/prototype",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "psychic-distance": {
    "repo": "Calliope-Editor/writing-skills",
@@ -2297,6 +2607,12 @@
    "ref": "main",
    "path": "skills/publishing",
    "domain": "book"
+  },
+  "pydantic": {
+   "repo": "pydantic/skills",
+   "ref": "HEAD",
+   "path": "plugins/pydantic/skills/pydantic",
+   "domain": "backend"
   },
   "pysk-excalidraw-ai": {
    "repo": "jiatastic/open-python-skills",
@@ -2345,6 +2661,12 @@
    "repo": "obra/superpowers",
    "domain": "general"
   },
+  "redis-core": {
+   "repo": "redis/agent-skills",
+   "ref": "HEAD",
+   "path": "plugins/redis-development/skills/redis-core",
+   "domain": "backend"
+  },
   "referrals": {
    "repo": "coreyhaines31/marketingskills",
    "ref": "main",
@@ -2374,6 +2696,11 @@
    "ref": "main",
    "path": "skills/remotion-render",
    "domain": "motion"
+  },
+  "requesting-code-review": {
+   "vendor": true,
+   "repo": "obra/superpowers",
+   "domain": "backend"
   },
   "research": {
    "repo": "danjdewhurst/story-skills",
@@ -2405,6 +2732,12 @@
    "path": "plugins/vertical-plugins/private-equity/skills/returns-analysis",
    "domain": "finance"
   },
+  "reverse-any-video": {
+   "repo": "heygen-com/hyperframes",
+   "ref": "HEAD",
+   "path": "skills/reverse-any-video",
+   "domain": "motion"
+  },
   "reverse-engineer-marketing": {
    "repo": "coreyhaines31/marketingskills",
    "ref": "main",
@@ -2434,6 +2767,12 @@
    "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
    "path": "plugins/quantitative-trading/skills/risk-metrics-calculation",
    "domain": "finance"
+  },
+  "ruff": {
+   "repo": "astral-sh/agent-plugins",
+   "ref": "HEAD",
+   "path": "plugins/astral/skills/ruff",
+   "domain": "backend"
   },
   "sales-enablement": {
    "repo": "coreyhaines31/marketingskills",
@@ -2494,6 +2833,12 @@
    "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
    "path": "skills/sector-analyst",
    "domain": "finance"
+  },
+  "security-and-hardening": {
+   "repo": "addyosmani/agent-skills",
+   "ref": "main",
+   "path": "skills/security-and-hardening",
+   "domain": "backend"
   },
   "security-review": {
    "repo": "affaan-m/ECC",
@@ -2565,6 +2910,12 @@
    "repo": "trailofbits/skills",
    "ref": "149d7b21f4067765b82e67029730b42d228ef4b4",
    "path": "plugins/sharp-edges/skills/sharp-edges",
+   "domain": "backend"
+  },
+  "shipping-and-launch": {
+   "repo": "addyosmani/agent-skills",
+   "ref": "main",
+   "path": "skills/shipping-and-launch",
    "domain": "backend"
   },
   "short-drama": {
@@ -2693,6 +3044,12 @@
    "path": ".claude/skills/sound-effects",
    "domain": "motion"
   },
+  "sql-optimization-patterns": {
+   "repo": "sickn33/agentic-awesome-skills",
+   "ref": "HEAD",
+   "path": "skills/sql-optimization-patterns",
+   "domain": "backend"
+  },
   "statistical-analysis": {
    "repo": "K-Dense-AI/scientific-agent-skills",
    "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
@@ -2716,6 +3073,12 @@
    "ref": "2946882adfee307ac5f3ab9954595df375d630a7",
    "path": "skills/stripe-best-practices",
    "domain": "backend"
+  },
+  "style-sampling": {
+   "repo": "heygen-com/hyperframes",
+   "ref": "HEAD",
+   "path": "skills/style-sampling",
+   "domain": "motion"
   },
   "subagent-driven-development": {
    "vendor": true,
@@ -2850,43 +3213,43 @@
   "taste-brutalist-skill": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-image-to-code-skill": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-imagegen-frontend-mobile": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-imagegen-frontend-web": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-minimalist-skill": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-redesign-skill": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-skill": {
    "repo": "Leonxlnx/taste-skill",
    "ref": "main",
    "path": "skills/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "taste-soft-skill": {
    "vendor": true,
    "repo": "Leonxlnx/taste-skill",
-   "domain": "uiux"
+   "domain": "frontend"
   },
   "tauri-v2": {
    "repo": "pedronauck/skills",
@@ -3011,7 +3374,13 @@
    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
    "ref": "main",
    "path": ".claude/skills/ui-ux-pro-max",
-   "domain": "uiux"
+   "domain": "frontend"
+  },
+  "uv": {
+   "repo": "astral-sh/agent-plugins",
+   "ref": "HEAD",
+   "path": "plugins/astral/skills/uv",
+   "domain": "backend"
   },
   "venue-templates": {
    "repo": "K-Dense-AI/scientific-agent-skills",
@@ -3162,11 +3531,17 @@
    "path": "plugins/wealth-management/skills/volatility-modeling",
    "domain": "finance"
   },
-  "website-to-video": {
-   "repo": "openmontageinc/openmontage",
-   "ref": "main",
-   "path": ".agents/skills/website-to-video",
-   "domain": "motion"
+  "web-quality-audit": {
+   "repo": "addyosmani/web-quality-skills",
+   "ref": "HEAD",
+   "path": "skills/web-quality-audit",
+   "domain": "frontend"
+  },
+  "webapp-to-capacitor": {
+   "repo": "Cap-go/capgo-skills",
+   "ref": "HEAD",
+   "path": "plugins/capacitor-app-migrations/skills/webapp-to-capacitor",
+   "domain": "app"
   },
   "whiteboard-animation": {
    "repo": "iart-ai/explainer-video-skills",

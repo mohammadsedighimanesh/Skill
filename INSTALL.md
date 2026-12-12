@@ -1,9 +1,9 @@
 # SkillClaude — installation guide (for people and for AI agents)
 
-This folder is a complete, portable skill system: 16 domain hubs (film, image, AI video, audio, music,
-editing, motion, book, research, docs, UI/UX, frontend, backend, apps, finance & risk, marketing),
-about 600 registered skills, the user's own skills (including the CinaTech AI-filmmaking hubs
-`cinatech-*`), automatic routing, and a skill manager.
+This folder is a complete, portable skill system: 15 domain hubs (film, image, AI video, audio, music,
+editing, motion, book, research, docs, UI/UX and frontend, backend, apps, finance & risk, marketing),
+about 690 registered skills, the user's own skills (including the CinaTech AI-filmmaking hubs
+`cinatech-*` and the Novarvand line `novarvand-*`), automatic routing, and a skill manager.
 
 ## For an AI agent (Claude Code or Codex) asked to "install this"
 

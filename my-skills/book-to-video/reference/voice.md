@@ -20,7 +20,7 @@ Engine comes from `00_settings.json → voice.engine`. Input for every engine: `
 - `pip install edge-tts`, one file per line: `edge-tts --voice fa-IR-FaridNeural --text "…" --write-media L01.mp3`, then the same trim/loudness/timing steps (reuse tts_moss.py functions or ffmpeg).
 
 ## elevenlabs (paid)
-- Use the ElevenLabs connector or `elevenlabs-text-to-speech` skill. Before generating, show total characters and the estimated credits; generate only after a clear yes; no automatic retries. Model with Persian support (multilingual v2 / v3); add a pronunciation dictionary for terms.
+- Use the ElevenLabs connector or `elevenlabs-text-to-speech` skill. Before generating, show total characters and the estimated credits; generate only after a clear yes; no automatic retries. Model with Persian support (v3 or a newer one that lists it; multilingual v2 does not list Persian, check the model list first); add a pronunciation dictionary for terms.
 
 ## user-recording
 - The user reads `02_script_E01.md` line by line (one file per line ID, or one long file). For one long file, cut by silence and align with Whisper timestamps.

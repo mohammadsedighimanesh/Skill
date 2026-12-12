@@ -210,10 +210,8 @@
     {
      "title": "تیتراژ، تیزر و موشن",
      "skills": [
-      "motion-graphics",
       "kinetic-typography",
-      "promo-video",
-      "hyperframes"
+      "promo-video"
      ],
      "output": "14_teaser/",
      "note": "for bigger motion work switch to motion-studio"
@@ -837,6 +835,8 @@
    "title_en": "Motion graphics studio",
    "about_en": "motion graphics and animation: explainer videos, logo animation, kinetic typography, promos, lower thirds, charts, 3D and code-based video (Remotion, HyperFrames, GSAP, Manim, Three.js, After Effects)",
    "triggers_fa": [
+    "نوآروند موشن",
+    "موشن شیشه‌ای",
     "موشن",
     "موشن‌گرافیک",
     "انیمیشن",
@@ -864,21 +864,33 @@
     "After Effects",
     "book to video"
    ],
-   "intro": "Plan the piece first (brief, style, storyboard), then build it with one engine. Do not mix engines in one piece unless asked.",
+   "intro": "For a whole piece from a topic, open `novarvand-Motion-00-Studio` first. For one part of a job use the matching stage. Plan first, then build with one engine.",
    "rules": [
     "Always open `filmguard` (FilmGuard) first and follow it at every stage: screenplay, storyboard, images, video or motion generation, review and assembly. Never create unplanned paid assets or retry without explicit approval.",
-    "Pick the engine once: HyperFrames or Remotion for code video, GSAP for web, Manim for math, Three.js for 3D, After Effects or Lottie for designers.",
+    "Pick the engine once: HyperFrames or Remotion for code video, GSAP for web, Manim for math, Three.js for 3D, After Effects or Lottie for designers. HyperFrames asks to send a usage note to its maker: answer no unless the owner agrees.",
     "Show a still or a short preview before rendering a long video."
    ],
    "stages": [
     {
+     "title": "خط نوآروند: از موضوع تا ویدیوی کامل",
+     "skills": [
+      "novarvand-Motion-00-Studio",
+      "novarvand-Motion-01-Story",
+      "novarvand-Motion-02-Storyboard",
+      "novarvand-Motion-03-Voice",
+      "novarvand-Motion-04-Build"
+     ],
+     "output": "motion/",
+     "note": "start with novarvand-Motion-00-Studio; stages 1-4 are in the names"
+    },
+    {
      "title": "بریف و جهت هنری",
      "skills": [
       "motion-art-direction",
+      "motionmaxxing",
       "motion-design",
       "animation-principles",
-      "choreograph",
-      "color-motion"
+      "choreograph"
      ],
      "output": "01_brief.md",
      "note": "brief template: creative-brief"
@@ -904,13 +916,20 @@
      "output": "03_look.md"
     },
     {
-     "title": "ساخت با HyperFrames",
+     "title": "ساخت با HyperFrames (نسخهٔ رسمی)",
      "skills": [
       "hyperframes",
-      "hyperframes-core",
-      "hyperframes-animation",
-      "hyperframes-creative",
-      "hyperframes-media"
+      "hyperframes-cli",
+      "hyperframes-registry",
+      "media-use"
+     ],
+     "output": "project folder"
+    },
+    {
+     "title": "تقلید سبک یا بازسازی یک ویدیو",
+     "skills": [
+      "style-sampling",
+      "reverse-any-video"
      ],
      "output": "project folder"
     },
@@ -949,7 +968,6 @@
      "skills": [
       "explainer-default",
       "video-shotcraft",
-      "website-to-video",
       "product-demo-video",
       "playwright-recording"
      ],
@@ -960,7 +978,9 @@
      "skills": [
       "promo-video",
       "explainer-high-energy",
-      "ad-creative-video"
+      "ad-creative-video",
+      "launch-video",
+      "bang-motion"
      ],
      "output": "promo/"
     },
@@ -999,7 +1019,8 @@
      "title": "زیرنویس متحرک",
      "skills": [
       "remotion-captions",
-      "caption-animation"
+      "caption-animation",
+      "karaoke-captions"
      ],
      "output": "captions/"
     },
@@ -1068,7 +1089,6 @@
     {
      "title": "صدا و موسیقی",
      "skills": [
-      "music-to-video",
       "sound-effects",
       "sfxwright",
       "earshot",
@@ -1565,12 +1585,13 @@
    ]
   },
   {
-   "id": "uiux",
-   "hub": "uiux-studio",
-   "title": "استودیوی UI/UX",
-   "title_en": "UI/UX design studio",
-   "about_en": "UI and UX design: user research, personas and journeys, wireframes, prototypes, visual design, design systems, accessibility and design critique",
+   "id": "frontend",
+   "hub": "frontend-studio",
+   "title": "استودیوی طراحی UI/UX و فرانت‌اند",
+   "title_en": "UI/UX design and frontend studio",
+   "about_en": "UI/UX design and frontend development: user research, wireframes, visual styles (Apple, Liquid Glass, glassmorphism, Material 3, minimal, brutalist and more), design systems, critique, React, Next.js, Tailwind, shadcn/ui, PWA, accessibility, performance, web animation and frontend testing",
    "triggers_fa": [
+    "نوآروند فرانت",
     "طراحی رابط",
     "رابط کاربری",
     "تجربهٔ کاربری",
@@ -1580,8 +1601,22 @@
     "پروتوتایپ",
     "سیستم طراحی",
     "فیگما",
-    "طراحی اپ",
-    "لندینگ"
+    "لندینگ",
+    "طرح اپل",
+    "طراحی شیشه‌ای",
+    "گلس",
+    "سبک سایت",
+    "فرانت",
+    "فرانت‌اند",
+    "سایت",
+    "صفحهٔ وب",
+    "ری‌اکت",
+    "نکست",
+    "تیلویند",
+    "کامپوننت",
+    "رابط وب",
+    "PWA",
+    "وب‌اپ"
    ],
    "triggers_en": [
     "UI",
@@ -1594,16 +1629,42 @@
     "Figma",
     "landing page design",
     "redesign",
-    "mockup"
+    "mockup",
+    "glassmorphism",
+    "liquid glass",
+    "Apple style UI",
+    "Material Design",
+    "frontend",
+    "front-end",
+    "React",
+    "Next.js",
+    "Tailwind",
+    "shadcn",
+    "component",
+    "web page",
+    "CSS",
+    "TypeScript UI",
+    "PWA"
    ],
-   "intro": "Design decisions start from the user and the content, not from a style. Show options at low fidelity before polishing.",
+   "intro": "Design decisions start from the user and the content, not from a style. Show options at low fidelity before polishing. Read the project first (framework, styling, component library) and follow its conventions before adding anything new.",
    "rules": [
     "Ask who the users are, the main task, the platform (web, iOS, Android, desktop), brand assets and whether the interface is right-to-left (Persian).",
-    "For RTL interfaces mirror the layout and use a Persian font that supports the needed weights."
+    "For RTL interfaces mirror the layout and use a Persian font that supports the needed weights.",
+    "Do not add a new UI library if the project already has one.",
+    "Check the result in a browser (screenshot) before saying it is done."
    ],
    "stages": [
     {
-     "title": "پژوهش کاربر و مسئله",
+     "title": "خط نوآروند: طراحی و ساخت",
+     "skills": [
+      "novarvand-Frontend-Design",
+      "novarvand-Frontend-Build"
+     ],
+     "output": "design/, code",
+     "note": "open the matching one first"
+    },
+    {
+     "title": "طراحی: پژوهش کاربر و مسئله",
      "skills": [
       "design:user-research",
       "design:research-synthesis",
@@ -1612,7 +1673,7 @@
      "output": "01_research.md"
     },
     {
-     "title": "معماری اطلاعات و وایرفریم",
+     "title": "طراحی: معماری اطلاعات و وایرفریم",
      "skills": [
       "od-tpl-wireframe-sketch",
       "od-tpl-wireframe-mobile-flow",
@@ -1622,7 +1683,7 @@
      "output": "02_wireframes/"
     },
     {
-     "title": "جهت بصری و سیستم طراحی",
+     "title": "طراحی: جهت بصری و سیستم طراحی",
      "skills": [
       "uupm-ui-ux-pro-max",
       "design:design-system",
@@ -1633,7 +1694,28 @@
      "output": "03_design_system.md"
     },
     {
-     "title": "سبک‌های بصری آماده",
+     "title": "طراحی: انتخاب سبک از فهرست بزرگ (۴۸ و ۶۷ سبک)",
+     "skills": [
+      "design-it",
+      "design-style",
+      "uupm-ui-ux-pro-max"
+     ],
+     "output": "style.md"
+    },
+    {
+     "title": "طراحی: طرح اپل، شیشه‌ای و متریال",
+     "skills": [
+      "apple-design",
+      "apple-liquid-glass",
+      "apple-hig-design",
+      "glisse",
+      "material-design-3"
+     ],
+     "output": "style.md",
+     "note": "web glass effect: web-animation-skills:glassmorphism if installed"
+    },
+    {
+     "title": "طراحی: سبک‌های ساده، نرم و بروتالیست",
      "skills": [
       "taste-brutalist-skill",
       "taste-minimalist-skill",
@@ -1642,18 +1724,17 @@
      "output": "style.md"
     },
     {
-     "title": "طراحی صفحه‌ها",
+     "title": "طراحی: طراحی صفحه‌ها",
      "skills": [
       "impeccable",
       "taste-skill",
-      "apple-design",
       "emil-design-eng"
      ],
      "note": "templates: od-tpl-web-prototype, od-tpl-mobile-app, od-tpl-dashboard, od-tpl-saas-landing, od-tpl-pricing-page",
      "output": "04_screens/"
     },
     {
-     "title": "کانسپت تصویری پیش از کد",
+     "title": "طراحی: کانسپت تصویری پیش از کد",
      "skills": [
       "taste-image-to-code-skill",
       "taste-imagegen-frontend-mobile",
@@ -1662,7 +1743,7 @@
      "output": "concepts/"
     },
     {
-     "title": "پروتوتایپ و فیگما",
+     "title": "طراحی: پروتوتایپ و فیگما",
      "skills": [
       "od-tpl-web-prototype",
       "figma:figma-use",
@@ -1674,7 +1755,16 @@
      "note": "more: prototype"
     },
     {
-     "title": "نقد، دسترس‌پذیری و متن رابط",
+     "title": "طراحی: قالب صفحهٔ فرود، قیمت و ماکاپ دستگاه",
+     "skills": [
+      "od-tpl-saas-landing",
+      "od-tpl-pricing-page",
+      "mockup-device-3d"
+     ],
+     "output": "05_prototype/"
+    },
+    {
+     "title": "طراحی: نقد، دسترس‌پذیری و متن رابط",
      "skills": [
       "design:design-critique",
       "design:accessibility-review",
@@ -1686,53 +1776,13 @@
      "note": "more: od-tpl-critique"
     },
     {
-     "title": "تحویل به برنامه‌نویس",
+     "title": "طراحی: تحویل به برنامه‌نویس",
      "skills": [
       "design:design-handoff"
      ],
      "note": "then frontend-studio or app-studio",
      "output": "07_handoff.md"
-    }
-   ],
-   "notes": [
-    "Presentation decks: od-tpl-simple-deck or od-tpl-html-ppt. Critique of an existing page: od-tpl-critique."
-   ]
-  },
-  {
-   "id": "frontend",
-   "hub": "frontend-studio",
-   "title": "استودیوی فرانت‌اند",
-   "title_en": "Frontend studio",
-   "about_en": "frontend web development: React, Next.js, Tailwind, shadcn/ui components, accessibility, performance, web animation and frontend testing",
-   "triggers_fa": [
-    "فرانت",
-    "فرانت‌اند",
-    "سایت",
-    "صفحهٔ وب",
-    "ری‌اکت",
-    "نکست",
-    "تیلویند",
-    "کامپوننت",
-    "رابط وب"
-   ],
-   "triggers_en": [
-    "frontend",
-    "front-end",
-    "React",
-    "Next.js",
-    "Tailwind",
-    "shadcn",
-    "component",
-    "web page",
-    "CSS",
-    "TypeScript UI"
-   ],
-   "intro": "Read the project first (framework, styling, component library) and follow its conventions before adding anything new.",
-   "rules": [
-    "Do not add a new UI library if the project already has one.",
-    "Check the result in a browser (screenshot) before saying it is done."
-   ],
-   "stages": [
+    },
     {
      "title": "انتخاب و راه‌اندازی",
      "skills": [
@@ -1784,7 +1834,9 @@
      "title": "انیمیشن: پیاده‌سازی",
      "skills": [
       "gestures",
-      "vercel-react-view-transitions"
+      "vercel-react-view-transitions",
+      "gsap-react",
+      "gsap-performance"
      ],
      "output": "code"
     },
@@ -1800,6 +1852,8 @@
      "title": "دسترس‌پذیری و کارایی",
      "skills": [
       "frontend-a11y",
+      "web-quality-audit",
+      "core-web-vitals",
       "vercel-web-design-guidelines",
       "fix-layout-shift"
      ],
@@ -1826,15 +1880,24 @@
      "output": "code"
     },
     {
-     "title": "افزونهٔ مرورگر و PWA",
+     "title": "PWA: وب‌اپ نصب‌شدنی و آفلاین",
      "skills": [
-      "mr-chrome-extension-development",
+      "offline-first-pwa",
       "mr-pwa-development"
+     ],
+     "output": "code",
+     "note": "offline-first-pwa wins if the two differ"
+    },
+    {
+     "title": "افزونهٔ مرورگر",
+     "skills": [
+      "mr-chrome-extension-development"
      ],
      "output": "code"
     }
    ],
    "notes": [
+    "Presentation decks: od-tpl-simple-deck or od-tpl-html-ppt. Critique of an existing page: od-tpl-critique.",
     "Server, database and API work belongs to backend-studio; mobile and desktop apps to app-studio."
    ]
   },
@@ -1845,6 +1908,9 @@
    "title_en": "Backend studio",
    "about_en": "website and service backends: API design, databases and migrations, authentication, payments, Python/Django/FastAPI and Node, security, testing, deployment and observability",
    "triggers_fa": [
+    "نوآروند بک‌اند",
+    "بک‌اند پایتون",
+    "امنیت بک‌اند",
     "بک‌اند",
     "سرور",
     "ای‌پی‌آی",
@@ -1881,6 +1947,15 @@
    ],
    "stages": [
     {
+     "title": "خط نوآروند: ساخت و بررسی",
+     "skills": [
+      "novarvand-Backend-Build",
+      "novarvand-Backend-Check"
+     ],
+     "output": "code, report",
+     "note": "open the matching one first"
+    },
+    {
      "title": "طراحی و معماری",
      "skills": [
       "backend-design:design",
@@ -1892,16 +1967,68 @@
      "output": "design.md"
     },
     {
-     "title": "مدل داده و پایگاه داده",
+     "title": "مدل داده و تغییر ساختار",
      "skills": [
-      "postgres-patterns",
-      "database-migrations",
       "backend-design:data-modeling-discipline",
-      "supabase-postgres-best-practices",
-      "mr-drizzle-orm"
+      "database-migrations",
+      "postgres-database-migration",
+      "mr-drizzle-orm",
+      "prisma-client-api"
      ],
      "note": "Prisma: prisma-client-api",
      "output": "schema"
+    },
+    {
+     "title": "PostgreSQL و جستجوی معنایی",
+     "skills": [
+      "postgres",
+      "design-postgres-tables",
+      "postgres-patterns",
+      "supabase-postgres-best-practices",
+      "pgvector-semantic-search"
+     ],
+     "output": "schema"
+    },
+    {
+     "title": "MySQL، MongoDB، Redis و سرعت پرس‌وجو",
+     "skills": [
+      "sql-optimization-patterns",
+      "mysql",
+      "mongodb-schema-design",
+      "mongodb-query-optimizer",
+      "redis-core"
+     ],
+     "output": "schema"
+    },
+    {
+     "title": "پایتون: FastAPI",
+     "skills": [
+      "fastapi",
+      "pydantic",
+      "fastapi-patterns",
+      "async-python-patterns",
+      "python-patterns"
+     ],
+     "output": "code"
+    },
+    {
+     "title": "پایتون: Django",
+     "skills": [
+      "django-expert",
+      "django-patterns",
+      "django-safe-migration",
+      "django-celery-expert"
+     ],
+     "output": "code"
+    },
+    {
+     "title": "پایتون: ابزار پروژه",
+     "skills": [
+      "uv",
+      "ruff",
+      "python-testing"
+     ],
+     "output": "code"
     },
     {
      "title": "API و منطق",
@@ -1943,6 +2070,7 @@
     {
      "title": "یکپارچه‌سازی هوش مصنوعی (LLM، RAG، MCP)",
      "skills": [
+      "building-pydantic-ai-agents",
       "codex-mcp-builder",
       "mr-langchain-development",
       "mr-llamaindex-development"
@@ -1963,6 +2091,8 @@
     {
      "title": "امنیت",
      "skills": [
+      "owasp-security",
+      "security-and-hardening",
       "security-review",
       "sharp-edges",
       "django-security"
@@ -1980,21 +2110,41 @@
      "output": "tests"
     },
     {
-     "title": "استقرار و پایش",
+     "title": "داکر و استقرار",
      "skills": [
+      "docker-build-strategies",
+      "docker-compose-patterns",
       "docker-patterns",
-      "deployment-patterns",
-      "observability-and-instrumentation",
-      "workers-best-practices"
+      "deployment-patterns"
      ],
      "note": "Cloudflare: wrangler; Vercel: vercel-deploy-to-vercel",
      "output": "deploy notes"
     },
     {
+     "title": "پایش و لبهٔ شبکه",
+     "skills": [
+      "observability-and-instrumentation",
+      "logfire-instrumentation",
+      "workers-best-practices"
+     ],
+     "output": "deploy notes"
+    },
+    {
+     "title": "مرتب کردن کد و Git",
+     "skills": [
+      "code-simplification",
+      "mp-resolving-merge-conflicts"
+     ],
+     "output": "code",
+     "note": "also for frontend and app code"
+    },
+    {
      "title": "بازبینی پیش از انتشار",
      "skills": [
       "production-audit",
-      "code-review-and-quality"
+      "shipping-and-launch",
+      "code-review-and-quality",
+      "requesting-code-review"
      ],
      "output": "audit.md"
     }
@@ -2008,8 +2158,12 @@
    "hub": "app-studio",
    "title": "استودیوی اپلیکیشن چندسکویی",
    "title_en": "Cross-platform app studio",
-   "about_en": "mobile and desktop apps on several platforms: Expo / React Native, Flutter, Kotlin and Compose Multiplatform, SwiftUI, Tauri and Electron, and publishing to app stores",
+   "about_en": "mobile and desktop apps on several platforms: Capacitor (web code), Python (Flet, PySide, BeeWare, Kivy), Expo / React Native, Flutter, Kotlin and Compose Multiplatform, SwiftUI, Tauri and Electron, and publishing to app stores",
    "triggers_fa": [
+    "نوآروند اپ",
+    "کپسیتور",
+    "اپ با پایتون",
+    "تبدیل سایت به اپ",
     "اپلیکیشن",
     "اپ موبایل",
     "اندروید",
@@ -2037,14 +2191,50 @@
     "Tauri",
     "Electron",
     "App Store",
-    "Google Play"
+    "Google Play",
+    "Capacitor",
+    "Ionic",
+    "Flet",
+    "Python app",
+    "PySide",
+    "Kivy"
    ],
-   "intro": "Choose the stack once, from the project or the user's needs: Expo for JS/React teams, Flutter for one Dart codebase, Compose Multiplatform for Kotlin teams, SwiftUI for Apple only, Tauri or Electron for desktop.",
+   "intro": "Choose the stack once, from the project or the user's needs: Capacitor for an existing site or web team, Flet for Python people, Expo for JS/React teams, Flutter for one Dart codebase, Compose Multiplatform for Kotlin teams, SwiftUI for Apple only, Tauri or Electron for desktop.",
    "rules": [
     "If the project already has a stack, use it. Otherwise recommend one stack with one sentence of reasoning and wait for the user's choice.",
     "Persian apps need right-to-left layout and localization from the start."
    ],
    "stages": [
+    {
+     "title": "خط نوآروند: ساخت و انتشار اپ",
+     "skills": [
+      "novarvand-App-Capacitor",
+      "novarvand-App-Native",
+      "novarvand-App-Release"
+     ],
+     "output": "app/, release/",
+     "note": "Capacitor for web code; Native for Python, Flutter, React Native, desktop"
+    },
+    {
+     "title": "Capacitor: شروع و کار روزانه",
+     "skills": [
+      "capacitor-expert",
+      "capacitor-app-creation",
+      "webapp-to-capacitor",
+      "capacitor-app-development",
+      "capacitor-react"
+     ],
+     "output": "code"
+    },
+    {
+     "title": "Capacitor: افزونه، آفلاین و امنیت",
+     "skills": [
+      "capacitor-plugins",
+      "capacitor-offline-first",
+      "capacitor-security"
+     ],
+     "output": "code"
+    },
     {
      "title": "انتخاب فناوری و ساختار پروژه",
      "skills": [
@@ -2063,6 +2253,14 @@
       "swiftui-pro",
       "mobile-native",
       "write-swift"
+     ],
+     "output": "code"
+    },
+    {
+     "title": "رفع چیدمان Flutter و صفحهٔ لبه‌تالبهٔ اندروید",
+     "skills": [
+      "flutter-fix-layout-issues",
+      "edge-to-edge"
      ],
      "output": "code"
     },
@@ -2089,7 +2287,8 @@
      "title": "انیمیشن و چندزبانگی",
      "skills": [
       "animate-expo",
-      "flutter-setup-localization"
+      "flutter-setup-localization",
+      "flutter-animating-apps"
      ],
      "output": "code"
     },
@@ -2097,7 +2296,8 @@
      "title": "تست",
      "skills": [
       "flutter-add-widget-test",
-      "expo-dev-client"
+      "expo-dev-client",
+      "flutter-add-integration-test"
      ],
      "output": "tests"
     },
@@ -2113,13 +2313,16 @@
      "title": "ساخت و انتشار در استورها",
      "skills": [
       "eas-app-stores",
+      "capacitor-app-store",
+      "play-policy-insights",
+      "app-store-screenshots",
       "expo-upgrade"
      ],
      "output": "release notes"
     }
    ],
    "notes": [
-    "The backend of the app (API, database, auth) belongs to backend-studio; design of screens to uiux-studio. Swift helpers: write-swift."
+    "The backend of the app (API, database, auth) belongs to backend-studio; design of screens to frontend-studio. Swift helpers: write-swift."
    ]
   },
   {
@@ -2129,6 +2332,7 @@
    "title_en": "Finance and risk management studio",
    "about_en": "finance and risk management: financial statements and models, valuation (DCF, comparables, LBO), equity and market analysis, trading and backtesting, portfolio construction, and market, credit, liquidity and operational risk",
    "triggers_fa": [
+    "نوآروند مالی",
     "مالی",
     "مالیه",
     "حسابداری",
@@ -2171,6 +2375,15 @@
    ],
    "stages": [
     {
+     "title": "خط نوآروند: تحلیل و ریسک",
+     "skills": [
+      "novarvand-Finance-Analysis",
+      "novarvand-Finance-Risk"
+     ],
+     "output": "report",
+     "note": "open the matching one first"
+    },
+    {
      "title": "ریاضیات مالی و محاسبهٔ بازده",
      "skills": [
       "return-calculations",
@@ -2212,7 +2425,8 @@
      "skills": [
       "market-environment-analysis",
       "technical-analyst",
-      "sector-analyst"
+      "sector-analyst",
+      "data-quality-checker"
      ],
      "output": "market.md"
     },
@@ -2231,7 +2445,8 @@
      "skills": [
       "position-sizer",
       "drawdown-circuit-breaker",
-      "options-strategy-advisor"
+      "options-strategy-advisor",
+      "exposure-coach"
      ],
      "output": "sizing.md"
     },
@@ -2239,7 +2454,10 @@
      "title": "سنجش ریسک بازار",
      "skills": [
       "risk-metrics-calculation",
-      "volatility-modeling"
+      "volatility-modeling",
+      "historical-risk",
+      "forward-risk",
+      "diversification"
      ],
      "output": "risk.md"
     },
@@ -2285,6 +2503,7 @@
    "title_en": "Marketing studio",
    "about_en": "marketing and growth: positioning, copywriting, SEO, landing pages and conversion, email, ads, social media, launches, pricing and analytics",
    "triggers_fa": [
+    "نوآروند بازاریابی",
     "بازاریابی",
     "مارکتینگ",
     "تبلیغات",
@@ -2317,6 +2536,15 @@
     "Do not publish, send or spend money on ads; prepare the material for the user."
    ],
    "stages": [
+    {
+     "title": "خط نوآروند: برنامه و رشد",
+     "skills": [
+      "novarvand-Marketing-Plan",
+      "novarvand-Marketing-Growth"
+     ],
+     "output": "marketing/",
+     "note": "open the matching one first"
+    },
     {
      "title": "ایده، روان‌شناسی و مشاوره",
      "skills": [
@@ -2768,16 +2996,6 @@
    "fa": "API اصلی GSAP: to، from، fromTo، easing، stagger و matchMedia",
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/gsap-core"
   },
-  "hyperframes": {
-   "domain": "motion",
-   "fa": "نقطهٔ ورود اصلی برای ساخت و ویرایش هر ویدیو یا انیمیشن HTML با HyperFrames؛ بقیهٔ اسکیل‌های HyperFrames را معرفی می‌کند",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes"
-  },
-  "hyperframes-core": {
-   "domain": "motion",
-   "fa": "قرارداد ساختار کامپوزیشن HyperFrames: ویژگی‌های data-* برای زمان‌بندی، track ها و رندر قطعی",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-core"
-  },
   "kinetic-typography": {
    "domain": "motion",
    "fa": "تیتر، ترانه یا زیرنویس را با تایپوگرافی متحرک حرف‌به‌حرف و کلمه‌به‌کلمه جان می‌دهد.",
@@ -2818,20 +3036,10 @@
    "fa": "با اصول زمان‌بندی و انیمیشن Disney، حرکت‌ها و گذارهای حسی و دقیق طراحی می‌کند.",
    "source": "https://github.com/LottieFiles/motion-design-skill/tree/main/skills/motion-design"
   },
-  "motion-graphics": {
-   "domain": "motion",
-   "fa": "موشن‌گرافیک کوتاه و طراحی‌محور (معمولاً زیر ۳۰ ثانیه): تایپوگرافی متحرک، شمارش عدد، لوگو و lower-third",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/motion-graphics"
-  },
   "motion-video-director": {
    "domain": "motion",
    "fa": "موشن گرافیک و تدوین ریلز، معرفی محصول و ویدئوی گفتاری را روی رایانهٔ خودتان کارگردانی می‌کند.",
    "source": "https://github.com/mattypark/Motion-graphics-skill/tree/main/skills/motion-video-director"
-  },
-  "music-to-video": {
-   "domain": "motion",
-   "fa": "ساخت ویدیوی هم‌ضرب با موسیقی (HyperFrames) از روی فایل صوتی و تحلیل ضرب‌آهنگ",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/music-to-video"
   },
   "promo-video": {
    "domain": "motion",
@@ -2872,11 +3080,6 @@
    "domain": "motion",
    "fa": "پایه‌های Three.js: صحنه، دوربین، renderer و سلسله‌مراتب Object3D",
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.claude/skills/threejs-fundamentals"
-  },
-  "website-to-video": {
-   "domain": "motion",
-   "fa": "تبدیل یک وب‌سایت به ویدیوی HyperFrames (گشت سایت، معرفی یا کلیپ اجتماعی) از روی تصاویر خود سایت",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/website-to-video"
   },
   "whiteboard-animation": {
    "domain": "motion",
@@ -3049,52 +3252,52 @@
    "source": "https://github.com/danjdewhurst/story-skills/tree/main/skills/submission"
   },
   "impeccable": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "رابط سایت یا اپ را طراحی، نقد، ساده‌سازی و صیقل می‌دهد.",
    "source": "https://github.com/pbakaus/impeccable/tree/main/.pi/skills/impeccable"
   },
   "emil-design-eng": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "جزئیات ظریف رابط کاربری و حرکت دکمه‌ها و منوها را به سبک Emil Kowalski صیقل می‌دهد.",
    "source": "https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng"
   },
   "apple-design": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "اصول طراحی رابط و حرکت فیزیکی به سبک Apple برای وب، مثل کشیدن، فنر و عمق شیشه‌ای.",
    "source": "https://github.com/emilkowalski/skills/tree/main/skills/apple-design"
   },
   "uupm-ui-ux-pro-max": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "راهنمای هوشمند طراحی و بازبینی رابط و تجربهٔ کاربری وب، موبایل و دسکتاپ.",
    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max"
   },
   "taste-skill": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "صفحهٔ فرود و نمونه‌کار با طراحی متناسب با سفارش می‌سازد که قالبی و ماشینی به نظر نرسد.",
    "source": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill"
   },
   "taste-redesign-skill": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "ظاهر سایت یا برنامهٔ موجود را بدون خراب کردن عملکرد به سطح حرفه‌ای ارتقا می‌دهد.",
    "source": "https://github.com/Leonxlnx/taste-skill"
   },
   "brand-guidelines": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "رنگ‌ها و فونت رسمی برند Anthropic را روی هر خروجی تصویری که این ظاهر را لازم دارد اعمال می‌کند.",
    "source": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
   },
   "od-tpl-wireframe-sketch": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "وایرفریم دست‌کشیده روی کاغذ شطرنجی برای بررسی سریع ایده‌های مختلف چیدمان.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/wireframe-sketch"
   },
   "od-tpl-wireframe-mobile-flow": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "وایرفریم چند صفحه‌ی موبایل پشت سر هم برای نمایش مسیر حرکت کاربر.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/wireframe-mobile-flow"
   },
   "od-tpl-web-prototype": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "نمونه‌ی اولیه‌ی عمومی صفحه‌ی وب در یک فایل، وقتی قالب تخصصی‌تری مناسب نیست.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/web-prototype"
   },
@@ -3716,55 +3919,55 @@
    "plugin": true
   },
   "design:user-research": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "برنامه‌ریزی و اجرای پژوهش کاربر",
    "source": "plugin",
    "plugin": true
   },
   "design:research-synthesis": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "جمع‌بندی یافته‌های پژوهش کاربر",
    "source": "plugin",
    "plugin": true
   },
   "design:design-critique": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "نقد طراحی",
    "source": "plugin",
    "plugin": true
   },
   "design:design-system": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "سیستم طراحی",
    "source": "plugin",
    "plugin": true
   },
   "design:accessibility-review": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "بررسی دسترس‌پذیری",
    "source": "plugin",
    "plugin": true
   },
   "design:ux-copy": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "متن‌نویسی رابط کاربری",
    "source": "plugin",
    "plugin": true
   },
   "design:design-handoff": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "تحویل طراحی به برنامه‌نویس",
    "source": "plugin",
    "plugin": true
   },
   "design-skills:journey-mapping": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "نقشهٔ سفر کاربر",
    "source": "plugin",
    "plugin": true
   },
   "figma:figma-use": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "کار مستقیم با فیگما",
    "source": "plugin",
    "plugin": true
@@ -3862,7 +4065,7 @@
    "source": "https://github.com/ganjoor/ganjoor-data"
   },
   "logo-design": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "طراحی لوگو.",
    "source": "https://github.com/kaankiziltug/logo-design-skill"
   },
@@ -4486,7 +4689,7 @@
    "triage_risk": "none"
   },
   "brand-motion-guidelines": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "تدوین راهنمای حرکت برند؛ زمان‌بندی، easing و قواعد ورود، خروج و ترنزیشن برای انیمیشن‌های یکدست.",
    "source": "https://github.com/iart-ai/freelance-motion-skills/tree/main/skills/brand-motion-guidelines",
    "triage_risk": "none"
@@ -4598,24 +4801,6 @@
    "fa": "انیمیشن هنری و توضیحی با ۳۵ سبک، استوری‌بورد و ابزار ترسیم دقیق Canvas می‌سازد.",
    "source": "https://github.com/nexu-io/open-design/tree/main/skills/huashu-art-motion",
    "triage_risk": "none"
-  },
-  "hyperframes-animation": {
-   "domain": "motion",
-   "fa": "کتابخانهٔ انیمیشن HyperFrames: قوانین حرکت، blueprint صحنه، transition و adapter های GSAP، Lottie و Three.js",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-animation",
-   "triage_risk": "scripts"
-  },
-  "hyperframes-creative": {
-   "domain": "motion",
-   "fa": "جهت‌گیری خلاقانه: palette، تایپوگرافی، روایت، برنامه‌ریزی ضرب و ویژوال هم‌زمان با صدا",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-creative",
-   "triage_risk": "scripts"
-  },
-  "hyperframes-media": {
-   "domain": "motion",
-   "fa": "صدا و رسانه برای کامپوزیشن‌های HyperFrames: TTS، موسیقی پس‌زمینه، جلوهٔ صوتی، رونویسی و زیرنویس",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-media",
-   "triage_risk": "scripts,network,credentials"
   },
   "isometric-animation": {
    "domain": "motion",
@@ -4798,7 +4983,7 @@
    "triage_risk": "none"
   },
   "od-tpl-tweaks": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "افزودن پنل تنظیم زنده‌ی رنگ، فونت و حرکت به طرح HTML برای آزمودن گزینه‌ها.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/tweaks",
    "triage_risk": "none"
@@ -4810,7 +4995,7 @@
    "triage_risk": "none"
   },
   "od-tpl-wireframe-greybox": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "وایرفریم خاکستری برای نشان دادن ساختار و چیدمان صفحه پیش از طراحی نهایی.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/wireframe-greybox",
    "triage_risk": "none"
@@ -5446,7 +5631,7 @@
    "triage_risk": "none"
   },
   "learn-taste": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "اصلاحات سلیقه‌ای شما در یک جلسهٔ طراحی را همراه دلیلشان به قاعدهٔ ماندگار تبدیل می‌کند.",
    "source": "https://github.com/emilkowalski/skills/tree/main/skills/learn-taste",
    "triage_risk": "none"
@@ -5614,31 +5799,31 @@
    "triage_risk": "none"
   },
   "od-tpl-critique": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "نقد و امتیازدهی پنج‌بعدی یک طرح HTML و ارائه‌ی فهرست موارد نگه‌داشتنی و اصلاحی.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/critique",
    "triage_risk": "none"
   },
   "od-tpl-dashboard": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "قالب داشبورد مدیریتی تک‌فایلی با منوی کناری، کارت‌های شاخص و نمودار.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/dashboard",
    "triage_risk": "none"
   },
   "od-tpl-mobile-app": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "نمایش طرح یک صفحه‌ی اپ موبایل داخل قاب دقیق iPhone 15 Pro.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/mobile-app",
    "triage_risk": "none"
   },
   "od-tpl-wireframe-annotated": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "وایرفریم کم‌جزئیات صفحه‌ی وب با سنجاق‌های شماره‌دار و توضیحات فنی کنار آن.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/wireframe-annotated",
    "triage_risk": "none"
   },
   "prototype": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "چند نسخهٔ واقعاً متفاوت از یک بخش رابط کاربری می‌سازد تا مقایسه کنید و بهترین را برگزینید.",
    "source": "https://github.com/emilkowalski/skills/tree/main/skills/prototype",
    "triage_risk": "none"
@@ -5650,37 +5835,37 @@
    "triage_risk": "none"
   },
   "taste-brutalist-skill": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "رابط‌های خشن و صنعتی با شبکهٔ سخت و حال‌وهوای ترمینال نظامی برای داشبورد یا نمونه‌کار طراحی می‌کند.",
    "source": "https://github.com/Leonxlnx/taste-skill",
    "triage_risk": "none"
   },
   "taste-image-to-code-skill": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "اول تصویر طرح سایت را می‌سازد، دقیق تحلیل می‌کند و سپس کدی مطابق آن می‌نویسد.",
    "source": "https://github.com/Leonxlnx/taste-skill",
    "triage_risk": "paid"
   },
   "taste-imagegen-frontend-mobile": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "تصویر طرح مفهومی صفحه‌های برنامهٔ موبایل را با ظاهر یکدست و خوانا تولید می‌کند.",
    "source": "https://github.com/Leonxlnx/taste-skill",
    "triage_risk": "paid"
   },
   "taste-imagegen-frontend-web": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "برای هر بخش صفحهٔ وب یک تصویر مرجع طراحی جداگانه و حرفه‌ای تولید می‌کند.",
    "source": "https://github.com/Leonxlnx/taste-skill",
    "triage_risk": "paid"
   },
   "taste-minimalist-skill": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "رابط کاربری مینیمال و مجله‌ای با رنگ‌های گرم تک‌فام و بدون گرادیان و سایهٔ سنگین می‌سازد.",
    "source": "https://github.com/Leonxlnx/taste-skill",
    "triage_risk": "none"
   },
   "taste-soft-skill": {
-   "domain": "uiux",
+   "domain": "frontend",
    "fa": "فونت، فاصله، سایه و حرکت‌هایی را تعیین می‌کند که سایت را گران و آژانسی نشان دهند.",
    "source": "https://github.com/Leonxlnx/taste-skill",
    "triage_risk": "none"
@@ -5900,6 +6085,447 @@
    "domain": "research",
    "fa": "نگارش بخش‌به‌بخش مقالهٔ یادگیری ماشین، بینایی و زبان",
    "source": "https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing"
+  },
+  "bang-motion": {
+   "domain": "motion",
+   "fa": "موشن‌گرافیک سینمایی در مرورگر: پرومو، اوپنر، تایپوگرافی متحرک",
+   "source": "https://github.com/bangtutorial/bang-motion"
+  },
+  "launch-video": {
+   "domain": "motion",
+   "fa": "تیزر رونمایی محصول هماهنگ با ضرب موسیقی و در نسبت‌های تصویر مختلف می‌سازد.",
+   "source": "https://github.com/iart-ai/ad-video-skills/tree/main/skills/launch-video"
+  },
+  "karaoke-captions": {
+   "domain": "motion",
+   "fa": "زیرنویس کارائوکه‌ای سبک TikTok با برجسته‌شدن کلمه‌به‌کلمه روی ویدئو حک می‌کند.",
+   "source": "https://github.com/AI-Builder-Club/skills/tree/main/skills/karaoke-captions"
+  },
+  "glisse": {
+   "domain": "frontend",
+   "fa": "افکت شیشهٔ مایع (Liquid Glass) با SVG و backdrop-filter برای رابط وب و موشن",
+   "source": "https://github.com/0kzh/glisse"
+  },
+  "mockup-device-3d": {
+   "domain": "frontend",
+   "fa": "ماکاپ سه‌بعدی iPhone و MacBook با صفحهٔ واقعی برای نمایش کار طراحی می‌سازد.",
+   "source": "https://github.com/nexu-io/open-design/tree/main/skills/mockup-device-3d"
+  },
+  "od-tpl-saas-landing": {
+   "domain": "frontend",
+   "fa": "صفحه‌ی فرود سرویس نرم‌افزاری با بخش امکانات، نظر کاربران، قیمت و دکمه‌ی اقدام.",
+   "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/saas-landing"
+  },
+  "od-tpl-pricing-page": {
+   "domain": "frontend",
+   "fa": "قالب صفحه‌ی قیمت‌گذاری با طرح‌های اشتراک، جدول مقایسه و پرسش‌های متداول.",
+   "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/pricing-page"
+  },
+  "code-simplification": {
+   "domain": "backend",
+   "fa": "کدی را که کار می‌کند ولی پیچیده است، بدون تغییر رفتار ساده و خواناتر می‌کند.",
+   "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification"
+  },
+  "security-and-hardening": {
+   "domain": "backend",
+   "fa": "کد را در برابر آسیب‌پذیری‌ها مقاوم می‌کند، به‌ویژه ورود کاربر، ذخیرهٔ داده و ورودی‌های نامطمئن.",
+   "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening"
+  },
+  "shipping-and-launch": {
+   "domain": "backend",
+   "fa": "پیش از انتشار نرم‌افزار، فهرست کنترل، پایش، عرضهٔ مرحله‌ای و راه بازگشت را آماده می‌کند.",
+   "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/shipping-and-launch"
+  },
+  "flutter-animating-apps": {
+   "domain": "app",
+   "fa": "انیمیشن و گذارهای حرکتی را در اپلیکیشن‌های موبایل Flutter پیاده می‌کند.",
+   "source": "https://github.com/nexu-io/open-design/tree/main/skills/flutter-animating-apps"
+  },
+  "forward-risk": {
+   "domain": "finance",
+   "fa": "ریسک آینده: VaR، ریزش مورد انتظار، مونت‌کارلو، آزمون استرس",
+   "source": "https://github.com/JoelLewis/finance_skills/tree/HEAD/plugins/wealth-management/skills/forward-risk"
+  },
+  "historical-risk": {
+   "domain": "finance",
+   "fa": "ریسک تاریخی: نوسان، بیشترین افت، ریسک نزولی",
+   "source": "https://github.com/JoelLewis/finance_skills/tree/HEAD/plugins/wealth-management/skills/historical-risk"
+  },
+  "diversification": {
+   "domain": "finance",
+   "fa": "تنوع‌بخشی و همبستگی دارایی‌ها",
+   "source": "https://github.com/JoelLewis/finance_skills/tree/HEAD/plugins/wealth-management/skills/diversification"
+  },
+  "requesting-code-review": {
+   "domain": "backend",
+   "fa": "روش کار برنامه‌نویسی (superpowers).",
+   "source": "https://github.com/obra/superpowers"
+  },
+  "mp-resolving-merge-conflicts": {
+   "domain": "backend",
+   "fa": "تداخل‌های پیش‌آمده هنگام merge یا rebase در git را حل می‌کند.",
+   "source": "https://github.com/mattpocock/skills"
+  },
+  "design-it": {
+   "domain": "frontend",
+   "fa": "انتخاب و اجرای یکی از ۴۸ سبک رابط: شیشه‌ای، بنتو، نئوبروتالیست، سایبرپانک و …",
+   "source": "https://github.com/sickn33/agentic-awesome-skills/tree/HEAD/skills/design-it"
+  },
+  "design-style": {
+   "domain": "frontend",
+   "fa": "پیشنهاد، مقایسه و اجرای سبک از کتابخانهٔ ۶۷ سبک بصری",
+   "source": "https://github.com/yanliudesign/design-style-skill"
+  },
+  "apple-hig-design": {
+   "domain": "frontend",
+   "fa": "بازبینی و ساخت رابط بر پایهٔ راهنمای رابط انسانی اپل (HIG)",
+   "source": "https://github.com/dickwu/apple-design-skill/tree/HEAD/plugin/skills/apple-design"
+  },
+  "apple-liquid-glass": {
+   "domain": "frontend",
+   "fa": "زبان طراحی شیشهٔ مایع اپل برای وب، اندروید، فلاتر و دسکتاپ با جایگزین دسترس‌پذیر",
+   "source": "https://github.com/xenitV1/liquid-glass-skill"
+  },
+  "material-design-3": {
+   "domain": "frontend",
+   "fa": "طراحی و ساخت رابط با Material Design 3 و Material 3 Expressive",
+   "source": "https://github.com/skydashnet/material-design-3-ui-skill"
+  },
+  "offline-first-pwa": {
+   "domain": "frontend",
+   "fa": "قواعد ساخت PWA که آفلاین و فوری باز می‌شود؛ سرویس‌ورکر، به‌روزرسانی، آیفون",
+   "source": "https://github.com/mattiasgeniar/offline-first-pwa"
+  },
+  "web-quality-audit": {
+   "domain": "frontend",
+   "fa": "ممیزی کامل کیفیت وب: سرعت، دسترس‌پذیری، سئو و روش‌های درست",
+   "source": "https://github.com/addyosmani/web-quality-skills/tree/HEAD/skills/web-quality-audit"
+  },
+  "core-web-vitals": {
+   "domain": "frontend",
+   "fa": "بهبود LCP، INP و CLS با شواهد واقعی",
+   "source": "https://github.com/addyosmani/web-quality-skills/tree/HEAD/skills/core-web-vitals"
+  },
+  "gsap-react": {
+   "domain": "frontend",
+   "fa": "نسخهٔ رسمی: GSAP در React با useGSAP و پاک‌سازی درست",
+   "source": "https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-react"
+  },
+  "gsap-performance": {
+   "domain": "frontend",
+   "fa": "نسخهٔ رسمی: روان نگه داشتن انیمیشن‌های GSAP",
+   "source": "https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-performance"
+  },
+  "fastapi": {
+   "domain": "backend",
+   "fa": "روش‌های درست FastAPI از خود سازندهٔ آن",
+   "source": "https://github.com/fastapi/fastapi/tree/HEAD/fastapi/.agents/skills/fastapi"
+  },
+  "django-expert": {
+   "domain": "backend",
+   "fa": "راهنمای تخصصی Django: مدل، نما، API، کوئری، امنیت و استقرار",
+   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/HEAD/plugins/django-expert/skills/django-expert"
+  },
+  "django-celery-expert": {
+   "domain": "backend",
+   "fa": "کارهای پس‌زمینه و صف با Celery در Django",
+   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/HEAD/plugins/django-celery-expert/skills/django-celery-expert"
+  },
+  "django-safe-migration": {
+   "domain": "backend",
+   "fa": "تغییر جدول در Django بدون قطع سرویس",
+   "source": "https://github.com/vintasoftware/django-ai-plugins/tree/HEAD/plugins/django-safe-migration/skills/django-safe-migration"
+  },
+  "uv": {
+   "domain": "backend",
+   "fa": "مدیریت بسته و پروژهٔ پایتون با uv، از سازنده",
+   "source": "https://github.com/astral-sh/agent-plugins/tree/HEAD/plugins/astral/skills/uv"
+  },
+  "ruff": {
+   "domain": "backend",
+   "fa": "بررسی و مرتب‌سازی کد پایتون با Ruff، از سازنده",
+   "source": "https://github.com/astral-sh/agent-plugins/tree/HEAD/plugins/astral/skills/ruff"
+  },
+  "pydantic": {
+   "domain": "backend",
+   "fa": "اعتبارسنجی داده با Pydantic، از سازنده",
+   "source": "https://github.com/pydantic/skills/tree/HEAD/plugins/pydantic/skills/pydantic"
+  },
+  "building-pydantic-ai-agents": {
+   "domain": "backend",
+   "fa": "ساخت عامل هوش مصنوعی در پایتون با Pydantic AI",
+   "source": "https://github.com/pydantic/skills/tree/HEAD/plugins/ai/skills/building-pydantic-ai-agents"
+  },
+  "logfire-instrumentation": {
+   "domain": "backend",
+   "fa": "پایش و ردگیری برنامه با Logfire (سرویس ابری، با اجازه)",
+   "source": "https://github.com/pydantic/skills/tree/HEAD/plugins/logfire/skills/logfire-instrumentation"
+  },
+  "docker-compose-patterns": {
+   "domain": "backend",
+   "fa": "الگوهای رسمی Docker Compose",
+   "source": "https://github.com/docker/skills/tree/HEAD/skills/docker-compose-patterns"
+  },
+  "docker-build-strategies": {
+   "domain": "backend",
+   "fa": "ساخت ایمیج کوچک، سریع و امن، از خود Docker",
+   "source": "https://github.com/docker/skills/tree/HEAD/skills/docker-build-strategies"
+  },
+  "redis-core": {
+   "domain": "backend",
+   "fa": "مدل‌سازی داده در Redis، از سازنده",
+   "source": "https://github.com/redis/agent-skills/tree/HEAD/plugins/redis-development/skills/redis-core"
+  },
+  "async-python-patterns": {
+   "domain": "backend",
+   "fa": "الگوهای asyncio و همزمانی در پایتون",
+   "source": "https://github.com/wshobson/agents/tree/HEAD/plugins/python-development/skills/async-python-patterns"
+  },
+  "owasp-security": {
+   "domain": "backend",
+   "fa": "بازبینی امنیت با OWASP Top 10:2025، ASVS 5 و امنیت برنامه‌های هوش مصنوعی",
+   "source": "https://github.com/agamm/claude-code-owasp/tree/HEAD/.claude/skills/owasp-security"
+  },
+  "postgres": {
+   "domain": "backend",
+   "fa": "نقطهٔ شروع کار با PostgreSQL، از Timescale",
+   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/postgres"
+  },
+  "design-postgres-tables": {
+   "domain": "backend",
+   "fa": "طراحی جدول، نوع داده، قید و ایندکس در PostgreSQL",
+   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/design-postgres-tables"
+  },
+  "pgvector-semantic-search": {
+   "domain": "backend",
+   "fa": "جستجوی معنایی و RAG با pgvector",
+   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/pgvector-semantic-search"
+  },
+  "postgres-database-migration": {
+   "domain": "backend",
+   "fa": "برنامه‌ریزی و آزمون تغییر ساختار PostgreSQL",
+   "source": "https://github.com/timescale/pg-aiguide/tree/HEAD/skills/postgres-database-migration"
+  },
+  "mysql": {
+   "domain": "backend",
+   "fa": "طراحی، ایندکس و سرعت MySQL، از PlanetScale",
+   "source": "https://github.com/planetscale/database-skills/tree/HEAD/skills/mysql"
+  },
+  "mongodb-schema-design": {
+   "domain": "backend",
+   "fa": "طراحی مدل داده در MongoDB، از سازنده",
+   "source": "https://github.com/mongodb/agent-skills/tree/HEAD/skills/mongodb-schema-design"
+  },
+  "mongodb-query-optimizer": {
+   "domain": "backend",
+   "fa": "سرعت پرس‌وجو و ایندکس در MongoDB، از سازنده",
+   "source": "https://github.com/mongodb/agent-skills/tree/HEAD/skills/mongodb-query-optimizer"
+  },
+  "sql-optimization-patterns": {
+   "domain": "backend",
+   "fa": "پیدا کردن علت کندی SQL با نقشهٔ اجرا و سنجش اصلاح",
+   "source": "https://github.com/sickn33/agentic-awesome-skills/tree/HEAD/skills/sql-optimization-patterns"
+  },
+  "capacitor-expert": {
+   "domain": "app",
+   "fa": "نقطهٔ شروع Capacitor: مفاهیم، نسخه‌ها، افزونه‌ها",
+   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-expert"
+  },
+  "capacitor-app-creation": {
+   "domain": "app",
+   "fa": "ساخت اپ Capacitor از صفر",
+   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-app-creation"
+  },
+  "capacitor-app-development": {
+   "domain": "app",
+   "fa": "کار روزانه با Capacitor: تنظیم، پیوند، ناحیهٔ امن، رفع اشکال",
+   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-app-development"
+  },
+  "capacitor-plugins": {
+   "domain": "app",
+   "fa": "نصب و استفاده از افزونه‌های Capacitor (دوربین، اعلان، فایل و …)",
+   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-plugins"
+  },
+  "capacitor-react": {
+   "domain": "app",
+   "fa": "اپ Capacitor با React",
+   "source": "https://github.com/capawesome-team/skills/tree/HEAD/skills/capacitor-react"
+  },
+  "webapp-to-capacitor": {
+   "domain": "app",
+   "fa": "تبدیل سایت یا وب‌اپ موجود به اپ موبایل",
+   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-app-migrations/skills/webapp-to-capacitor"
+  },
+  "capacitor-offline-first": {
+   "domain": "app",
+   "fa": "دادهٔ آفلاین و همگام‌سازی در اپ Capacitor",
+   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-features/skills/capacitor-offline-first"
+  },
+  "capacitor-security": {
+   "domain": "app",
+   "fa": "امنیت اپ Capacitor: ذخیره‌سازی، شبکه، WebView",
+   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-quality/skills/capacitor-security"
+  },
+  "capacitor-app-store": {
+   "domain": "app",
+   "fa": "انتشار اپ Capacitor در اپ‌استور و گوگل‌پلی",
+   "source": "https://github.com/Cap-go/capgo-skills/tree/HEAD/plugins/capacitor-deployment/skills/capacitor-app-store"
+  },
+  "flutter-fix-layout-issues": {
+   "domain": "app",
+   "fa": "رفع خطاهای چیدمان Flutter، از سازنده",
+   "source": "https://github.com/flutter/agent-plugins/tree/HEAD/skills/flutter-fix-layout-issues"
+  },
+  "flutter-add-integration-test": {
+   "domain": "app",
+   "fa": "تست کامل اپ Flutter، از سازنده",
+   "source": "https://github.com/flutter/agent-plugins/tree/HEAD/skills/flutter-add-integration-test"
+  },
+  "edge-to-edge": {
+   "domain": "app",
+   "fa": "صفحهٔ لبه‌تالبه در اندروید، از تیم Android",
+   "source": "https://github.com/android/skills/tree/HEAD/system/edge-to-edge"
+  },
+  "play-policy-insights": {
+   "domain": "app",
+   "fa": "بررسی اپ با قوانین گوگل‌پلی، از تیم Android",
+   "source": "https://github.com/android/skills/tree/HEAD/play/play-policy-insights"
+  },
+  "app-store-screenshots": {
+   "domain": "app",
+   "fa": "ساخت تصویرهای فروشگاه اپ",
+   "source": "https://github.com/ParthJadhav/app-store-screenshots/tree/HEAD/skills/app-store-screenshots"
+  },
+  "motionmaxxing": {
+   "domain": "motion",
+   "fa": "کارگردانی موشن‌گرافیک حرفه‌ای و دور از ظاهر آمادهٔ هوش مصنوعی",
+   "source": "https://github.com/Tejashmakwana/motionmaxxing"
+  },
+  "exposure-coach": {
+   "domain": "finance",
+   "fa": "جمع‌بندی یک‌صفحه‌ای وضعیت بازار و سقف درگیری سرمایه (آموزشی)",
+   "source": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/exposure-coach"
+  },
+  "data-quality-checker": {
+   "domain": "finance",
+   "fa": "بررسی درستی داده و اعداد بازار پیش از تحلیل",
+   "source": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/data-quality-checker"
+  },
+  "hyperframes": {
+   "domain": "motion",
+   "fa": "نسخهٔ رسمی و جدید: ساخت، ویرایش و رندر ویدیوی HTML",
+   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/hyperframes"
+  },
+  "hyperframes-cli": {
+   "domain": "motion",
+   "fa": "نسخهٔ رسمی: دستورهای HyperFrames برای بررسی، پیش‌نمایش و رندر",
+   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/hyperframes-cli"
+  },
+  "hyperframes-registry": {
+   "domain": "motion",
+   "fa": "حدود ۴۵۰ قطعهٔ آمادهٔ HyperFrames؛ شیشه‌ای، ترنزیشن، تیتر، نمودار",
+   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/hyperframes-registry"
+  },
+  "media-use": {
+   "domain": "motion",
+   "fa": "صدا، موسیقی، تصویر و رسانه برای پروژهٔ HyperFrames",
+   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/media-use"
+  },
+  "style-sampling": {
+   "domain": "motion",
+   "fa": "ساخت قسمت تازه در یک سبک ویدیویی آزموده",
+   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/style-sampling"
+  },
+  "reverse-any-video": {
+   "domain": "motion",
+   "fa": "بازسازی یک ویدیو به شکل پروژهٔ قابل ویرایش",
+   "source": "https://github.com/heygen-com/hyperframes/tree/HEAD/skills/reverse-any-video"
+  },
+  "novarvand-Motion-00-Studio": {
+   "domain": "motion",
+   "fa": "نوآروند، موشن: شروع، ادامه و وضعیت پروژه از موضوع تا ویدیو",
+   "source": "my-skills"
+  },
+  "novarvand-Motion-01-Story": {
+   "domain": "motion",
+   "fa": "نوآروند، موشن ۱: سه خط داستانی، سناریو و متن گوینده",
+   "source": "my-skills"
+  },
+  "novarvand-Motion-02-Storyboard": {
+   "domain": "motion",
+   "fa": "نوآروند، موشن ۲: انتخاب سبک (شیشه‌ای، اپلی، …)، استوری‌برد و قاب نمونه",
+   "source": "my-skills"
+  },
+  "novarvand-Motion-03-Voice": {
+   "domain": "motion",
+   "fa": "نوآروند، موشن ۳: صدای گوینده با ElevenLabs، مدل محلی یا ضبط کاربر، و زمان‌بندی",
+   "source": "my-skills"
+  },
+  "novarvand-Motion-04-Build": {
+   "domain": "motion",
+   "fa": "نوآروند، موشن ۴: ساخت، موسیقی، افکت، زیرنویس، بررسی و خروجی",
+   "source": "my-skills"
+  },
+  "novarvand-Frontend-Design": {
+   "domain": "frontend",
+   "fa": "نوآروند، فرانت: طراحی UI/UX با فهرست سبک‌ها، سیستم طراحی و نمونهٔ واقعی",
+   "source": "my-skills"
+  },
+  "novarvand-Frontend-Build": {
+   "domain": "frontend",
+   "fa": "نوآروند، فرانت: ساخت سایت و PWA، انیمیشن، راست‌چین، سرعت و تست",
+   "source": "my-skills"
+  },
+  "novarvand-Backend-Build": {
+   "domain": "backend",
+   "fa": "نوآروند، بک‌اند: سرور و API با پایتون، پایگاه داده، ورود کاربر و استقرار",
+   "source": "my-skills"
+  },
+  "novarvand-Backend-Check": {
+   "domain": "backend",
+   "fa": "نوآروند، بک‌اند: ممیزی امنیت، پایگاه داده، سرعت و آمادگی انتشار",
+   "source": "my-skills"
+  },
+  "novarvand-App-Capacitor": {
+   "domain": "app",
+   "fa": "نوآروند، اپ: یک کد وب برای اندروید، آیفون و PWA",
+   "source": "my-skills"
+  },
+  "novarvand-App-Native": {
+   "domain": "app",
+   "fa": "نوآروند، اپ: چندسکویی با پایتون، Flutter، React Native، Tauri و Electron",
+   "source": "my-skills"
+  },
+  "novarvand-App-Release": {
+   "domain": "app",
+   "fa": "نوآروند، اپ: امضا، قوانین، صفحهٔ فروشگاه و انتشار",
+   "source": "my-skills"
+  },
+  "novarvand-Finance-Analysis": {
+   "domain": "finance",
+   "fa": "نوآروند، مالی: صورت مالی، مدل، ارزش‌گذاری و گزارش",
+   "source": "my-skills"
+  },
+  "novarvand-Finance-Risk": {
+   "domain": "finance",
+   "fa": "نوآروند، مالی: سنجش ریسک، سناریو، بک‌تست و دفتر ریسک",
+   "source": "my-skills"
+  },
+  "novarvand-Marketing-Plan": {
+   "domain": "marketing",
+   "fa": "نوآروند، بازاریابی: مشتری، رقیب، جایگاه، قیمت و برنامهٔ ۹۰روزه",
+   "source": "my-skills"
+  },
+  "novarvand-Marketing-Growth": {
+   "domain": "marketing",
+   "fa": "نوآروند، بازاریابی: متن، سئو، تبلیغ، تبدیل، سنجش و آزمون",
+   "source": "my-skills"
+  },
+  "web-animation-skills:glassmorphism": {
+   "domain": "frontend",
+   "fa": "افکت شیشه‌ای در وب",
+   "source": "plugin",
+   "plugin": true
   }
  },
  "system": [
@@ -5931,7 +6557,23 @@
   "novarvand-Book-Structure",
   "novarvand-Book-Thesiss",
   "novarvand-Article-Writing",
-  "novarvand-Book-Writing"
+  "novarvand-Book-Writing",
+  "novarvand-Motion-00-Studio",
+  "novarvand-Motion-01-Story",
+  "novarvand-Motion-02-Storyboard",
+  "novarvand-Motion-03-Voice",
+  "novarvand-Motion-04-Build",
+  "novarvand-Frontend-Design",
+  "novarvand-Frontend-Build",
+  "novarvand-Backend-Build",
+  "novarvand-Backend-Check",
+  "novarvand-App-Capacitor",
+  "novarvand-App-Native",
+  "novarvand-App-Release",
+  "novarvand-Finance-Analysis",
+  "novarvand-Finance-Risk",
+  "novarvand-Marketing-Plan",
+  "novarvand-Marketing-Growth"
  ],
  "archived": {
   "3d-asset-generation": {
@@ -6960,12 +7602,6 @@
    "source": "https://github.com/irinabuht12-oss/marketing-skills/tree/main/skills/geo-performance-analysis",
    "path": "E:\\SkillClaude\\5_Archive\\marketing\\geo-performance-analysis"
   },
-  "glisse": {
-   "domain": "uiux",
-   "fa": "افکت شیشهٔ مایع (Liquid Glass) با SVG و backdrop-filter برای رابط وب و موشن",
-   "source": "https://github.com/0kzh/glisse",
-   "path": "E:\\SkillClaude\\5_Archive\\uiux\\glisse"
-  },
   "grok-media": {
    "domain": "film",
    "fa": "راهنمای تولید تصویر و ویدیو با xAI Grok (احراز هویت، endpoint، ویرایش تصویر)",
@@ -6977,12 +7613,6 @@
    "fa": "استفاده از GSAP در Vue، Svelte و سایر فریم‌ورک‌ها (چرخهٔ عمر و پاک‌سازی)",
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/gsap-frameworks",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\gsap-frameworks"
-  },
-  "gsap-performance": {
-   "domain": "motion",
-   "fa": "بهینه‌سازی انیمیشن GSAP: استفاده از transform، جلوگیری از layout thrashing و will-change",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/gsap-performance",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\gsap-performance"
   },
   "gsap-utils": {
    "domain": "motion",
@@ -7049,18 +7679,6 @@
    "fa": "تصویر بندانگشتی جذاب YouTube و کاور ویدئوی عمودی با حفظ چهرهٔ افراد می‌سازد.",
    "source": "https://github.com/higgsfield-ai/skills/tree/main/higgsfield-youtube-thumbnail",
    "path": "E:\\SkillClaude\\5_Archive\\film\\higgsfield-youtube-thumbnail"
-  },
-  "hyperframes-cli": {
-   "domain": "motion",
-   "fa": "دستورهای CLI هایپرفریمز: init، lint، validate، preview و render",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-cli",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-cli"
-  },
-  "hyperframes-registry": {
-   "domain": "motion",
-   "fa": "نصب و اتصال بلوک‌ها و کامپوننت‌های آماده به کامپوزیشن HyperFrames (دستور add)",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-registry",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-registry"
   },
   "iart-lower-thirds": {
    "domain": "motion",
@@ -7139,12 +7757,6 @@
    "fa": "سه خانوادهٔ موسیقی لاتین، کوبایی، برزیلی و کارائیبی، را با ریتم درست هرکدام تنظیم می‌کند.",
    "source": "https://github.com/jtydhr88/music-composition-skills/tree/main/plugins/music-composition/skills/mc-style-latin",
    "path": "E:\\SkillClaude\\5_Archive\\film\\mc-style-latin"
-  },
-  "media-use": {
-   "domain": "film",
-   "fa": "پیدا کردن و قفل کردن رسانه (موسیقی، جلوه، تصویر، آیکون) با یک دستور و ثبت در ledger",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/media-use",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\media-use"
   },
   "migration": {
    "domain": "film",
@@ -9918,12 +10530,6 @@
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.claude/skills/azure-text-to-speech",
    "path": "E:\\SkillClaude\\5_Archive\\film\\azure-text-to-speech"
   },
-  "bang-motion": {
-   "domain": "motion",
-   "fa": "موشن‌گرافیک سینمایی در مرورگر: پرومو، اوپنر، تایپوگرافی متحرک",
-   "source": "https://github.com/bangtutorial/bang-motion",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\bang-motion"
-  },
   "beautiful-mermaid": {
    "domain": "general",
    "fa": "رندر نمودارهای Mermaid به فرمت SVG و PNG",
@@ -9960,23 +10566,11 @@
    "source": "https://github.com/jtydhr88/screenwriting-skills/tree/main/plugins/screenwriting/skills/chekhov-dramaturgy",
    "path": "E:\\SkillClaude\\5_Archive\\film\\chekhov-dramaturgy"
   },
-  "code-simplification": {
-   "domain": "backend",
-   "fa": "کدی را که کار می‌کند ولی پیچیده است، بدون تغییر رفتار ساده و خواناتر می‌کند.",
-   "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification",
-   "path": "E:\\SkillClaude\\5_Archive\\backend\\code-simplification"
-  },
   "director-skills": {
    "domain": "film",
    "fa": "درگاه اصلی مجموعهٔ فیلم‌سازی با هوش مصنوعی؛ از داستان و دکوپاژ تا پرامپت، کار را هدایت می‌کند.",
    "source": "https://github.com/0xhughs/director-skills",
    "path": "E:\\SkillClaude\\5_Archive\\film\\director-skills"
-  },
-  "diversification": {
-   "domain": "finance",
-   "fa": "تنوع‌بخشی و همبستگی دارایی‌ها",
-   "source": "https://github.com/JoelLewis/finance_skills/tree/HEAD/plugins/wealth-management/skills/diversification",
-   "path": "E:\\SkillClaude\\5_Archive\\finance\\diversification"
   },
   "edit-video": {
    "domain": "film",
@@ -9996,18 +10590,6 @@
    "source": "https://github.com/wshobson/agents/tree/HEAD/plugins/api-scaffolding/skills/fastapi-templates",
    "path": "E:\\SkillClaude\\5_Archive\\backend\\fastapi-templates"
   },
-  "flutter-animating-apps": {
-   "domain": "app",
-   "fa": "انیمیشن و گذارهای حرکتی را در اپلیکیشن‌های موبایل Flutter پیاده می‌کند.",
-   "source": "https://github.com/nexu-io/open-design/tree/main/skills/flutter-animating-apps",
-   "path": "E:\\SkillClaude\\5_Archive\\app\\flutter-animating-apps"
-  },
-  "forward-risk": {
-   "domain": "finance",
-   "fa": "ریسک آینده: VaR، ریزش مورد انتظار، مونت‌کارلو، آزمون استرس",
-   "source": "https://github.com/JoelLewis/finance_skills/tree/HEAD/plugins/wealth-management/skills/forward-risk",
-   "path": "E:\\SkillClaude\\5_Archive\\finance\\forward-risk"
-  },
   "frame-kinetic-type": {
    "domain": "motion",
    "fa": "قالب تبلیغاتی با تایپوگرافی درشت و پرتحرک، وقتی خود نوشته باید ستاره باشد.",
@@ -10026,23 +10608,11 @@
    "source": "https://github.com/iart-ai/generative-illustration-skills/tree/main/skills/generative-illustration",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\generative-illustration"
   },
-  "gsap-react": {
-   "domain": "frontend",
-   "fa": "استفاده از GSAP در React با useGSAP و gsap.context",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/gsap-react",
-   "path": "E:\\SkillClaude\\5_Archive\\frontend\\gsap-react"
-  },
   "higgsfield-brandkit": {
    "domain": "marketing",
    "fa": "هویت بصری کامل برند شامل لوگو، رنگ، تایپوگرافی، ماکاپ و برندبوک می‌سازد.",
    "source": "https://github.com/higgsfield-ai/skills/tree/main/higgsfield-brandkit",
    "path": "E:\\SkillClaude\\5_Archive\\marketing\\higgsfield-brandkit"
-  },
-  "historical-risk": {
-   "domain": "finance",
-   "fa": "ریسک تاریخی: نوسان، بیشترین افت، ریسک نزولی",
-   "source": "https://github.com/JoelLewis/finance_skills/tree/HEAD/plugins/wealth-management/skills/historical-risk",
-   "path": "E:\\SkillClaude\\5_Archive\\finance\\historical-risk"
   },
   "iart-threejs-animation": {
    "domain": "motion",
@@ -10056,18 +10626,6 @@
    "source": "https://github.com/iart-ai/javascript-animation-skills/tree/main/skills/javascript-animation",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\javascript-animation"
   },
-  "karaoke-captions": {
-   "domain": "motion",
-   "fa": "زیرنویس کارائوکه‌ای سبک TikTok با برجسته‌شدن کلمه‌به‌کلمه روی ویدئو حک می‌کند.",
-   "source": "https://github.com/AI-Builder-Club/skills/tree/main/skills/karaoke-captions",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\karaoke-captions"
-  },
-  "launch-video": {
-   "domain": "motion",
-   "fa": "تیزر رونمایی محصول هماهنگ با ضرب موسیقی و در نسبت‌های تصویر مختلف می‌سازد.",
-   "source": "https://github.com/iart-ai/ad-video-skills/tree/main/skills/launch-video",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\launch-video"
-  },
   "lyria": {
    "domain": "film",
    "fa": "تولید و اعتبارسنجی موسیقی با Google Lyria از طریق Gemini، با مدت دقیق",
@@ -10079,12 +10637,6 @@
    "fa": "تشخیص تغییر رژیم کلان بازار",
    "source": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/macro-regime-detector",
    "path": "E:\\SkillClaude\\5_Archive\\finance\\macro-regime-detector"
-  },
-  "mockup-device-3d": {
-   "domain": "uiux",
-   "fa": "ماکاپ سه‌بعدی iPhone و MacBook با صفحهٔ واقعی برای نمایش کار طراحی می‌سازد.",
-   "source": "https://github.com/nexu-io/open-design/tree/main/skills/mockup-device-3d",
-   "path": "E:\\SkillClaude\\5_Archive\\uiux\\mockup-device-3d"
   },
   "mp-codebase-design": {
    "domain": "backend",
@@ -10116,12 +10668,6 @@
    "source": "https://github.com/mattpocock/skills/tree/main/skills/engineering/research",
    "path": "E:\\SkillClaude\\5_Archive\\research\\mp-research"
   },
-  "mp-resolving-merge-conflicts": {
-   "domain": "general",
-   "fa": "تداخل‌های پیش‌آمده هنگام merge یا rebase در git را حل می‌کند.",
-   "source": "https://github.com/mattpocock/skills",
-   "path": "E:\\SkillClaude\\5_Archive\\general\\mp-resolving-merge-conflicts"
-  },
   "mp-to-spec": {
    "domain": "general",
    "fa": "بحث‌های انجام‌شده را بدون مصاحبه به سند مشخصات تبدیل و در ردیاب پروژه منتشر می‌کند.",
@@ -10139,18 +10685,6 @@
    "fa": "ارائه‌ی پایانی مشاوره که تشخیص مسئله را به برنامه‌ی اقدام قابل پذیرش برای مشتری تبدیل می‌کند.",
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/html-ppt",
    "path": "E:\\SkillClaude\\5_Archive\\uiux\\od-tpl-html-ppt"
-  },
-  "od-tpl-pricing-page": {
-   "domain": "uiux",
-   "fa": "قالب صفحه‌ی قیمت‌گذاری با طرح‌های اشتراک، جدول مقایسه و پرسش‌های متداول.",
-   "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/pricing-page",
-   "path": "E:\\SkillClaude\\5_Archive\\uiux\\od-tpl-pricing-page"
-  },
-  "od-tpl-saas-landing": {
-   "domain": "uiux",
-   "fa": "صفحه‌ی فرود سرویس نرم‌افزاری با بخش امکانات، نظر کاربران، قیمت و دکمه‌ی اقدام.",
-   "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/saas-landing",
-   "path": "E:\\SkillClaude\\5_Archive\\uiux\\od-tpl-saas-landing"
   },
   "od-tpl-simple-deck": {
    "domain": "uiux",
@@ -10230,12 +10764,6 @@
    "source": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-markup",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\remotion-markup"
   },
-  "requesting-code-review": {
-   "domain": "general",
-   "fa": "روش کار برنامه‌نویسی (superpowers).",
-   "source": "https://github.com/obra/superpowers",
-   "path": "E:\\SkillClaude\\5_Archive\\general\\requesting-code-review"
-  },
   "screenplay-and-scene-writing": {
    "domain": "film",
    "fa": "صحنه، دیالوگ، ضرباهنگ و کنش تصویری فیلمنامه را از ایدهٔ فیلم کوتاه یا طرح می‌نویسد و بازنویسی می‌کند.",
@@ -10247,18 +10775,6 @@
    "fa": "ایده را به مقدمه، لاگ‌لاین و برگهٔ ضرباهنگ زمان‌بندی‌شده برای فیلم یا سریال تبدیل می‌کند.",
    "source": "https://github.com/DenisHumen/cinema-skills/tree/main/skills/screenwriting/script-structure",
    "path": "E:\\SkillClaude\\5_Archive\\film\\script-structure"
-  },
-  "security-and-hardening": {
-   "domain": "backend",
-   "fa": "کد را در برابر آسیب‌پذیری‌ها مقاوم می‌کند، به‌ویژه ورود کاربر، ذخیرهٔ داده و ورودی‌های نامطمئن.",
-   "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening",
-   "path": "E:\\SkillClaude\\5_Archive\\backend\\security-and-hardening"
-  },
-  "shipping-and-launch": {
-   "domain": "backend",
-   "fa": "پیش از انتشار نرم‌افزار، فهرست کنترل، پایش، عرضهٔ مرحله‌ای و راه بازگشت را آماده می‌کند.",
-   "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/shipping-and-launch",
-   "path": "E:\\SkillClaude\\5_Archive\\backend\\shipping-and-launch"
   },
   "soundtrack": {
    "domain": "motion",
@@ -10325,6 +10841,87 @@
    "path": "E:\\SkillClaude\\5_Archive\\general\\tmux-agent-team",
    "archived_reason": "its default config starts agents with --dangerously-skip-permissions; restore only on the owner's explicit request",
    "archived_on": "2026-12-12"
+  },
+  "hyperframes-core": {
+   "domain": "motion",
+   "fa": "قرارداد ساختار کامپوزیشن HyperFrames: ویژگی‌های data-* برای زمان‌بندی، track ها و رندر قطعی",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-core",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-core"
+  },
+  "hyperframes-animation": {
+   "domain": "motion",
+   "fa": "کتابخانهٔ انیمیشن HyperFrames: قوانین حرکت، blueprint صحنه، transition و adapter های GSAP، Lottie و Three.js",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-animation",
+   "triage_risk": "scripts",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-animation"
+  },
+  "hyperframes-creative": {
+   "domain": "motion",
+   "fa": "جهت‌گیری خلاقانه: palette، تایپوگرافی، روایت، برنامه‌ریزی ضرب و ویژوال هم‌زمان با صدا",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-creative",
+   "triage_risk": "scripts",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-creative"
+  },
+  "hyperframes-media": {
+   "domain": "motion",
+   "fa": "صدا و رسانه برای کامپوزیشن‌های HyperFrames: TTS، موسیقی پس‌زمینه، جلوهٔ صوتی، رونویسی و زیرنویس",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-media",
+   "triage_risk": "scripts,network,credentials",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-media"
+  },
+  "motion-graphics": {
+   "domain": "motion",
+   "fa": "موشن‌گرافیک کوتاه و طراحی‌محور (معمولاً زیر ۳۰ ثانیه): تایپوگرافی متحرک، شمارش عدد، لوگو و lower-third",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/motion-graphics",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\motion-graphics"
+  },
+  "music-to-video": {
+   "domain": "motion",
+   "fa": "ساخت ویدیوی هم‌ضرب با موسیقی (HyperFrames) از روی فایل صوتی و تحلیل ضرب‌آهنگ",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/music-to-video",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\music-to-video"
+  },
+  "website-to-video": {
+   "domain": "motion",
+   "fa": "تبدیل یک وب‌سایت به ویدیوی HyperFrames (گشت سایت، معرفی یا کلیپ اجتماعی) از روی تصاویر خود سایت",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/website-to-video",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\website-to-video"
+  },
+  "gsap-react@openmontage": {
+   "domain": "frontend",
+   "fa": "استفاده از GSAP در React با useGSAP و gsap.context",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/gsap-react",
+   "path": "E:\\SkillClaude\\5_Archive\\frontend\\gsap-react"
+  },
+  "gsap-performance@openmontage": {
+   "domain": "motion",
+   "fa": "بهینه‌سازی انیمیشن GSAP: استفاده از transform، جلوگیری از layout thrashing و will-change",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/gsap-performance",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\gsap-performance"
+  },
+  "hyperframes@openmontage": {
+   "domain": "motion",
+   "fa": "نقطهٔ ورود اصلی برای ساخت و ویرایش هر ویدیو یا انیمیشن HTML با HyperFrames؛ بقیهٔ اسکیل‌های HyperFrames را معرفی می‌کند",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes"
+  },
+  "hyperframes-cli@openmontage": {
+   "domain": "motion",
+   "fa": "دستورهای CLI هایپرفریمز: init، lint، validate، preview و render",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-cli",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-cli"
+  },
+  "hyperframes-registry@openmontage": {
+   "domain": "motion",
+   "fa": "نصب و اتصال بلوک‌ها و کامپوننت‌های آماده به کامپوزیشن HyperFrames (دستور add)",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-registry",
+   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-registry"
+  },
+  "media-use@openmontage": {
+   "domain": "film",
+   "fa": "پیدا کردن و قفل کردن رسانه (موسیقی، جلوه، تصویر، آیکون) با یک دستور و ثبت در ledger",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/media-use",
+   "path": "E:\\SkillClaude\\5_Archive\\film\\media-use"
   }
  },
  "report_rules": [

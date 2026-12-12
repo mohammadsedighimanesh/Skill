@@ -5,27 +5,30 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalogue as K
 
 GO = [("فیلم", "film-studio", "filmguard ← sw-story-structure ← shotlist-and-visual-breakdown ← cinematic-video-prompting ← continuity-check و video-qa"),
-      ("موشن‌گرافیک", "motion-studio", "motion-art-direction ← hyperframes یا remotion-create"),
+      ("موشن‌گرافیک", "motion-studio", "novarvand-Motion-00-Studio ← داستان ← استوری‌برد ← صدا ← ساخت با hyperframes"),
       ("مقاله و پایان‌نامه", "research-studio", "novarvand-Article-TopicSearch ← literature-review ← novarvand-Article-Structure ← academic-paper-reviewer"),
       ("کتاب", "book-studio", "novarvand-Book-TopicSearch ← novarvand-Book-Structure (علمی) یا story-init ← chapter-writing (داستان)"),
-      ("طراحی رابط", "uiux-studio", "uupm-ui-ux-pro-max ← impeccable"),
-      ("فرانت‌اند", "frontend-studio", "shadcn و vercel-react-best-practices"),
-      ("بک‌اند", "backend-studio", "api-and-interface-design ← postgres-patterns ← security-review ← production-audit"),
-      ("اپلیکیشن", "app-studio", "expo-overview یا flutter-apply-architecture-best-practices"),
-      ("مالی و ریسک", "finance-studio", "dcf-model، comps-analysis، risk-metrics-calculation"),
-      ("بازاریابی", "marketing-studio", "product-marketing ← marketing-plan ← copywriting"),
+      ("طراحی UI/UX و فرانت", "frontend-studio", "novarvand-Frontend-Design (سبک شیشه‌ای، اپلی و …) ← novarvand-Frontend-Build"),
+      ("بک‌اند", "backend-studio", "novarvand-Backend-Build (پایتون، پایگاه داده) ← novarvand-Backend-Check (امنیت)"),
+      ("اپلیکیشن", "app-studio", "novarvand-App-Capacitor یا novarvand-App-Native ← novarvand-App-Release"),
+      ("مالی و ریسک", "finance-studio", "novarvand-Finance-Analysis و novarvand-Finance-Risk"),
+      ("بازاریابی", "marketing-studio", "novarvand-Marketing-Plan ← novarvand-Marketing-Growth"),
       ("رفع اشکال و کیفیت کد", "خودکار", "systematic-debugging، test-driven-development، writing-plans، verification-before-completion")]
 CMDS = [("/film-studio", "فیلم، فیلمنامه، دکوپاژ، پرامپت ویدیو، تدوین", "/film-studio یک فیلم کوتاه ۳ دقیقه‌ای دربارهٔ تنهایی بنویس و شات‌لیستش را بده"),
         ("/motion-studio", "موشن‌گرافیک، ویدیوی توضیحی، لوگو موشن", "/motion-studio یک ویدیوی توضیحی ۳۰ ثانیه‌ای برای محصولم بساز"),
         ("/research-studio", "پژوهش، مقاله، پایان‌نامه، داوری", "/research-studio از نتایج پروژه‌ام یک مقالهٔ مهندسی Q1 بنویس"),
         ("/book-studio", "کتاب علمی، رمان، داستان، ویرایش", "/book-studio فصل اول یک کتاب آموزشی دربارهٔ آمار را طرح‌ریزی کن"),
-        ("/uiux-studio", "طراحی رابط و تجربهٔ کاربری", "/uiux-studio وایرفریم و سیستم طراحی یک اپ رزرو نوبت بده"),
-        ("/frontend-studio", "React، Next.js، Tailwind، کامپوننت", "/frontend-studio یک صفحهٔ فرود با Next.js و shadcn بساز"),
+        ("/frontend-studio", "طراحی UI/UX، سبک اپلی و شیشه‌ای، React، Next.js، PWA", "/frontend-studio یک صفحهٔ فرود شیشه‌ای با Next.js بساز"),
         ("/backend-studio", "API، پایگاه داده، امنیت، استقرار", "/backend-studio API ثبت‌نام و پرداخت را طراحی کن"),
         ("/app-studio", "اپ موبایل و دسکتاپ چندسکویی", "/app-studio یک اپ فروشگاهی با Expo شروع کن"),
         ("/finance-studio", "ارزش‌گذاری، سهام، سبد، مدیریت ریسک", "/finance-studio ارزش‌گذاری DCF این شرکت را انجام بده"),
         ("/marketing-studio", "بازاریابی، سئو، تبلیغات، کپی‌رایتینگ", "/marketing-studio برنامهٔ بازاریابی ۹۰ روزه بنویس")]
-OWN = [("/novarvand-Article-TopicSearch", "موضوع و عنوان مقاله"), ("/novarvand-Article-Structure", "ساختار و نوشتن مقاله"),
+OWN = [("/novarvand-Motion-00-Studio", "موشن‌گرافیک از موضوع تا ویدیو"), ("/novarvand-Frontend-Design", "طراحی UI/UX و انتخاب سبک"), ("/novarvand-Frontend-Build", "ساخت سایت و PWA"),
+       ("/novarvand-Backend-Build", "سرور، API و پایگاه داده"), ("/novarvand-Backend-Check", "امنیت و آمادگی انتشار سرور"),
+       ("/novarvand-App-Capacitor", "یک کد وب برای اندروید و آیفون"), ("/novarvand-App-Native", "اپ با پایتون، Flutter، React Native و دسکتاپ"), ("/novarvand-App-Release", "انتشار در فروشگاه‌ها"),
+       ("/novarvand-Finance-Analysis", "تحلیل مالی و ارزش‌گذاری"), ("/novarvand-Finance-Risk", "مدیریت ریسک و بک‌تست"),
+       ("/novarvand-Marketing-Plan", "برنامهٔ بازاریابی"), ("/novarvand-Marketing-Growth", "متن، سئو، تبلیغ و رشد"),
+       ("/novarvand-Article-TopicSearch", "موضوع و عنوان مقاله"), ("/novarvand-Article-Structure", "ساختار و نوشتن مقاله"),
        ("/novarvand-Article-Writing", "نگارش مقاله و بررسی منابع"), ("/novarvand-Book-Writing", "نگارش کتاب"),
        ("/novarvand-Article-Thesiss", "مقاله از پایان‌نامه"), ("/novarvand-Book-TopicSearch", "موضوع و عنوان کتاب"),
        ("/novarvand-Book-Thesiss", "کتاب از پایان‌نامه"), ("/research-topic-finder", "موضوع پایان‌نامه"),
@@ -48,7 +51,7 @@ def main():
     cur = json.load(open(os.path.join(K.SYS, "docs", "curation_2026-12-08.json"), encoding="utf-8"))
     S, A = r["skills"], r["archived"]
     n_inst = sum(1 for s in S.values() if not s.get("plugin"))
-    sizes = [f"{n_inst} اسکیل نصب‌شده + {len(S) - n_inst} اسکیل پلاگین، در ۱۰ دسته",
+    sizes = [f"{n_inst} اسکیل نصب‌شده + {len(S) - n_inst} اسکیل پلاگین، در {len(r["domains"])} دسته",
              f"{len(cur['registry'])} اسکیل از دسته‌ها بایگانی شد (تکراری یا کم‌کاربرد)",
              f"{len(cur['extras'])} اسکیل اضافیِ گلچین‌نشده بایگانی شد"]
     D = K.Doc("مجموعهٔ گلچین اسکیل‌ها", "فقط اسکیل‌های اصلی؛ بقیه بایگانی")

@@ -1,0 +1,52 @@
+---
+name: novarvand-Motion-04-Build
+description: "نوآروند، موشن‌گرافیک، مرحلهٔ ۴: ساخت کامل موشن روی زمان صدا، موسیقی و افکت، زیرنویس، کنترل کیفیت و خروجی نهایی. Builds the animation from the approved storyboard and voice timing with HyperFrames (or Remotion, Manim), adds sound and captions, checks frames, renders and exports. Triggers: موشن را بساز، رندر موشن، خروجی موشن، ساخت نهایی موشن، زیرنویس موشن؛ build motion graphics, render explainer, HyperFrames build. Not for web page animation (novarvand-Frontend-Build) or editing filmed footage (edit-studio)."
+---
+
+# Novarvand - Motion - 04 - Build
+
+Input: approved `02_storyboard.md`, `03_voice/narration.wav`, `timing.json`. Output: `04_build/` (editable project) and `05_output/`.
+
+## Show first (Persian, one line)
+«نوآروند، موشن، مرحلهٔ ۴ از ۴: ساخت و خروجی | قبلی: `novarvand-Motion-03-Voice`»
+
+## Step 1 - One engine
+
+| Engine | Use when | Skills |
+|---|---|---|
+| **HyperFrames** (default) | almost everything: text, glass, shapes, charts, 3D scene | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`; copy a look: `style-sampling`, `reverse-any-video` |
+| Remotion | the owner already has a Remotion project, or many versions from data | `remotion-create`, `remotion-official-best-practices`, `remotion-render` |
+| Manim | formulas, proofs, geometry | `manim`, `manimce-best-practices` |
+
+HyperFrames rules for this line:
+- Use the official version (plugin `hyperframes:*`, or the same-named installed skills). Read its SKILL.md before writing a scene; its contract and commands win over older notes.
+- It asks to send a usage note to its maker. Default here is **do not send**; send only if the owner says yes. No cloud render or publish without a yes.
+- Its tool is downloaded on first use: tell the owner what is downloaded and check Node and FFmpeg with its `doctor` command first.
+- Search its registry before hand-writing an effect: ready glass panels, charts, captions and transitions exist.
+
+## Step 2 - Build on the voice
+1. Copy fonts, voice and pictures into the project (local files only, no web links at render time).
+2. Scene lengths come from `timing.json`, never from guesses. One scene a file; timings live in one place so a new voice line only moves numbers.
+3. Animate to the **meaning**: the thing appears on, or 2-4 frames before, the word that names it. Enter 0.3-0.6 s, leave faster than entering, then hold still long enough to read. One hero movement at a time.
+4. Persian: set right-to-left on the text box, animate whole words or lines, never single letters. Put mixed Persian and Latin text in separate direction-isolated pieces. Use Persian digits unless the owner wants Latin.
+5. Build the turn (the key moment) first, then the opening, then the rest. If the key moment is weak, more effects elsewhere will not save it.
+
+## Step 3 - Sound and captions
+- Music from a licence-free source or the owner's file; write the source and licence in `04_build/credits.md`. Keep it 12-18 dB under the voice, lower during speech, and let it end on purpose.
+- Effects only for visible actions, few and quiet (`earshot` makes them offline; `openverse-sfx` finds CC0).
+- Captions from the approved script text with the times of `timing.json`, at most 2 lines, not over the main picture. Always also write a separate `.srt`.
+
+## Step 4 - Check before the owner sees it
+Run the engine's own checks, then look at pictures: at least one frame in the middle of every shot and one around every transition, in a contact sheet. Pass only if:
+
+- [ ] Persian letters joined, right order, correct words, no missing glyphs
+- [ ] nothing cut, overlapping or outside the safe area; text readable on its brightest frame
+- [ ] each shot matches its voice line; text stays long enough to read
+- [ ] no empty or frozen stretch that was not planned; end frame held at least 1 s
+- [ ] style values (colours, radius, easing) are the same across shots
+- [ ] sound: voice clear over music, no click, −14 LUFS for social or −16 otherwise, peak at most −1 dBTP
+
+Fix, then make a low-size preview with sound. Ask: «پیش‌نمایش تأیید است؟»
+
+## Step 5 - Final
+Render after approval: MP4 H.264, yuv420p, 30 fps, AAC 48 kHz, faststart. Check the file with `ffprobe` (size, length, sound) and view frames decoded from the file itself. Another shape (9:16, 1:1) means placing the elements again, not cropping. Deliver: video, `.srt`, cover picture, credits, project folder; set `approved.preview` and the output path in `state.json`. Report which checks were done by machine, and that movement and listening must be judged by the owner.
