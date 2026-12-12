@@ -1,0 +1,207 @@
+# -*- coding: utf-8 -*-
+"""The one Persian guide of the system: tools/guide_text.md + lists from registry.json and connectors.json
+-> docs/راهنمای_جامع.docx and ../1_Guides/راهنمای_جامع.docx
+
+  python guide.py        (needs: pip install python-docx)
+"""
+import sys,re,io,os,datetime
+from docx import Document
+from docx.shared import Pt,RGBColor,Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+import json,shutil
+TOOLS=os.path.dirname(os.path.abspath(__file__)); SYS=os.path.dirname(TOOLS); ROOT=os.path.dirname(SYS)
+NAME="راهنمای_جامع.docx"; out=os.path.join(SYS,"docs",NAME)
+J=lambda f: json.load(io.open(os.path.join(SYS,f),encoding="utf-8"))
+reg=J("registry.json"); con=J("connectors.json"); S=reg["skills"]
+md=io.open(os.path.join(TOOLS,"guide_text.md"),encoding="utf-8").read()
+def tab(head,rows): return "\n".join(["| "+" | ".join(head)+" |","|"+"---|"*len(head)]+["| "+" | ".join(str(c).replace("|","/").replace("\n"," ") for c in r)+" |" for r in rows])
+FAD=lambda n:"".join("۰۱۲۳۴۵۶۷۸۹"[int(c)] for c in str(n))
+def catalogue():
+    L=[f"در مجموع {FAD(len(S))} اسکیل ثبت شده است. در هر دسته، اول مرحله‌های کار و بعد همهٔ اسکیل‌ها آمده است. اسکیل‌هایی که نامشان دو بخش با `:` دارد از پلاگین‌ها می‌آیند.",""]
+    for dom in reg["domains"]+[{"id":"general","title":"اسکیل‌های عمومی","stages":[]}]:
+        own=[(n,s) for n,s in sorted(S.items(),key=lambda x:x[0].lower()) if s["domain"]==dom["id"]]
+        if not own: continue
+        L+=[f"### {dom['title']} ({FAD(len(own))} اسکیل)",""]
+        if dom["stages"]:
+            L+=[f"هماهنگ‌کننده: `/{dom['hub']}`","",tab(["مرحله","اسکیل‌ها (اولی پیش‌فرض است)"],[[s["title"],"، ".join(f"`{n}`" for n in s["skills"])] for s in dom["stages"]]),""]
+        L+=[tab(["اسکیل","کار"],[[f"`{n}`",s.get("fa","")] for n,s in own]),""]
+    return "\n".join(L)
+PR={"required":"لازم","recommended":"پیشنهادی","optional":"اختیاری"}
+items=sorted(con["items"],key=lambda i:list(PR).index(i["priority"]))
+for k,v in {"[[DATE]]":datetime.date.today().isoformat(),"[[MARKET]]":"\n".join(m["add"] for m in con["marketplaces"]),
+  "[[PLUGINS]]":tab(["نام","اهمیت","نصب در Claude"],[[f"`{i['id']}`",PR[i["priority"]],i["claude"]] for i in items]),
+  "[[HUBS]]":tab(["دسته","دستور","چند کلمهٔ فعال‌کننده"],[[x["title"],f"`/{x['hub']}`","، ".join(x["triggers_fa"][:6])] for x in reg["domains"]]),
+  "[[CATALOGUE]]":catalogue()}.items(): md=md.replace(k,v)
+assert "[[" not in md.replace("[[TOC]]",""), "unfilled placeholder"
+FA="۰۱۲۳۴۵۶۷۸۹"; fa=lambda n:"".join(FA[int(d)] for d in str(n))
+d=Document()
+sec=d.sections[0]; sec.left_margin=sec.right_margin=Cm(1.8); sec.top_margin=sec.bottom_margin=Cm(1.8)
+sec.page_width=Cm(21.0); sec.page_height=Cm(29.7)
+sp=sec._sectPr; b=OxmlElement("w:bidi"); sp.append(b)
+FONT="Vazirmatn" ; FALL="Tahoma"
+st=d.styles["Normal"]; st.font.name=FALL; st.font.size=Pt(10.5)
+rpr=st.element.get_or_add_rPr(); rf=rpr.find(qn("w:rFonts")) 
+if rf is None: rf=OxmlElement("w:rFonts"); rpr.append(rf)
+for a in ("w:ascii","w:hAnsi","w:cs"): rf.set(qn(a),FALL)
+def fld(p,code):
+    for typ,txt in (("begin",None),(None,code),("separate",None),("t","1"),("end",None)):
+        r=OxmlElement("w:r")
+        if typ in ("begin","separate","end"):
+            f=OxmlElement("w:fldChar"); f.set(qn("w:fldCharType"),typ); r.append(f)
+        elif typ=="t":
+            t=OxmlElement("w:t"); t.text=txt; r.append(t)
+        else:
+            it=OxmlElement("w:instrText"); it.set(qn("xml:space"),"preserve"); it.text=txt; r.append(it)
+        p._p.append(r)
+fp=sec.footer.paragraphs[0]; fp.alignment=WD_ALIGN_PARAGRAPH.CENTER; fld(fp," PAGE ")
+def rtl_p(p,align=True):
+    pPr=p._p.get_or_add_pPr(); e=OxmlElement("w:bidi"); pPr.append(e)
+    if align: p.alignment=WD_ALIGN_PARAGRAPH.LEFT  # with bidi, LEFT == start(right)
+def run(p,text,bold=False,code=False,color=None,size=None,link=None,latin=False):
+    r=p.add_run(text); rp=r._r.get_or_add_rPr()
+    f=OxmlElement("w:rFonts"); fn="Consolas" if code else FALL
+    for a in ("w:ascii","w:hAnsi"): f.set(qn(a),fn)
+    f.set(qn("w:cs"),FALL); rp.append(f)
+    if not code and not latin:
+        e=OxmlElement("w:rtl"); rp.append(e)
+    if bold:
+        r.bold=True; e=OxmlElement("w:bCs"); rp.append(e)
+    sz=size or (9.5 if code else None)
+    if sz:
+        r.font.size=Pt(sz); e=OxmlElement("w:szCs"); e.set(qn("w:val"),str(int(sz*2))); rp.append(e)
+    if color: r.font.color.rgb=RGBColor(*color)
+    if code and not color: r.font.color.rgb=RGBColor(0x1F,0x3A,0x5F)
+    if link: r.font.color.rgb=RGBColor(0x0B,0x57,0xD0); r.underline=True
+    return r
+LAT=re.compile(r"([A-Za-z0-9][A-Za-z0-9 .,:/_%+\\-]*[A-Za-z0-9%]|[A-Za-z0-9])")
+TOK=re.compile(r"(\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))")
+def ltr(p,text,bold,size):
+    """Latin code inside a right-to-left line: isolated, so / $ . -- stay on their own side."""
+    h=OxmlElement("w:dir"); h.set(qn("w:val"),"ltr"); p._p.append(h)
+    h.append(run(p,"\u200e"+text+"\u200e",bold,True,None,size and size-0.5)._r)
+def inline(p,text,bold=False,size=None,color=None):
+    for t in TOK.split(text):
+        if not t: continue
+        if t.startswith("**"): inline(p,t[2:-2],True,size,color)
+        elif re.match(r"`[/$][A-Za-z]",t) and re.search(r"[\u0600-\u06FF]",t):   # command + Persian text
+            c,rest=t[1:-1].split(" ",1); ltr(p,c,bold,size); inline(p," "+rest,bold,size,(0x1F,0x3A,0x5F))
+        elif t.startswith("`") and re.search(r"[\u0600-\u06FF]",t): run(p,t[1:-1],bold,False,(0x1F,0x3A,0x5F),size)
+        elif t.startswith("`"): ltr(p,t[1:-1],bold,size)
+        elif t.startswith("["):
+            m=re.match(r"\[([^\]]+)\]\(([^)]+)\)",t)
+            rid=p.part.relate_to(m.group(2),"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",is_external=True)
+            h=OxmlElement("w:hyperlink"); h.set(qn("r:id"),rid); p._p.append(h)
+            for seg in LAT.split(m.group(1)):
+                if not seg: continue
+                r=run(p,seg,bold,False,None,size,link=True,latin=bool(LAT.fullmatch(seg))); h.append(r._r)
+        else:
+            for seg in LAT.split(t):
+                if not seg: continue
+                if LAT.fullmatch(seg): run(p,seg,bold,False,color,size,latin=True)
+                else: run(p,seg,bold,False,color,size)
+def shade(cell,hexc):
+    tc=cell._tc.get_or_add_tcPr(); s=OxmlElement("w:shd"); s.set(qn("w:val"),"clear"); s.set(qn("w:color"),"auto"); s.set(qn("w:fill"),hexc); tc.append(s)
+lines=md.split("\n"); i=0; TOC=[]; a_=b_=0; code_=False
+for k_,l_ in enumerate(lines):
+    if l_.startswith("```"): code_=not code_
+    m_=None if code_ else re.match(r"(#{2,3}) (.*)",l_)
+    if not m_: continue
+    if len(m_.group(1))==2: a_+=1; b_=0; num=FAD(a_)
+    else: b_+=1; num=FAD(a_)+"."+FAD(b_)
+    lines[k_]=f"{m_.group(1)} {num}. {m_.group(2)}"; TOC.append((len(m_.group(1)),f"{num}. {m_.group(2)}",f"h{len(TOC)}"))
+BM={x[1]:(n,x[2]) for n,x in enumerate(TOC)}
+def mark(p,title):
+    if title not in BM: return
+    n,name=BM[title]
+    for tg,pos in (("w:bookmarkStart",1),("w:bookmarkEnd",None)):
+        e=OxmlElement(tg); e.set(qn("w:id"),str(n+1))
+        if pos: e.set(qn("w:name"),name)
+        p._p.append(e)
+PB=[False]
+HS={4:(11,(0x1F,0x4E,0x79)),1:(20,(0x12,0x2B,0x4A)),2:(15,(0x12,0x2B,0x4A)),3:(12.5,(0x1F,0x4E,0x79))}
+while i<len(lines):
+    l=lines[i]
+    if l.startswith("```"):
+        i+=1; buf=[]
+        while not lines[i].startswith("```"): buf.append(lines[i]); i+=1
+        i+=1
+        t=d.add_table(rows=1,cols=1); t.style="Table Grid"; cell=t.rows[0].cells[0]; shade(cell,"F4F6F8")
+        p=cell.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.LEFT
+        for k,bl in enumerate(buf):
+            r=p.add_run(bl); r.font.name="Consolas"; r.font.size=Pt(9)
+            rp=r._r.get_or_add_rPr(); f=OxmlElement("w:rFonts")
+            for a in ("w:ascii","w:hAnsi"): f.set(qn(a),"Consolas")
+            f.set(qn("w:cs"),FALL); rp.append(f)
+            if k<len(buf)-1: r.add_break()
+        d.add_paragraph(); continue
+    m=re.match(r"(#{1,4}) (.*)",l)
+    if m:
+        lv=len(m.group(1)); p=d.add_paragraph(style={1:"Title",2:"Heading 1",3:"Heading 2",4:"Heading 3"}[lv]); rtl_p(p); sz,col=HS[lv]
+        p.paragraph_format.space_before=Pt(14 if lv<3 else 9); p.paragraph_format.space_after=Pt(5); p.paragraph_format.keep_with_next=True
+        if PB[0] and lv==2: p.paragraph_format.page_break_before=True; PB[0]=False
+        mark(p,m.group(2)); inline(p,m.group(2),True,sz,col); i+=1; continue
+    if l.startswith("|"):
+        rows=[]
+        while i<len(lines) and lines[i].startswith("|"):
+            if not re.match(r"\|[-| :]+\|$",lines[i]): rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+            i+=1
+        n=max(len(r) for r in rows); t=d.add_table(rows=len(rows),cols=n); t.style="Table Grid"; t.alignment=WD_TABLE_ALIGNMENT.CENTER
+        tp=t._tbl.tblPr; e=OxmlElement("w:bidiVisual"); tp.append(e)
+        for ri,r in enumerate(rows):
+            for ci in range(n):
+                cell=t.rows[ri].cells[ci]; p=cell.paragraphs[0]; rtl_p(p)
+                p.paragraph_format.space_after=Pt(1)
+                inline(p,(r[ci].replace("`","") if ri==0 else r[ci]) if ci<len(r) else "",ri==0,9 if n>4 else 9.5,(0xFF,0xFF,0xFF) if ri==0 else None)
+                if ri==0: p.paragraph_format.keep_with_next=True
+                if ri==0: shade(cell,"1F4E79")
+                elif ri%2==0: shade(cell,"F3F6FA")
+        L=[max(len(re.sub(r"\(https?://[^)]+\)","",r[ci])) if ci<len(r) else 0 for r in rows) for ci in range(n)]
+        def tok(c):
+            c=re.sub(r"\[([^\]]+)\]\([^)]+\)",r"\1",c).replace("`"," ").replace("**","")
+            return max([len(x) for x in re.split(r"[\s/\\\\_.\-،؛:()]+",c)]+[1])
+        MT=[max(tok(r[ci]) if ci<len(r) else 1 for r in rows) for ci in range(n)]
+        mn=[m*0.165+0.5 for m in MT]; W=17.4
+        if sum(mn)>W*0.8: k=W*0.8/sum(mn); mn=[x*k for x in mn]
+        wts=[min(max(x,10),70)**0.6 for x in L]; tot=sum(wts); rest=W-sum(mn)
+        CW=[mn[ci]+rest*wts[ci]/tot for ci in range(n)]; t.autofit=False
+        lay=OxmlElement('w:tblLayout'); lay.set(qn('w:type'),'fixed'); tp.append(lay)
+        tw=tp.find(qn('w:tblW'))
+        if tw is None: tw=OxmlElement('w:tblW'); tp.append(tw)
+        tw.set(qn('w:type'),'dxa'); tw.set(qn('w:w'),str(int(17.4*567)))
+        for ci in range(n): t.columns[ci].width=Cm(CW[ci])
+        for r_ in t.rows:
+            for ci in range(n): r_.cells[ci].width=Cm(CW[ci])
+        for r_ in t.rows:
+            cs=OxmlElement("w:cantSplit"); r_._tr.get_or_add_trPr().append(cs)
+        if rows:
+            trPr=t.rows[0]._tr.get_or_add_trPr(); h=OxmlElement("w:tblHeader"); trPr.append(h)
+        d.add_paragraph(); continue
+    m=re.match(r"(\s*)- (.*)",l)
+    if m:
+        p=d.add_paragraph(); rtl_p(p); ind=0.6+ (0.6 if len(m.group(1))>=2 else 0)
+        p.paragraph_format.right_indent=Cm(0); p.paragraph_format.left_indent=Cm(ind); p.paragraph_format.first_line_indent=Cm(-0.45); p.paragraph_format.space_after=Pt(2)
+        run(p,"•  "); inline(p,m.group(2)); i+=1; continue
+    m=re.match(r"(\d+)\. (.*)",l)
+    if m:
+        p=d.add_paragraph(); rtl_p(p); p.paragraph_format.left_indent=Cm(0.8); p.paragraph_format.first_line_indent=Cm(-0.6); p.paragraph_format.space_after=Pt(2)
+        p.paragraph_format.keep_with_next=l.rstrip().endswith(":"); run(p,fa(m.group(1))+".  ",True); inline(p,m.group(2)); i+=1; continue
+    if l.strip()=="[[TOC]]":
+        p=d.add_paragraph(); rtl_p(p); run(p,"فهرست مطالب",True,size=14,color=(0x12,0x2B,0x4A))
+        p=d.add_paragraph(); rtl_p(p); 
+        for lv,ti,nm in TOC:
+            q=d.add_paragraph(); rtl_p(q); q.paragraph_format.space_after=Pt(1); q.paragraph_format.left_indent=Cm(0 if lv==2 else 0.8)
+            h=OxmlElement("w:hyperlink"); h.set(qn("w:anchor"),nm); q._p.append(h)
+            for seg in LAT.split(ti):
+                if seg: h.append(run(q,seg,lv==2,False,(0x12,0x2B,0x4A) if lv==2 else (0x1F,0x4E,0x79),10.5 if lv==2 else 9.5,latin=bool(LAT.fullmatch(seg)))._r)
+        PB[0]=True; i+=1; continue
+    if l.strip():
+        p=d.add_paragraph(); rtl_p(p); p.paragraph_format.space_after=Pt(6); p.paragraph_format.line_spacing=1.25; p.paragraph_format.keep_with_next=l.rstrip().endswith(":"); inline(p,l)
+    i+=1
+d.core_properties.title="راهنمای جامع SkillClaude"; d.core_properties.author="SkillClaude"
+os.makedirs(os.path.dirname(out),exist_ok=True); d.save(out); print(out)
+g=os.path.join(ROOT,"1_Guides")
+if os.path.isdir(g): shutil.copyfile(out,os.path.join(g,NAME)); print(os.path.join(g,NAME))
+

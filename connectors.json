@@ -31,7 +31,7 @@
     "research",
     "book",
     "finance",
-    "uiux"
+    "frontend"
    ],
    "what": "Word, PowerPoint, Excel, PDF and deep research (docx, pptx, xlsx, pdf, deep-research)",
    "claude": "Built into the Claude desktop app. In Claude Code CLI only: claude plugin install document-skills@anthropic-agent-skills",
@@ -78,7 +78,6 @@
    "kind": "cli-plugin",
    "priority": "optional",
    "hubs": [
-    "uiux",
     "frontend"
    ],
    "account": "Figma",
@@ -91,7 +90,7 @@
    "kind": "app-plugin",
    "priority": "recommended",
    "hubs": [
-    "uiux"
+    "frontend"
    ],
    "repo": "https://github.com/anthropics/knowledge-work-plugins",
    "what": "User research, design critique, design system, accessibility, UX copy, handoff",
@@ -103,7 +102,7 @@
    "kind": "app-plugin",
    "priority": "optional",
    "hubs": [
-    "uiux"
+    "frontend"
    ],
    "repo": "https://github.com/cuellarfr/design-skills",
    "what": "Journey mapping and UX strategy",

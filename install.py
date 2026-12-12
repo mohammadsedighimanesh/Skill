@@ -152,6 +152,45 @@ def from_snapshot(zpath, names, sd, dry):
     return res
 
 
+def fill_links(d, path, env):
+    """A symlink in a repository is checked out as a one-line text file on Windows.
+    Write the file or folder it points to instead (only targets inside the same repository)."""
+    import posixpath
+    git = lambda *a: subprocess.run(["git", "-C", d, "-c", "core.quotepath=off"] + list(a), env=env, capture_output=True).stdout
+
+    def entries(p):
+        for row in git("ls-tree", "-r", "-z", "HEAD", "--", p or ".").split(b"\0"):
+            if row:
+                meta, name = row.decode("utf-8").split("\t", 1)
+                yield meta.split()[0], meta.split()[2], name
+
+    def put(dst, name, seen):
+        rows = list(entries(name))
+        for mode, sha, n in rows:
+            out = dst + n[len(name):]
+            if mode == "120000":
+                link(sha, n, out, seen)
+            else:
+                if os.path.isfile(out) or os.path.islink(out):
+                    os.remove(out)
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                open(out, "wb").write(git("cat-file", "blob", sha))
+
+    def link(sha, n, out, seen):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(n), git("cat-file", "blob", sha).decode("utf-8").strip()))
+        if target.startswith(("..", "/")) or ":" in target or target in seen or len(seen) > 5:
+            return
+        if not any(True for _ in entries(target)):
+            return
+        if os.path.isfile(out) or os.path.islink(out):
+            os.remove(out)
+        put(out, target, seen | {target})
+
+    for mode, sha, n in list(entries(path)):
+        if mode == "120000":
+            link(sha, n, os.path.join(d, *n.split("/")), frozenset())
+
+
 def from_github(lock, names, sd, dry):
     if shutil.which("git") is None:
         return {n: "git not found" for n in names}
@@ -175,15 +214,23 @@ def from_github(lock, names, sd, dry):
                     res[n] = f"would download {repo}/{lock[n]['path']}"
                 continue
             d = os.path.join(tmp, f"{i:03d}_" + repo.replace("/", "__"))
-            ok = subprocess.run(["git", "-c", "core.longpaths=true", "-c", "core.symlinks=false", "clone", "-q",
-                                 "--filter=blob:none", "--no-checkout", f"https://github.com/{repo}", d],
-                                env=env, capture_output=True).returncode == 0
-            if ok:
-                paths = sorted({"/" + lock[n]["path"] + "/" if lock[n]["path"] else "/*" for n in todo})
-                ok = subprocess.run(["git", "-C", d, "sparse-checkout", "set", "--no-cone"] + paths,
+            for attempt in range(2):          # a second try covers a dropped connection
+                ok = subprocess.run(["git", "-c", "core.longpaths=true", "-c", "core.symlinks=false", "clone", "-q",
+                                     "--filter=blob:none", "--no-checkout", f"https://github.com/{repo}", d],
                                     env=env, capture_output=True).returncode == 0
-                ok = ok and subprocess.run(["git", "-C", d, "-c", "core.longpaths=true", "checkout", "-q",
-                                            ref if ref != "HEAD" else "HEAD"], env=env, capture_output=True).returncode == 0
+                if ok:
+                    paths = sorted({"/" + lock[n]["path"] + "/" if lock[n]["path"] else "/*" for n in todo})
+                    ok = subprocess.run(["git", "-C", d, "sparse-checkout", "set", "--no-cone"] + paths,
+                                        env=env, capture_output=True).returncode == 0
+                    ok = ok and subprocess.run(["git", "-C", d, "-c", "core.longpaths=true", "checkout", "-q",
+                                                ref if ref != "HEAD" else "HEAD"], env=env, capture_output=True).returncode == 0
+                if ok:
+                    break
+                shutil.rmtree(d, ignore_errors=True)
+                d += "_2"
+            if ok:
+                for p in {lock[n]["path"] for n in todo}:
+                    fill_links(d, p, env)
             for n in todo:
                 src = os.path.join(d, *lock[n]["path"].split("/")) if lock[n]["path"] else d
                 if ok and os.path.isfile(os.path.join(src, "SKILL.md")):

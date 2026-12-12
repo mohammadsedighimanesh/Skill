@@ -25,7 +25,7 @@ Reply to the user in Persian. Never delete a skill: archive it (it moves to `E:\
 4. For accepted skills: `python manage.py install <folder> [name]` (copies without `.git`, never overwrites). If the name is taken by a different skill, pass `<source>-<name>` as the name.
 5. `python manage.py register <name> <domain> "<Persian purpose, one sentence>" <github-url>`.
 6. If it belongs in a stage, add it to that stage's `skills` in registry.json (a stage should list at most 4–5 skills, best first).
-7. `python build.py`, then `python E:\SkillClaude\0_System\tools\catalogue.py` to refresh the Word catalogue, then `python lock.py` so the portable package knows the new source.
+7. `python build.py`, then `python E:\SkillClaude\0_System\tools\guide.py` to refresh the one Word guide (`1_Guides\راهنمای_جامع.docx`; its text is `tools\guide_text.md`, the skill lists come from registry.json; never create a second guide), then `python lock.py` so the portable package knows the new source.
 
 ## The user's own skills
 Skills the user writes (or converts from their own prompts) live in `E:\SkillClaude\0_System\my-skills\<name>`; that folder is the master copy and travels with the package. Edit there, then refresh the active copy (`manage.py install` never overwrites: remove the active copy first only after the user agrees).
@@ -37,7 +37,7 @@ Skills the user writes (or converts from their own prompts) live in `E:\SkillCla
 1. Agree with the user on: title, the jobs it covers, trigger words (Persian and English).
 2. Search for the best skills (GitHub stars, official vendors, recent activity), install them as above.
 3. Add a `domains[]` entry with stages ordered like real work, hub name `<topic>-studio`.
-4. `python build.py` and refresh the catalogue. The new hub becomes automatic through the routing block in `~\.claude\CLAUDE.md` and `~\.codex\AGENTS.md`.
+4. `python build.py` and refresh the guide (`tools\guide.py`). The new hub becomes automatic through the routing block in `~\.claude\CLAUDE.md` and `~\.codex\AGENTS.md`.
 
 ## Remove / restore
 - `python manage.py archive <name> …` (also removes it from stages), then `python build.py`.
