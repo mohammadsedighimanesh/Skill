@@ -10952,5 +10952,31 @@
   "cinatech-resolve": "cinatech-tool-resolve",
   "paper-writer": "novarvand-Article-Structure",
   "scientific-book-writer": "novarvand-Book-Structure"
- }
+ },
+ "off_plugins": [
+  "aws-core",
+  "bigdata-com",
+  "brand-voice",
+  "claude-for-financial-advisors",
+  "cloudflare",
+  "customer-support",
+  "databricks",
+  "enterprise-search",
+  "equity-research",
+  "finance",
+  "human-resources",
+  "instagram",
+  "legal",
+  "market-researcher",
+  "marketing",
+  "operations",
+  "private-equity",
+  "product-management",
+  "productivity",
+  "sales",
+  "seo-aeo-geo-ultimate",
+  "seo-audit",
+  "small-business",
+  "social-media-skills"
+ ]
 }

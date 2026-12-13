@@ -58,8 +58,8 @@ def hub_text(d, reg):
          f"# {d['title']} — هماهنگ‌کننده", "",
          "<!-- Generated from SkillClaude 0_System/registry.json by build.py. Do not edit by hand. -->", "",
          d["intro"], "",
-         f"Specialist skills live in `{sd}\\<name>\\SKILL.md`. In Claude Code call them with the Skill tool; "
-         "in other agents (Codex) read that file by its full path and follow it. Files a skill mentions are relative to its own folder. "
+         f"Specialist skills live in `{sd}\\<name>\\SKILL.md`. Most are hidden to save context: when a stage needs one, "
+         "read that file by its full path and follow it (use the Skill tool only if the skill is listed there). Files a skill mentions are relative to its own folder. "
          "Names written as `plugin:skill` come from Claude plugins; if one is not installed here, use the next skill of the stage.", "",
          "## Rules", ""]
     rules = reg["common_rules"] + reg.get("report_rules", []) + d.get("rules", [])
@@ -100,6 +100,8 @@ def router_block(reg):
           "- A whole AI film, series or short drama from idea to release, the word CinaTech (سیناتک), «ادامه بده» on a film project, or a folder that contains `state/project_state.json`: open `cinatech-00-studio` first. It restores the project state and names the next CinaTech hub. Stage numbers are in the names (cinatech-01-development to cinatech-12-release), so «سیناتک مرحلهٔ ۷» means cinatech-07-video (development, route, assets, voice, previs, image, video, post, sound, qc, export, release).",
           "- The word Novarvand (نوآروند), or a paper or non-fiction book job: open the matching skill directly: paper topic or title `novarvand-Article-TopicSearch`, paper structure `novarvand-Article-Structure`, paper prose, editing and reference checks `novarvand-Article-Writing`, paper from a thesis `novarvand-Article-Thesiss`, book title `novarvand-Book-TopicSearch`, book chapters `novarvand-Book-Structure`, book prose and editing `novarvand-Book-Writing`, book from a thesis `novarvand-Book-Thesiss`.",
           "- Other Novarvand lines, opened directly when the owner says نوآروند (or نوآور) with the topic: motion graphics from a topic to a finished video with voice-over `novarvand-Motion-00-Studio` (stages 01-Story, 02-Storyboard, 03-Voice, 04-Build); UI/UX and visual style `novarvand-Frontend-Design`, web code and PWA `novarvand-Frontend-Build`; server, API and database `novarvand-Backend-Build`, security and release check `novarvand-Backend-Check`; web code to Android and iPhone `novarvand-App-Capacitor`, Python, Flutter, React Native or desktop apps `novarvand-App-Native`, stores `novarvand-App-Release`; finance `novarvand-Finance-Analysis`, risk `novarvand-Finance-Risk`; marketing plan `novarvand-Marketing-Plan`, campaigns, SEO and growth `novarvand-Marketing-Growth`. A folder with `motion/state.json` is a Novarvand motion project: continue it with `novarvand-Motion-00-Studio`.",
+          f"- Specialist skills are hidden to save context. To use one that is not listed, read `{sd}\\<name>\\SKILL.md` and follow it; never say it is not installed before checking that folder.",
+          "- Business plugins are kept off to save context (" + ", ".join(reg.get("off_plugins", [])) + "). When a task needs one, do not ask the owner to name it: find its SKILL.md under the Claude app data folder `rpm\\...\\plugin_*\\skills` (match the name in `.claude-plugin\\plugin.json`), read it and follow it. If its connectors or tools are needed, ask the owner, then turn that one plugin on (`<name>@synced` in `enabledPlugins`); it applies from a new chat.",
           "- Project continuity: in a project folder read `STATUS.md` first and rewrite it after every meaningful step; when the owner changes account, chat or computer, or a usage limit is near, use the `account-handoff` skill.",
           "- Paid or cloud actions, uploads and API keys need a clear yes. For a plain question add nothing."]
     L += ["", "### Persian reports and saved history (applies to every skill, hub or direct)", "",
@@ -125,19 +127,27 @@ def put_block(path, block):
 
 
 def write_visibility(reg):
-    """Hubs and system skills stay fully listed; specialists are listed by name only so the
-    skill listing stays small. Any skill can still be called by name. Claude Code only."""
+    """Only hubs, system and always_full skills are shown to Claude. Every other installed skill is
+    hidden ("user-invocable-only": costs no context, /name still works) and a hub loads it by
+    reading its SKILL.md when a task needs it. Claude Code only."""
     path = C.claude_settings()
     if not path:
         return 0
     keep_full = {d["hub"] for d in reg["domains"]} | set(reg.get("system", [])) | set(reg.get("always_full", []))
-    over = {n: "name-only" for n in sorted(set(reg["skills"]) | {n for n in extras() if os.path.isdir(os.path.join(C.skills_dir(), n))})
-            if n not in keep_full and not reg["skills"].get(n, {}).get("plugin")}
+    sd = C.skills_dir()
+    over = {n: "user-invocable-only" for n in sorted(os.listdir(sd))
+            if os.path.isfile(os.path.join(sd, n, "SKILL.md")) and n not in keep_full
+            and not reg["skills"].get(n, {}).get("plugin")}
     s = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    if s.get("skillOverrides") != over:
+    # Claude plugins the owner does not use stay off (claude.ai-synced ids are <name>@synced).
+    plugins = dict(s.get("enabledPlugins") or {})
+    plugins.update({f"{n}@synced": False for n in reg.get("off_plugins", [])})
+    if s.get("skillOverrides") != over or (s.get("enabledPlugins") or {}) != plugins:
         if os.path.exists(path):
             shutil.copy2(path, path + ".bak")
         s["skillOverrides"] = over
+        if plugins:
+            s["enabledPlugins"] = plugins
         os.makedirs(os.path.dirname(path), exist_ok=True)
         json.dump(s, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return len(over)
@@ -168,7 +178,7 @@ def main():
     for f in C.routing_files():
         put_block(f, block)
     n = write_visibility(reg)
-    print(f"targets {C.targets()}: built {len(reg['domains'])} hubs, {len(reg['skills'])} registered skills, {n} listed by name only")
+    print(f"targets {C.targets()}: built {len(reg['domains'])} hubs, {len(reg['skills'])} registered skills, {n} hidden until needed")
 
 
 if __name__ == "__main__":
