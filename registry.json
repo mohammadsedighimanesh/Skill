@@ -6529,7 +6529,8 @@
   }
  },
  "system": [
-  "skill-manager"
+  "skill-manager",
+  "account-handoff"
  ],
  "always_full": [
   "filmguard",
@@ -6573,7 +6574,8 @@
   "novarvand-Finance-Analysis",
   "novarvand-Finance-Risk",
   "novarvand-Marketing-Plan",
-  "novarvand-Marketing-Growth"
+  "novarvand-Marketing-Growth",
+  "account-handoff"
  ],
  "archived": {
   "3d-asset-generation": {
