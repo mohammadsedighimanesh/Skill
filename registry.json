@@ -1367,12 +1367,12 @@
      "title": "موضوع و سؤال پژوهش",
      "skills": [
       "novarvand-Article-TopicSearch",
-      "research-topic-finder",
+      "novarvand-Thesis-TopicSearch",
       "hypothesis-generation",
       "brainstorming-research-ideas"
      ],
      "output": "01_question.md",
-     "note": "paper topic: novarvand-Article-TopicSearch; thesis topic: research-topic-finder"
+     "note": "paper topic: novarvand-Article-TopicSearch; thesis topic: novarvand-Thesis-TopicSearch"
     },
     {
      "title": "جست‌وجو و مرور ادبیات",
@@ -1452,7 +1452,9 @@
     {
      "title": "نگارش پایان‌نامه",
      "skills": [
-      "thesis-writer"
+      "novarvand-Thesis-TopicSearch",
+      "novarvand-Thesis-Structure",
+      "novarvand-Thesis-Writing"
      ],
      "note": "paper from a thesis: novarvand-Article-Thesiss; book from a thesis: novarvand-Book-Thesiss",
      "output": "thesis/"
@@ -1473,7 +1475,7 @@
     }
    ],
    "notes": [
-    "The user's own method comes first: the Novarvand skills (novarvand-Article-TopicSearch, novarvand-Article-Structure, novarvand-Article-Writing, novarvand-Article-Thesiss), research-topic-finder for thesis topics and thesis-writer. Use the other skills as helpers.",
+    "The user's own method comes first: the Novarvand skills (novarvand-Article-TopicSearch, novarvand-Article-Structure, novarvand-Article-Writing, novarvand-Article-Thesiss), and for theses novarvand-Thesis-TopicSearch, novarvand-Thesis-Structure and novarvand-Thesis-Writing. Use the other skills as helpers.",
     "academic-paper, academic-paper-reviewer, academic-pipeline and deep-research are licensed CC BY-NC 4.0: free for personal and academic use, not for commercial resale.",
     "For a Word file use anthropic-skills:docx."
    ]
@@ -2704,9 +2706,7 @@
     },
     {
      "title": "سیناتک: انتشار فیلم",
-     "skills": [
-      "cinatech-12-release"
-     ],
+     "skills": [],
      "output": "12_release/"
     }
    ],
@@ -4043,16 +4043,6 @@
    "fa": "برنامهٔ کمپین",
    "source": "plugin",
    "plugin": true
-  },
-  "research-topic-finder": {
-   "domain": "research",
-   "fa": "پیشنهاد موضوع پایان‌نامه و رساله با منابع واقعی",
-   "source": "my-skills"
-  },
-  "thesis-writer": {
-   "domain": "research",
-   "fa": "نگارش پایان‌نامه و رساله فصل‌به‌فصل با نقشهٔ قفل‌شده و یادداشت پیوستگی",
-   "source": "my-skills"
   },
   "gpt-image-prompt-library": {
    "domain": "image",
@@ -6008,12 +5998,6 @@
    "source": "my-skills",
    "cinatech": true
   },
-  "cinatech-12-release": {
-   "domain": "marketing",
-   "fa": "هاب انتشار سیناتک: کنترل حقوق و شرایط مقصد، اجازهٔ انتشار مالک، متن‌های انتشار، رسید، بایگانی و مرور هزینهٔ واقعی.",
-   "source": "my-skills",
-   "cinatech": true
-  },
   "vivix-studio": {
    "domain": "aivideo",
    "fa": "اسکیل رسمی Vivix Studio برای ساخت و مدیریت پروژه، تصویر، ویدیو و صدا در Vivix. همراه خود برنامهٔ Vivix نصب می‌شود و در این بسته نیست.",
@@ -6526,6 +6510,21 @@
    "fa": "افکت شیشه‌ای در وب",
    "source": "plugin",
    "plugin": true
+  },
+  "novarvand-Thesis-TopicSearch": {
+   "domain": "research",
+   "fa": "نوآروند، پایان‌نامه، گام ۱: پیدا کردن موضوع پایان‌نامه یا رساله با شکاف واقعی، مقالهٔ پایه و امتیاز امکان‌پذیری.",
+   "source": "my-skills"
+  },
+  "novarvand-Thesis-Structure": {
+   "domain": "research",
+   "fa": "نوآروند، پایان‌نامه، گام ۲: ساختار و فصل‌بندی کامل پایان‌نامه بر اساس نوع پژوهش و رشته، تطبیق با شیوه‌نامه و قفل نقشهٔ فصل‌ها.",
+   "source": "my-skills"
+  },
+  "novarvand-Thesis-Writing": {
+   "domain": "research",
+   "fa": "نوآروند، پایان‌نامه، گام ۳: نگارش فصل‌به‌فصل با لحن انتخابی، منبع واقعی، کنترل شواهد و DOI و خروجی Word.",
+   "source": "my-skills"
   }
  },
  "system": [
@@ -6550,7 +6549,6 @@
   "cinatech-09-sound",
   "cinatech-10-qc",
   "cinatech-11-export",
-  "cinatech-12-release",
   "novarvand-Article-TopicSearch",
   "novarvand-Article-Structure",
   "novarvand-Article-Thesiss",
@@ -6575,7 +6573,10 @@
   "novarvand-Finance-Risk",
   "novarvand-Marketing-Plan",
   "novarvand-Marketing-Growth",
-  "account-handoff"
+  "account-handoff",
+  "novarvand-Thesis-TopicSearch",
+  "novarvand-Thesis-Structure",
+  "novarvand-Thesis-Writing"
  ],
  "archived": {
   "3d-asset-generation": {
@@ -10924,6 +10925,25 @@
    "fa": "پیدا کردن و قفل کردن رسانه (موسیقی، جلوه، تصویر، آیکون) با یک دستور و ثبت در ledger",
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/media-use",
    "path": "E:\\SkillClaude\\5_Archive\\film\\media-use"
+  },
+  "cinatech-12-release": {
+   "domain": "marketing",
+   "fa": "هاب انتشار سیناتک: کنترل حقوق و شرایط مقصد، اجازهٔ انتشار مالک، متن‌های انتشار، رسید، بایگانی و مرور هزینهٔ واقعی.",
+   "source": "my-skills",
+   "cinatech": true,
+   "path": "E:\\SkillClaude\\5_Archive\\marketing\\cinatech-12-release"
+  },
+  "research-topic-finder": {
+   "domain": "research",
+   "fa": "پیشنهاد موضوع پایان‌نامه و رساله با منابع واقعی",
+   "source": "my-skills",
+   "path": "E:\\SkillClaude\\5_Archive\\research\\research-topic-finder"
+  },
+  "thesis-writer": {
+   "domain": "research",
+   "fa": "نگارش پایان‌نامه و رساله فصل‌به‌فصل با نقشهٔ قفل‌شده و یادداشت پیوستگی",
+   "source": "my-skills",
+   "path": "E:\\SkillClaude\\5_Archive\\research\\thesis-writer"
   }
  },
  "report_rules": [
@@ -10947,11 +10967,14 @@
   "cinatech-sound": "cinatech-09-sound",
   "cinatech-qc": "cinatech-10-qc",
   "cinatech-export": "cinatech-11-export",
-  "cinatech-release": "cinatech-12-release",
+  "cinatech-release": "cinatech-11-export",
   "cinatech-state": "cinatech-tool-state",
   "cinatech-resolve": "cinatech-tool-resolve",
   "paper-writer": "novarvand-Article-Structure",
-  "scientific-book-writer": "novarvand-Book-Structure"
+  "scientific-book-writer": "novarvand-Book-Structure",
+  "cinatech-12-release": "cinatech-11-export",
+  "thesis-writer": "novarvand-Thesis-Writing",
+  "research-topic-finder": "novarvand-Thesis-TopicSearch"
  },
  "off_plugins": [
   "aws-core",

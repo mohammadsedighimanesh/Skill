@@ -1,6 +1,6 @@
 ---
 name: cinatech-01-development
-description: "سیناتک، مرحلهٔ ۱ از ۱۲: فیلمنامه و فهرست نما. CinaTech development hub. Takes an idea or existing text to a locked screenplay and a timed shot list with fixed shot IDs, opening rights ledger rows and a draft master spec, and passes FilmGuard Gate A. Open at project start or on any script change. Preceded by cinatech-00-studio, followed by cinatech-02-route (feasibility). Triggers: توسعهٔ فیلمنامه، ایدهٔ فیلم، فیلمنامه، دکوپاژ، شات‌لیست، قفل متن، دفتر حقوق، تغییر فیلمنامه."
+description: "سیناتک، مرحلهٔ ۱ از ۱۱: فیلمنامه و فهرست نما. CinaTech development hub. Takes an idea or existing text to a locked screenplay and a timed shot list with fixed shot IDs, opening rights ledger rows and a draft master spec, and passes FilmGuard Gate A. Open at project start or on any script change. Preceded by cinatech-00-studio, followed by cinatech-02-route (feasibility). Triggers: توسعهٔ فیلمنامه، ایدهٔ فیلم، فیلمنامه، دکوپاژ، شات‌لیست، قفل متن، دفتر حقوق، تغییر فیلمنامه."
 ---
 
 # توسعه — cinatech-01-development
@@ -13,7 +13,7 @@ This hub goes from idea to a locked screenplay and a timed shot list. Every shot
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۱ از ۱۲: فیلمنامه و فهرست نما** | قبلی: ۰ شروع و ادامهٔ پروژه | بعدی: ۲ انتخاب مدل و بودجه
+> **سیناتک، مرحلهٔ ۱ از ۱۱: فیلمنامه و فهرست نما** | قبلی: ۰ شروع و ادامهٔ پروژه | بعدی: ۲ انتخاب مدل و بودجه
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

@@ -41,7 +41,7 @@ ID = {
     "edit": re.compile(r"^ED\d{3,}$"),
 }
 FOLDERS = ["state/backup", "01_development", "02_route", "03_assets", "04_voice", "05_previs", "shots",
-           "08_post", "09_sound", "10_qc", "11_export", "12_release", "handoff", "گزارش‌ها"]
+           "08_post", "09_sound", "10_qc", "11_export", "handoff", "گزارش‌ها"]
 
 TEMPLATES = {
     "project_state": {

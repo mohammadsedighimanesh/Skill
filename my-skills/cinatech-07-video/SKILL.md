@@ -1,6 +1,6 @@
 ---
 name: cinatech-07-video
-description: "سیناتک، مرحلهٔ ۷ از ۱۲: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
+description: "سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
 ---
 
 # ویدیو: تولید، بازبینی و انتخاب برداشت — cinatech-07-video
@@ -13,7 +13,7 @@ Purpose: for one clip at a time, produce takes, review them with evidence, let t
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۷ از ۱۲: ساخت ویدیو** | قبلی: ۶ قاب‌های هر کلیپ | بعدی: ۸ تدوین، رنگ و مستر
+> **سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو** | قبلی: ۶ قاب‌های هر کلیپ | بعدی: ۸ تدوین، رنگ و مستر
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

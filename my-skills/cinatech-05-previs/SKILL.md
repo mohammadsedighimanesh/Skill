@@ -1,6 +1,6 @@
 ---
 name: cinatech-05-previs
-description: "سیناتک، مرحلهٔ ۵ از ۱۲: استوری‌برد و چیدمان Blender. CinaTech hub (previsualization). Designs every shot before money is spent - 3D layout and cameras in Blender, storyboard, animatic, and camera matching to an approved start frame. Three entries - layout (after cinatech-02-route feasibility, conditional), board (after cinatech-03-assets and cinatech-04-voice), match (after a PASS start frame from cinatech-06-image, conditional). Followed by cinatech-02-route (pilot or final), or cinatech-07-video after match. Triggers - پیش‌نمایش، چیدمان، استوری‌برد، انیماتیک، تطبیق دوربین، پریویز، اتاق ثابت، بلندر."
+description: "سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender. CinaTech hub (previsualization). Designs every shot before money is spent - 3D layout and cameras in Blender, storyboard, animatic, and camera matching to an approved start frame. Three entries - layout (after cinatech-02-route feasibility, conditional), board (after cinatech-03-assets and cinatech-04-voice), match (after a PASS start frame from cinatech-06-image, conditional). Followed by cinatech-02-route (pilot or final), or cinatech-07-video after match. Triggers - پیش‌نمایش، چیدمان، استوری‌برد، انیماتیک، تطبیق دوربین، پریویز، اتاق ثابت، بلندر."
 ---
 
 # پیش‌نمایش — cinatech-05-previs
@@ -13,7 +13,7 @@ This hub says "where everyone stands in this shot and where the camera is". It o
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۵ از ۱۲: استوری‌برد و چیدمان Blender** | قبلی: ۴ گفتار | بعدی: ۶ قاب‌های هر کلیپ
+> **سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender** | قبلی: ۴ گفتار | بعدی: ۶ قاب‌های هر کلیپ
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

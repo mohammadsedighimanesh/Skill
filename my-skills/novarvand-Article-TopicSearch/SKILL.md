@@ -1,6 +1,6 @@
 ---
 name: novarvand-Article-TopicSearch
-description: "نوآروند، مقاله، گام ۱: پیدا کردن موضوع و عنوان مقاله. First asks how to search (search open databases itself, write ready prompts for Scopus AI / LeapSpace / Web of Science Research Assistant and other database AIs, use the owner's own API keys, or combined), how many titles, and whether the output is titles only, title with a real base paper, or a full proposal; then finds gaps and proposes source-backed paper topics. Triggers: نوآروند موضوع مقاله، موضوع مقاله، عنوان مقاله، جستجوی موضوع، مقالهٔ بیس، شکاف پژوهشی، پرامپت اسکوپوس؛ article topic search, paper title, base paper, research gap, Scopus AI prompt, LeapSpace. Not for thesis topics (research-topic-finder) or book titles (novarvand-Book-TopicSearch)."
+description: "نوآروند، مقاله، گام ۱: پیدا کردن موضوع و عنوان مقاله. First asks how to search (search open databases itself, write ready prompts for Scopus AI / LeapSpace / Web of Science Research Assistant and other database AIs, use the owner's own API keys, or combined), how many titles, and whether the output is titles only, title with a real base paper, or a full proposal; then finds gaps and proposes source-backed paper topics. Triggers: نوآروند موضوع مقاله، موضوع مقاله، عنوان مقاله، جستجوی موضوع، مقالهٔ بیس، شکاف پژوهشی، پرامپت اسکوپوس؛ article topic search, paper title, base paper, research gap, Scopus AI prompt, LeapSpace. Not for thesis topics (novarvand-Thesis-TopicSearch) or book titles (novarvand-Book-TopicSearch)."
 ---
 
 # Novarvand - Article - TopicSearch

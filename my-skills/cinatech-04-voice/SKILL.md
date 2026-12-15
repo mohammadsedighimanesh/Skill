@@ -1,6 +1,6 @@
 ---
 name: cinatech-04-voice
-description: "سیناتک، مرحلهٔ ۴ از ۱۲: گفتار. CinaTech hub (speech). Produces a lockable voice performance for every dialogue line with exact timing in frames - performance direction, a pronunciation sheet, one take per permission, local transcription check and the owner's listening. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-03-assets; followed by cinatech-05-previs (board). N/A for silent films. Triggers - گفتار، دیالوگ صوتی، گوینده، اجرای صوتی، تلفظ، اعراب، قفل جمله، صدای راهنما."
+description: "سیناتک، مرحلهٔ ۴ از ۱۱: گفتار. CinaTech hub (speech). Produces a lockable voice performance for every dialogue line with exact timing in frames - performance direction, a pronunciation sheet, one take per permission, local transcription check and the owner's listening. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-03-assets; followed by cinatech-05-previs (board). N/A for silent films. Triggers - گفتار، دیالوگ صوتی، گوینده، اجرای صوتی، تلفظ، اعراب، قفل جمله، صدای راهنما."
 ---
 
 # گفتار — cinatech-04-voice
@@ -13,7 +13,7 @@ This hub turns each locked dialogue line (`LINE-045`) into a voice take that the
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۴ از ۱۲: گفتار** | قبلی: ۳ شخصیت، لباس و مکان | بعدی: ۵ استوری‌برد و چیدمان Blender
+> **سیناتک، مرحلهٔ ۴ از ۱۱: گفتار** | قبلی: ۳ شخصیت، لباس و مکان | بعدی: ۵ استوری‌برد و چیدمان Blender
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

@@ -1,19 +1,19 @@
 ---
 name: cinatech-06-image
-description: "سیناتک، مرحلهٔ ۶ از ۱۲: قاب‌های هر کلیپ. CinaTech hub (image). Makes the consumable frames of each clip - start, end, bridge - plus locked-set clean plates and promotional stills, through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open per clip after cinatech-02-route (final) or a pilot permit; followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
+description: "سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های هر کلیپ. CinaTech hub (image). Makes the consumable frames of each clip - start, end, bridge - plus locked-set clean plates and promotional stills, through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open per clip after cinatech-02-route (final) or a pilot permit; followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
 ---
 
 # تصویر — cinatech-06-image
 
 Answer the owner in Persian. Keep skill names, file names, IDs and statuses in English.
 
-This hub says "these are exactly the pixels that go to the video model". Per clip it orders, receives and reviews only the frames the chosen mode needs, and records each accepted frame with path, hash, version and source. It also makes the clean plates of a locked set and, on request of `cinatech-11-export` or `cinatech-12-release`, promotional stills.
+This hub says "these are exactly the pixels that go to the video model". Per clip it orders, receives and reviews only the frames the chosen mode needs, and records each accepted frame with path, hash, version and source. It also makes the clean plates of a locked set and, on request of `cinatech-11-export`, promotional stills.
 
 ## Stage line (always show first)
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۶ از ۱۲: قاب‌های هر کلیپ** | قبلی: ۵ استوری‌برد و چیدمان Blender | بعدی: ۷ ساخت ویدیو
+> **سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های هر کلیپ** | قبلی: ۵ استوری‌برد و چیدمان Blender | بعدی: ۷ ساخت ویدیو
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -118,7 +118,7 @@ Anything already in state: the clip's mode and model, output dimensions, asset v
 
 - `shots/SC01-SH003/C01/frames/start_v1.png`, `end_v1.png` (and bridge frames), with an acceptance report per frame
 - `images_manifest.csv`, `<hub>/image_order_vNN.docx`, `HANDOFF_IMG_YYYY-MM-DD_NN/`
-- Locked set: one clean plate per framing. Promotional stills, poster, thumbnail on request of `cinatech-11-export` or `cinatech-12-release`.
+- Locked set: one clean plate per framing. Promotional stills, poster, thumbnail on request of `cinatech-11-export`.
 
 ## What to record in state
 
@@ -146,7 +146,7 @@ FilmGuard Gate B before the production of each clip; FilmGuard Gate C for every 
 - (2) Artistic choice: the owner, between versions that passed.
 - (3) Permission to send to an external service: needed for every generation outside this machine — also when Codex generates on its own subscription at no credit cost.
 - (4) Permission to spend: per request, after an estimate.
-- (5) Permission to publish: not here (a poster is published by `cinatech-12-release`).
+- (5) Permission to publish: not here (the owner publishes a poster by hand).
 
 One decision never implies another. A PASS frame is not permission to generate its video.
 

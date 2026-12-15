@@ -1,6 +1,6 @@
 ---
 name: novarvand-Article-Structure
-description: "نوآروند، مقاله، گام ۲: انتخاب ساختار مقاله و نگارش بخش‌به‌بخش. Shows a separate, complete article structure for each field (engineering; computer science and AI; clinical medicine; medical AI; sports science; management and business; accounting and finance; humanities; social sciences and education; review articles), lets the owner add, remove or change any part, checks it against the target journal, locks it, then writes the paper section by section from the owner's own results. Never fabricates numbers, references or DOIs. Triggers: نوآروند ساختار مقاله، ساختار مقاله، استراکچر مقاله، قالب مقاله، نوشتن مقاله، مقالهٔ Q1، مقاله از نتایج؛ article structure, paper outline, IMRaD, write paper, Q1 paper, paper from results. Not for topics (novarvand-Article-TopicSearch), papers from a thesis (novarvand-Article-Thesiss) or writing a thesis (thesis-writer)."
+description: "نوآروند، مقاله، گام ۲: انتخاب ساختار مقاله و نگارش بخش‌به‌بخش. Shows a separate, complete article structure for each field (engineering; computer science and AI; clinical medicine; medical AI; sports science; management and business; accounting and finance; humanities; social sciences and education; review articles), lets the owner add, remove or change any part, checks it against the target journal, locks it, then writes the paper section by section from the owner's own results. Never fabricates numbers, references or DOIs. Triggers: نوآروند ساختار مقاله، ساختار مقاله، استراکچر مقاله، قالب مقاله، نوشتن مقاله، مقالهٔ Q1، مقاله از نتایج؛ article structure, paper outline, IMRaD, write paper, Q1 paper, paper from results. Not for topics (novarvand-Article-TopicSearch), papers from a thesis (novarvand-Article-Thesiss) or writing a thesis (novarvand-Thesis-Writing)."
 ---
 
 # Novarvand - Article - Structure
@@ -50,7 +50,7 @@ Ask in one short Persian message only for the missing items:
 
 Length version (standard | compact | extended) follows from the journal; ask only if
 unclear. If the user has no topic yet, suggest `novarvand-Article-TopicSearch`. If they want a
-thesis, not a paper, suggest `thesis-writer`.
+thesis, not a paper, suggest `novarvand-Thesis-Writing`.
 
 Write `paper/00_spec.md` (all answers, profile, mode, length version, input locations,
 the one-sentence contribution, and for empirical studies the fixed primary
@@ -142,7 +142,7 @@ reviewers (checklists.md D), Word export.
 | Language, voice, real sources, repetition | `novarvand-Article-Writing` |
 | No topic yet | `novarvand-Article-TopicSearch` |
 | The paper comes from a thesis | `novarvand-Article-Thesiss` |
-| Writing a thesis instead of a paper | `thesis-writer` |
+| Writing a thesis instead of a paper | `novarvand-Thesis-Writing` |
 
 Use searches only with the user's permission and only to find real sources; record
 each found source's origin in `continuity.md`.

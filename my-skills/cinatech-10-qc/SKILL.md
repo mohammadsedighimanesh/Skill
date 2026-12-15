@@ -1,6 +1,6 @@
 ---
 name: cinatech-10-qc
-description: "سیناتک، مرحلهٔ ۱۰ از ۱۲: کنترل کیفیت. CinaTech hub, quality control. Verifies the candidate master (full FilmGuard Gate D review, AI-artifact pass, technical specs measured with ffprobe, viewing tests, upscaled-range checks) and closes the rights, consent and AI-disclosure file. Never fixes a file itself. Open it after cinatech-08-post (entry master) has produced a candidate master with a sha256, and again after every correction; cinatech-11-export follows. Triggers - کنترل کیفیت، تأیید مستر، بازبینی نهایی، کیوسی، بستن حقوق، افشای هوش مصنوعی، QC"
+description: "سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت. CinaTech hub, quality control. Verifies the candidate master (full FilmGuard Gate D review, AI-artifact pass, technical specs measured with ffprobe, viewing tests, upscaled-range checks) and closes the rights, consent and AI-disclosure file. Never fixes a file itself. Open it after cinatech-08-post (entry master) has produced a candidate master with a sha256, and again after every correction; cinatech-11-export follows. Triggers - کنترل کیفیت، تأیید مستر، بازبینی نهایی، کیوسی، بستن حقوق، افشای هوش مصنوعی، QC"
 ---
 
 # کنترل کیفیت — cinatech-10-qc
@@ -13,7 +13,7 @@ Purpose: decide, with evidence, whether one specific candidate master file (iden
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۱۰ از ۱۲: کنترل کیفیت** | قبلی: ۹ افکت، موسیقی و میکس | بعدی: ۱۱ نسخه‌های خروجی
+> **سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت** | قبلی: ۹ افکت، موسیقی و میکس | بعدی: ۱۱ نسخه‌های خروجی
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -21,7 +21,7 @@ Add ✓ after the previous stage only if state records its acceptance. The numbe
 
 - Fixing, re-rendering, re-grading, re-mixing or trimming any file. Not even "a small fix".
 - Making destination versions, teaser or cover (that is `cinatech-11-export`).
-- Publishing (that is `cinatech-12-release`).
+- Publishing (the owner does it by hand after `cinatech-11-export`).
 - Changing the cut. A marker placed on a Resolve timeline is a correction proposal, never a permission to change the master.
 
 ## Before you start

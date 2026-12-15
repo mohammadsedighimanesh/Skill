@@ -1,6 +1,6 @@
 ---
 name: cinatech-08-post
-description: "سیناتک، مرحلهٔ ۸ از ۱۲: تدوین، رنگ و مستر. CinaTech hub, post-production with three entries - edit (cut to picture lock, edit.json contract), finish (lip sync, VFX, upscaling, colour, Persian titles, on path A FFmpeg or path B DaVinci Resolve via cinatech-tool-resolve) and master (final picture plus locked mix, sha256, Gate D). Open after cinatech-07-video; cinatech-09-sound runs beside finish; cinatech-10-qc follows master. Triggers - تدوین، قفل تصویر، پس‌تولید، اصلاح رنگ، بزرگ‌نمایی، زیرنویس، مستر"
+description: "سیناتک، مرحلهٔ ۸ از ۱۱: تدوین، رنگ و مستر. CinaTech hub, post-production with three entries - edit (cut to picture lock, edit.json contract), finish (lip sync, VFX, upscaling, colour, Persian titles, on path A FFmpeg or path B DaVinci Resolve via cinatech-tool-resolve) and master (final picture plus locked mix, sha256, Gate D). Open after cinatech-07-video; cinatech-09-sound runs beside finish; cinatech-10-qc follows master. Triggers - تدوین، قفل تصویر، پس‌تولید، اصلاح رنگ، بزرگ‌نمایی، زیرنویس، مستر"
 ---
 
 # پس‌تولید: تدوین، پایان تصویر و مستر نامزد — cinatech-08-post
@@ -13,7 +13,7 @@ Purpose: cut the selected takes to a picture lock, finish the picture in a fixed
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۸ از ۱۲: تدوین، رنگ و مستر** | قبلی: ۷ ساخت ویدیو | بعدی: ۹ افکت، موسیقی و میکس
+> **سیناتک، مرحلهٔ ۸ از ۱۱: تدوین، رنگ و مستر** | قبلی: ۷ ساخت ویدیو | بعدی: ۹ افکت، موسیقی و میکس
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

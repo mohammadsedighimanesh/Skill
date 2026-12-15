@@ -1,6 +1,6 @@
 ---
 name: cinatech-09-sound
-description: "سیناتک، مرحلهٔ ۹ از ۱۲: افکت، موسیقی و میکس. CinaTech hub, sound after picture lock: sound need list with rights and source, ready-made effects first, generated effects only when none fits, optional music, mix to the loudness and true-peak targets of master_spec, locked mix, stems and cue_sheet.csv. Open after cinatech-08-post edit, beside cinatech-08-post finish, before cinatech-08-post master. Triggers - صدا، افکت صوتی، فولی، موسیقی فیلم، میکس، بلندی صدا، قفل صدا"
+description: "سیناتک، مرحلهٔ ۹ از ۱۱: افکت، موسیقی و میکس. CinaTech hub, sound after picture lock: sound need list with rights and source, ready-made effects first, generated effects only when none fits, optional music, mix to the loudness and true-peak targets of master_spec, locked mix, stems and cue_sheet.csv. Open after cinatech-08-post edit, beside cinatech-08-post finish, before cinatech-08-post master. Triggers - صدا، افکت صوتی، فولی، موسیقی فیلم، میکس، بلندی صدا، قفل صدا"
 ---
 
 # صدا: افکت، موسیقی، میکس و بلندی — cinatech-09-sound
@@ -13,7 +13,7 @@ Purpose: after picture lock, edit the dialogue, add effects, foley and (if wante
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۹ از ۱۲: افکت، موسیقی و میکس** | قبلی: ۸ تدوین، رنگ و مستر | بعدی: ۱۰ کنترل کیفیت
+> **سیناتک، مرحلهٔ ۹ از ۱۱: افکت، موسیقی و میکس** | قبلی: ۸ تدوین، رنگ و مستر | بعدی: ۱۰ کنترل کیفیت
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

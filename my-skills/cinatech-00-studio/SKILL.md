@@ -1,6 +1,6 @@
 ---
 name: cinatech-00-studio
-description: "سیناتک، مرحلهٔ ۰ از ۱۲: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
+description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
 ---
 
 # ورودی سیناتک — cinatech-00-studio
@@ -11,7 +11,7 @@ This hub recognises the project, restores its state, shows the open work queue a
 
 ## Stage list (always show first)
 
-Begin every session reply with «**سیناتک، مرحلهٔ N از ۱۲: <عنوان>**» for the current stage, then this table in Persian with the last column filled from state: «انجام‌شده ✓», «در حال کار», «مانده», «لازم نیست» or «باید بازبینی شود» (STALE). Write «انجام‌شده» only when state records the acceptance of that stage, never by guessing from files. For a new project everything except the first is «مانده».
+Begin every session reply with «**سیناتک، مرحلهٔ N از ۱۱: <عنوان>**» for the current stage, then this table in Persian with the last column filled from state: «انجام‌شده ✓», «در حال کار», «مانده», «لازم نیست» or «باید بازبینی شود» (STALE). Write «انجام‌شده» only when state records the acceptance of that stage, never by guessing from files. For a new project everything except the first is «مانده».
 
 | مرحله | اسکیل | کار | وضعیت |
 |---|---|---|---|
@@ -26,8 +26,7 @@ Begin every session reply with «**سیناتک، مرحلهٔ N از ۱۲: <ع�
 | ۸ | `cinatech-08-post` | تدوین، رنگ و مستر | … |
 | ۹ | `cinatech-09-sound` | افکت، موسیقی و میکس | … |
 | ۱۰ | `cinatech-10-qc` | کنترل کیفیت | … |
-| ۱۱ | `cinatech-11-export` | نسخه‌های خروجی | … |
-| ۱۲ | `cinatech-12-release` | انتشار و بایگانی | … |
+| ۱۱ | `cinatech-11-export` | نسخه‌های خروجی و بستن پروژه | … |
 
 When the owner names a stage by number («مرحلهٔ ۷», "stage 7", "level 7"), open the hub with that number after checking its prerequisites; if something is missing, say which stage provides it.
 
@@ -95,8 +94,7 @@ Run order of the 12 working hubs. `||` = parallel. A hub starts at the first sub
 | K | `cinatech-09-sound` | After picture lock | Picture lock | Sound lock | `cinatech-08-post` : master |
 | L | `cinatech-08-post` : master | Finish and sound both locked | Final picture + mix on one `edit_rev` | — | `cinatech-10-qc` |
 | M | `cinatech-10-qc` | Once, and after every fix | Candidate master with hash | Master approved, full viewing | `cinatech-11-export` |
-| N | `cinatech-11-export` | Per destination | Approved master | — | `cinatech-12-release` |
-| O | `cinatech-12-release` | Once | Destination versions, rights closed | Publish permission (decision 5) | archive, retrospective |
+| N | `cinatech-11-export` | Once, then project close | Approved master | Owner publishes by hand | end of project (series: next episode at `cinatech-00-studio`) |
 
 Return paths: FAIL at image/video goes back to the same clip only (new permission). FAIL at post:edit goes to image or video for that shot. FAIL at qc goes to the hub that owns the failed item. A script change goes to `cinatech-01-development`, then STALE propagation. A cover or stills request from export goes back to `cinatech-06-image`. `cinatech-tool-state` is a shared service, not a hub.
 

@@ -1,6 +1,6 @@
 ---
 name: cinatech-02-route
-description: "سیناتک، مرحلهٔ ۲ از ۱۲: انتخاب مدل و بودجه. CinaTech route hub. Decides, with evidence, which model, interface and mode builds each shot. Three entries - feasibility (after the shot list; locks master_spec, proposes finish_profile candidates), pilot (optional paid test of at most 3 clips after the animatic), final (per-shot plan and budget). Preceded by cinatech-01-development and cinatech-05-previs board; followed by cinatech-03-assets, cinatech-04-voice, cinatech-05-previs, then cinatech-06-image. Triggers: مسیر ساخت، امکان‌سنجی، انتخاب مدل، آزمون اولیه، پایلوت، برنامهٔ هر نما، بودجهٔ تولید."
+description: "سیناتک، مرحلهٔ ۲ از ۱۱: انتخاب مدل و بودجه. CinaTech route hub. Decides, with evidence, which model, interface and mode builds each shot. Three entries - feasibility (after the shot list; locks master_spec, proposes finish_profile candidates), pilot (optional paid test of at most 3 clips after the animatic), final (per-shot plan and budget). Preceded by cinatech-01-development and cinatech-05-previs board; followed by cinatech-03-assets, cinatech-04-voice, cinatech-05-previs, then cinatech-06-image. Triggers: مسیر ساخت، امکان‌سنجی، انتخاب مدل، آزمون اولیه، پایلوت، برنامهٔ هر نما، بودجهٔ تولید."
 ---
 
 # مسیر — cinatech-02-route
@@ -13,7 +13,7 @@ This hub decides which model, interface and mode builds each shot, and backs eve
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۲ از ۱۲: انتخاب مدل و بودجه** | قبلی: ۱ فیلمنامه و فهرست نما | بعدی: ۳ شخصیت، لباس و مکان
+> **سیناتک، مرحلهٔ ۲ از ۱۱: انتخاب مدل و بودجه** | قبلی: ۱ فیلمنامه و فهرست نما | بعدی: ۳ شخصیت، لباس و مکان
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

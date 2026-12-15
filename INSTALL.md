@@ -37,7 +37,7 @@ Rules: never overwrite an existing skill folder (except through `--update-own`, 
 ## Using it
 
 - Just describe the task; the matching hub opens by itself. Or name it: Claude `/research-studio`, Codex `$research-studio`.
-- Writing papers, theses and books with the user's own method: the eight `novarvand-` skills (Article and Book: TopicSearch, Structure, Writing, Thesiss), `research-topic-finder`, `thesis-writer`.
+- Writing papers, theses and books with the user's own method: the eleven `novarvand-` skills (Article and Book: TopicSearch, Structure, Writing, Thesiss; Thesis: TopicSearch, Structure, Writing).
 - Manage skills by message (skill-manager): «این اسکیل را به دستهٔ مالی اضافه کن: <لینک>», «یک دستهٔ جدید بساز», «اسکیل X را بایگانی کن».
 
 ## Folder contents

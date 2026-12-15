@@ -1,6 +1,6 @@
 ---
 name: cinatech-11-export
-description: "سیناتک، مرحلهٔ ۱۱ از ۱۲: نسخه‌های خروجی. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use at the end of every CinaTech film or episode: clean archive film, rotating-watermark YouTube/site film, Instagram film, ~60 s vertical teaser, two Persian publish texts (film + teaser), cover prompts for Codex, QA and a Persian report. Triggers: /cinatech-11-export، خروجی نهایی، واترمارک، تیزر، متن انتشار، کاور، قاعده خروجی; final export, watermark, teaser, publish text, cover."
+description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: نسخه‌های خروجی. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use at the end of every CinaTech film or episode: clean archive film, rotating-watermark YouTube/site film, Instagram film, ~60 s vertical teaser, two Persian publish texts (film + teaser), cover prompts for Codex, QA, a Persian report, then project close: series world_state.json set to CANON, archive with a one-scene restore test, real cost versus estimate. It is the last CinaTech hub; publishing is done by hand by the owner. Triggers: /cinatech-11-export، خروجی نهایی، واترمارک، تیزر، متن انتشار، کاور، قاعده خروجی; final export, watermark, teaser, publish text, cover."
 ---
 
 # CinaTech export (خروجی نهایی سیناتک)
@@ -14,7 +14,7 @@ Run them with `PYTHONIOENCODING=utf-8`. Nothing ever overwrites a file; versions
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۱۱ از ۱۲: نسخه‌های خروجی** | قبلی: ۱۰ کنترل کیفیت | بعدی: ۱۲ انتشار و بایگانی
+> **سیناتک، مرحلهٔ ۱۱ از ۱۱: نسخه‌های خروجی** | قبلی: ۱۰ کنترل کیفیت | بعدی: پایان پروژه
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -145,10 +145,23 @@ Kids' content: Made for kids = Yes. Altered or synthetic content = Yes. Never me
    anything not verified. Also save the same report in the project's `گزارش‌ها` folder and add a line to `پرونده_پروژه.md`
    (the journal itself stays a text file because it is append-only).
 3. Tell the user what to watch and approve. Nothing is uploaded anywhere by this skill.
-4. End the final reply with the Codex cover job from `codex_job.py` in one fenced block, introduced by one line:
+4. Then run Step 7 (project close) before the final reply.
+5. End the final reply with the Codex cover job from `codex_job.py` in one fenced block, introduced by one line:
    «این را کامل کپی کنید و به Codex بدهید؛ خودش فایل پرامپت را می‌خواند و کاورها را کنار فیلم‌ها ذخیره می‌کند».
-5. Old versions: never delete them by yourself. When the user approves a new version and asks to clean up,
+6. Old versions: never delete them by yourself. When the user approves a new version and asks to clean up,
    list every old file and folder with its size, ask once, then send them to the Recycle Bin (not a hard delete).
+
+## Step 7 — project close (last step of CinaTech)
+
+This skill never publishes. The owner uploads the files by hand; nothing is sent anywhere without a clear yes per destination and file.
+Write the results in `11_EXPORTS/CLOSE_vNNN/` (Word only for the documents; csv for the lists) and through `cinatech-tool-state` (`state_check.py write`), never by editing `state/` directly.
+
+1. **Series continuity (series only, else N/A with reason).** Confirm the approved master hash equals the hash the exports were made from. Propose to the coordinator the end state of the episode: version of each asset, each character's costume, injury and carried object, changed locations, and set `state/world_state.json` from `WIP` to `CANON`. The next episode starts at `cinatech-00-studio` and reads this file; a later change to this episode makes the facts used by the next episode `STALE`.
+2. **Archive and restore test (never N/A).** List master, exports, `08_post/edit.json`, `state/`, every `shot.json`, selected takes, locked assets, sound stems and mix, rights evidence, reports and prompts in `archive_manifest.csv` (relative path, size, `sha256`, location of each copy). Target: three copies on two kinds of media, one outside this machine; record only the copies that really exist. An off-machine cloud copy is an upload and needs the owner's yes (and a cost yes if paid). Restore test: copy one scene from an archive copy (not the working folder) into an empty folder, check every hash against the manifest and rebuild that scene's cut from `edit.json`; compare frame count with the master. Failed or skipped means the archive is `UNVERIFIED`. Never delete working files here.
+3. **Real cost versus estimate (never N/A).** From `state/cost.csv` and `state/requests.csv`: real cost per hub, per model and per usable second against the `route:final` estimate, failed attempts and open `UNKNOWN` requests included; accepted versus generated takes per model; where rejections clustered; what to change next time, each lesson with its evidence. Save `retrospective_vNNN.docx` via `scripts/to_word.py`.
+4. If the owner asks for help publishing: give file path, text, settings and disclosure flags to set by hand. If the owner wants the agent to upload through a connected tool, ask first (service, files, cost); never sign in or accept terms for the owner. If a festival is planned, check its current rules before any public showing and mark rules not read now as `UNVERIFIED`.
+
+Acceptance of CinaTech: exports QA passed, restore test passed, retrospective written, and for a series `world_state.json` is `CANON`. Record each `N/A` with its reason.
 
 ## Files
 

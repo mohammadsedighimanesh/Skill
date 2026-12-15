@@ -1,6 +1,6 @@
 ---
 name: cinatech-03-assets
-description: "سیناتک، مرحلهٔ ۳ از ۱۲: شخصیت، لباس و مکان. CinaTech hub (assets). Builds and locks the platform-independent visual references of a film - look, characters, costumes, locations, props - as versioned, hashed assets with a bible, a look book and an image order package. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-04-voice and previs layout; followed by cinatech-05-previs (board). Triggers - دارایی، شیت شخصیت، کتاب نگاه، لوک‌بوک، مودبورد، طراحی شخصیت، مرجع مکان، شیت لباس، قفل دارایی."
+description: "سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و مکان. CinaTech hub (assets). Builds and locks the platform-independent visual references of a film - look, characters, costumes, locations, props - as versioned, hashed assets with a bible, a look book and an image order package. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-04-voice and previs layout; followed by cinatech-05-previs (board). Triggers - دارایی، شیت شخصیت، کتاب نگاه، لوک‌بوک، مودبورد، طراحی شخصیت، مرجع مکان، شیت لباس، قفل دارایی."
 ---
 
 # دارایی — cinatech-03-assets
@@ -13,7 +13,7 @@ This hub says "what this person, this costume, this place and this object look l
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۳ از ۱۲: شخصیت، لباس و مکان** | قبلی: ۲ انتخاب مدل و بودجه | بعدی: ۴ گفتار
+> **سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و مکان** | قبلی: ۲ انتخاب مدل و بودجه | بعدی: ۴ گفتار
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 

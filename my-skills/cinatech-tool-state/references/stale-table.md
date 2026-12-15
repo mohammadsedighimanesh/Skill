@@ -48,7 +48,7 @@ Cut authority: after import into Resolve for finishing, the cut is not changed i
 `state/world_state.json` holds, for each episode: the parent episode, the version of every asset at the end of the episode, the state of every character (costume, injury, carried object), changed locations, and the tag `WIP` or `CANON`.
 
 - After picture lock: `WIP` is recorded so the next episode can start.
-- At release: it becomes `CANON`.
+- At project close (`cinatech-11-export` step 7): it becomes `CANON`.
 - Any later change in an earlier episode makes the consumers of that same fact in the next episode `STALE`.
 
 ## Procedure when something changes
