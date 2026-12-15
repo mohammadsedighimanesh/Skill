@@ -1,10 +1,20 @@
-# قالب متن‌های انتشار سیناتک
+# قالب سه فرم اطلاعات سیناتک (Word)
 
 از «راهنمای ساخت و تدوین ویدیوی سیناتک» بخش ۱۳ گرفته شده است. جاهای `[...]` را برای هر فیلم بنویسید. متن ثابت را عوض نکنید.
 
+سه فایل Word در `11_export` ساخته می‌شود:
+
+| فایل | از کدام بخش‌های این قالب |
+|---|---|
+| `CODE_S01_E01_INFO_YOUTUBE_vNNN.docx` | الف ۱ (یوتیوب) |
+| `CODE_S01_E01_INFO_INSTAGRAM_vNNN.docx` | الف ۲ (فیلم کامل) + ب (تیزر، فقط بخش اینستاگرام) |
+| `CODE_S01_E01_INFO_SITE_vNNN.docx` | الف ۳ (سایت) + تیزر و کاور سایت |
+
+YouTube Shorts جزو خروجی‌ها نیست؛ عنوان Shorts را فقط اگر مالک خواست بنویسید.
+
 ---
 
-## الف) متن انتشار فیلم — `CODE_S01_E01_PUBLISH_FILM_vNNN.docx`
+## الف) فیلم کامل
 
 ### ۱. یوتیوب
 
@@ -30,8 +40,8 @@
 
 | مورد | مقدار |
 |---|---|
-| فایل | `CODE_S01_E01_FINAL_vNNN_WM.mp4` |
-| کاور | `CODE_S01_E01_COVER_FILM_vNNN.jpg` |
+| فایل | `CODE_S01_E01_WEB_vNNN_WM.mp4` |
+| کاور | `CODE_S01_E01_COVER_YOUTUBE_SITE_vNNN.jpg` |
 | Category | Film & Animation |
 | Altered or synthetic content | Yes |
 | Made for kids | [Yes برای کودک / No] |
@@ -46,6 +56,7 @@
 | مورد | مقدار |
 |---|---|
 | فایل | `CODE_S01_E01_INSTAGRAM_vNNN_WM.mp4` |
+| کاور | `CODE_S01_E01_COVER_INSTAGRAM_vNNN.jpg` |
 | برچسب | AI info: روشن |
 
 ```
@@ -64,7 +75,9 @@
 
 | مورد | مقدار |
 |---|---|
-| فایل | `CODE_S01_E01_FINAL_vNNN_WM.mp4` |
+| فایل فیلم | `CODE_S01_E01_WEB_vNNN_WM.mp4` |
+| فایل تیزر | `CODE_S01_E01_TEASER_vNNN_WM.mp4` |
+| کاور | `CODE_S01_E01_COVER_YOUTUBE_SITE_vNNN.jpg` |
 | عنوان صفحه | [نام قسمت] · [نام سریال] |
 | خلاصه (۲ تا ۳ جمله) | [...] |
 | متن کامل (یک پاراگراف) | [...] |
@@ -74,12 +87,12 @@
 
 ---
 
-## ب) متن انتشار تیزر — `CODE_S01_E01_PUBLISH_TEASER_vNNN.docx`
+## ب) تیزر
 
 | مورد | مقدار |
 |---|---|
-| فایل | `CODE_S01_E01_TEASER_vNNN_WM.mp4` (عمودی، حدود ۶۰ ثانیه) |
-| کاور | `CODE_S01_E01_COVER_TEASER_vNNN.jpg` |
+| فایل | `CODE_S01_E01_TEASER_vNNN_WM.mp4` (عمودی، زیر ۱۰ مگابایت) |
+| کاور | `CODE_S01_E01_COVER_INSTAGRAM_vNNN.jpg` |
 | جا | Reels اینستاگرام، YouTube Shorts |
 | برچسب | AI info: روشن · Shorts: Altered or synthetic content = Yes |
 

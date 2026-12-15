@@ -4,9 +4,10 @@ r"""Pre-fill the export form and show the plan.
   python form.py plan  form.json          # check a filled form, compute names/version; prints JSON + table
 
 form.json keys: src, kind (series|film), code, series_fa, series_en, season, episode,
-title_fa, title_en, kids (bool), teaser_voice (film|local|elevenlabs|file), voice_file, srt (bool),
-out_dir = the folder where every output is saved (asked in the form; the guess is
-<series root>\11_EXPORTS\SxxEyy, or 11_EXPORTS\FILM for a single film).
+title_fa, title_en, kids (bool), teaser_voice (film|local|elevenlabs|file), voice_file,
+titles (bool: add opening title and end credits, default true), credits (list of "نقش: نام" lines),
+out_dir = the folder where every output is saved: the episode's own 11_export folder
+(<episode folder>\11_export). Nothing is saved anywhere else.
 """
 import json
 import re
@@ -26,6 +27,18 @@ def latest_film(folder):
     return max(vids, key=lambda p: p.stat().st_mtime) if vids else None
 
 
+def episode_root_of(path):
+    """The episode's own folder: the nearest parent with state/ or 11_export/, else a parent named
+    like 'EP01 - ...' or 'S01E01', else the film's folder."""
+    for parent in list(path.parents):
+        if (parent / "state").is_dir() or (parent / "11_export").is_dir():
+            return parent
+    for parent in list(path.parents):
+        if re.match(r"(EP\s*\d+|S\d{2}E\d{2})", parent.name.translate(PERSIAN_DIGITS), re.I):
+            return parent
+    return path.parent
+
+
 def series_root_of(path):
     codes = C.load_codes()["series"]
     for parent in [path] + list(path.parents):
@@ -42,7 +55,8 @@ def guess(arg):
     src = p if p.is_file() else latest_film(p)
     form = {"src": str(src) if src else None, "kind": "series", "code": None, "series_fa": None,
             "series_en": None, "season": 1, "episode": None, "title_fa": None, "title_en": None,
-            "kids": None, "teaser_voice": "film", "voice_file": None, "srt": False}
+            "kids": None, "teaser_voice": "film", "voice_file": None, "titles": True,
+            "credits": ["ساخت: سیناتک"]}
     if src:
         root, code = series_root_of(src)
         if code:
@@ -62,8 +76,7 @@ def guess(arg):
                 form["title_fa"] = m.group(1).strip()
                 break
         season = None if form["kind"] == "film" else form["season"]
-        if root and form.get("episode"):
-            form["out_dir"] = str(Path(root) / "11_EXPORTS" / C.episode_folder(season, form["episode"]))
+        form["out_dir"] = str(episode_root_of(src) / "11_export")
         info = C.probe(src)
         form["src_info"] = {k: info[k] for k in ("width", "height", "fps", "duration")}
         try:
@@ -103,12 +116,11 @@ def plan(form):
     if form.get("out_dir"):
         out_dir = Path(form["out_dir"])
         if not out_dir.is_absolute():
-            problems.append("مسیر ذخیره باید کامل باشد (مثل G:\\...\\11_EXPORTS\\S01E01).")
+            problems.append("مسیر ذخیره باید کامل باشد (مثل G:\\...\\EP01\\11_export).")
         elif not Path(out_dir.anchor).exists():
             problems.append(f"درایو مسیر ذخیره پیدا نشد: {out_dir.anchor}")
     else:
-        root = Path(form.get("series_root") or src.parent)
-        out_dir = root / "11_EXPORTS" / C.episode_folder(season, episode)
+        out_dir = episode_root_of(src) / "11_export"
     base = C.base_name(code or "XX", season, episode)
     ver = C.next_version(out_dir, base)
     info = C.probe(src) if src.exists() else {}
@@ -122,11 +134,12 @@ def plan(form):
 
 def table(p):
     rows = [("پوشهٔ خروجی", p["out_dir"]), ("نسخه", f"v{p['version']:03d}")]
-    labels = {"final": "فیلم بدون واترمارک (آرشیو)", "final_wm": "یوتیوب و سایت",
-              "instagram": "اینستاگرام (۷۲۰p)", "teaser": "تیزر عمودی ~۶۰ ثانیه",
-              "publish_film": "متن انتشار فیلم", "publish_teaser": "متن انتشار تیزر",
-              "cover_prompts": "پرامپت کاورها", "cover_film": "کاور فیلم ۱۶:۹ (بعد از Codex)",
-              "cover_teaser": "کاور تیزر ۹:۱۶ (بعد از Codex)"}
+    labels = {"final": "۱. فیلم کامل بدون واترمارک (با تیتراژ)", "final_wm": "۲. فیلم کامل با واترمارک",
+              "web": "۳. سایت و یوتیوب، با واترمارک، حجم کم", "instagram": "۴. اینستاگرام، با واترمارک، حجم کم",
+              "cover_instagram": "۵. کاور اینستاگرام", "cover_web": "۵. کاور یوتیوب و سایت",
+              "teaser": "۶. تیزر اینستاگرام و سایت، زیر ۱۰ مگابایت",
+              "info_instagram": "۷. فرم اطلاعات اینستاگرام", "info_youtube": "۷. فرم اطلاعات یوتیوب",
+              "info_site": "۷. فرم اطلاعات سایت"}
     rows += [(labels[k], p["names"][k]) for k in labels]
     out = "| مورد | مقدار |\n|---|---|\n" + "\n".join(f"| {a} | `{b}` |" for a, b in rows)
     if p["problems"]:

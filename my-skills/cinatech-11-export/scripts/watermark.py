@@ -68,26 +68,32 @@ def render(src, dst, height, video, audio, wm_start=START, wm_end=None):
     print(f"\n{Path(dst).name}: {Path(dst).stat().st_size / 1e6:.0f} MB")
 
 
-def site_and_instagram(final, site, insta, wm_start=START, wm_end=None):
-    """Smallest files that still look right (see quality.py):
-    YouTube/site: same height, highest CRF with VMAF >= 97 on samples, audio copied.
-    Instagram: 720p, two-pass at the lowest bitrate with phone-VMAF >= 93, never over 48 MB, AAC 96k.
-    wm_start/wm_end: watermark window (keeps the logo intro and the end card clean).
-    Returns the choices and their scores (written into the QA plan)."""
+FULL_CRF = 16   # output 2: full film with watermark at full quality (VMAF ~98.6 on EP01)
+
+
+def all_watermarked(final, full, web, insta, wm_start=START, wm_end=None):
+    """The three watermarked films (owner's list, 2026-12-15):
+    2. full: same height, CRF 16 (full quality), audio copied.
+    3. web (site + YouTube): same height, highest CRF with VMAF >= 97 on samples (smallest file
+       without visible loss), audio copied.
+    4. Instagram: 720p, two-pass at the lowest bitrate with phone-VMAF >= 93, never over 48 MB, AAC 96k.
+    wm_start/wm_end: watermark window (keeps the title cards clean).
+    Returns the choices and their scores."""
     info = C.probe(final)
     height = info["height"]
-    for path in (site, insta):
+    for path in (full, web, insta):
         if Path(path).exists():
             sys.exit(f"Already exists, nothing was changed: {path}")
     skip = (wm_start, wm_end or info["duration"])
     yt = Q.pick_crf(final, skip=skip)
-    print(f"YouTube/site: CRF {yt['crf']} (VMAF {yt['vmaf']})", flush=True)
+    print(f"site/YouTube: CRF {yt['crf']} (VMAF {yt['vmaf']})", flush=True)
     ig = Q.pick_bitrate(final, 1280, 720, Q.IG_MAX_MB, Q.IG_AUDIO_K, skip=skip)
     print(f"Instagram: {ig['kbps']} kb/s, about {ig['expected_mb']} MB (phone VMAF {ig['phone_vmaf']})", flush=True)
-    render(final, site, height, {"crf": yt["crf"]}, ["-c:a", "copy"], wm_start, wm_end)
+    render(final, full, height, {"crf": FULL_CRF}, ["-c:a", "copy"], wm_start, wm_end)
+    render(final, web, height, {"crf": yt["crf"]}, ["-c:a", "copy"], wm_start, wm_end)
     render(final, insta, 720, {"kbps": ig["kbps"]},
            ["-c:a", "aac", "-b:a", f"{Q.IG_AUDIO_K}k", "-ar", "48000"], wm_start, wm_end)
-    return {"youtube": yt, "instagram": ig}
+    return {"full": {"crf": FULL_CRF}, "web": yt, "instagram": ig}
 
 
 def main():
@@ -99,8 +105,9 @@ def main():
     info = C.probe(src)
     if info["width"] * 9 != info["height"] * 16 or info["height"] not in (1080, 2160):
         sys.exit(f"Only 16:9 films at 1080p or 2160p are covered (got {info['width']}x{info['height']}).")
-    site_and_instagram(src, src.with_name(src.stem + "_WM.mp4"),
-                       src.with_name(src.stem.replace("_FINAL_", "_INSTAGRAM_") + "_WM.mp4"))
+    all_watermarked(src, src.with_name(src.stem + "_WM.mp4"),
+                    src.with_name(src.stem.replace("_FINAL_", "_WEB_") + "_WM.mp4"),
+                    src.with_name(src.stem.replace("_FINAL_", "_INSTAGRAM_") + "_WM.mp4"))
 
 
 if __name__ == "__main__":

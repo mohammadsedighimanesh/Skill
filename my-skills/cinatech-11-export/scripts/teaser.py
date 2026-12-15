@@ -147,7 +147,7 @@ def main():
             "-c:a", "pcm_s16le", "-ar", "48000", tmp.with_suffix(".mkv")]
     C.run(cmd)
     premix = tmp.with_suffix(".mkv")
-    # Smallest teaser that still looks right on a phone: two-pass, never over 18 MB (quality.py).
+    # Smallest teaser that still looks right on a phone: two-pass, never over 9.5 MB (quality.py).
     pick = Q.pick_bitrate(premix, W, H, Q.TEASER_MAX_MB, Q.TEASER_AUDIO_K)
     print(f"teaser: {pick['kbps']} kb/s, about {pick['expected_mb']} MB (phone VMAF {pick['phone_vmaf']})")
     log = str(work / "teaser_2pass")

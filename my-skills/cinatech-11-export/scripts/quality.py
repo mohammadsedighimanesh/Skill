@@ -10,7 +10,7 @@ Targets
     YouTube re-encodes anyway, so a transparent upload is all that is needed.
   - Instagram film: the lowest bitrate whose worst sample keeps phone-VMAF >= 93; never above 48 MB
     (hard limit 50 MB). Short films land under 20 MB by themselves.
-  - Teaser: same rule, never above 18 MB (hard limit 20 MB).
+  - Teaser: same rule, never above 9.5 MB (owner's hard limit: under 10 MB).
 
   python quality.py yt  <film.mp4>            # prints the chosen CRF and the sample scores
   python quality.py ig  <film.mp4> [max_mb]   # prints the chosen bitrate, expected MB and scores
@@ -29,7 +29,7 @@ import cx_common as C  # noqa: E402
 X264 = ["-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p"]
 YT_VMAF_MIN = 97.0
 PHONE_VMAF_MIN = 93.0
-IG_MAX_MB, TEASER_MAX_MB = 48.0, 18.0
+IG_MAX_MB, TEASER_MAX_MB = 48.0, 9.5   # teaser: owner rule, under 10 MB
 IG_AUDIO_K, TEASER_AUDIO_K = 96, 128
 MUX = 0.97                     # container overhead allowance when turning MB into a bitrate
 NUL = "NUL" if sys.platform == "win32" else "/dev/null"

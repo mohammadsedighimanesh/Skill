@@ -76,21 +76,25 @@ def next_version(out_dir, base):
 
 
 def names(base, ver):
+    """Every file the export makes (owner's list, 2026-12-15). Nothing else is written to the export folder."""
     v = f"v{ver:03d}"
     return {
-        "final": f"{base}_FINAL_{v}.mp4",
-        "final_wm": f"{base}_FINAL_{v}_WM.mp4",
-        "instagram": f"{base}_INSTAGRAM_{v}_WM.mp4",
-        "teaser": f"{base}_TEASER_{v}_WM.mp4",
-        "publish_film": f"{base}_PUBLISH_FILM_{v}.docx",
-        "publish_teaser": f"{base}_PUBLISH_TEASER_{v}.docx",
-        "cover_prompts": f"{base}_COVER_PROMPTS_{v}.docx",
-        "cover_film": f"{base}_COVER_FILM_{v}.jpg",
-        "cover_teaser": f"{base}_COVER_TEASER_{v}.jpg",
-        "srt_fa": f"{base}_FINAL_{v}_FA.srt",
-        "qa_dir": f"QA_{v}",
-        "report": f"{base}_EXPORT_REPORT_{v}.docx",
+        "final": f"{base}_FINAL_{v}.mp4",              # 1. full film, titles added, no watermark
+        "final_wm": f"{base}_FINAL_{v}_WM.mp4",        # 2. full film, watermark, full quality
+        "web": f"{base}_WEB_{v}_WM.mp4",               # 3. watermark, small file for site + YouTube
+        "instagram": f"{base}_INSTAGRAM_{v}_WM.mp4",   # 4. watermark, small file for Instagram
+        "cover_instagram": f"{base}_COVER_INSTAGRAM_{v}.jpg",   # 5. 1080x1920, text inside the 4:5 middle
+        "cover_web": f"{base}_COVER_YOUTUBE_SITE_{v}.jpg",      # 5. 1280x720, under 2 MB
+        "teaser": f"{base}_TEASER_{v}_WM.mp4",         # 6. vertical, under 10 MB, Instagram + site
+        "info_instagram": f"{base}_INFO_INSTAGRAM_{v}.docx",    # 7. Word forms
+        "info_youtube": f"{base}_INFO_YOUTUBE_{v}.docx",
+        "info_site": f"{base}_INFO_SITE_{v}.docx",
+        "qa_dir": f"QA_{v}",                           # work folder; removed in the clean-up step
+        "report": f"{base}_EXPORT_REPORT_{v}.docx",    # saved in the project's گزارش‌ها folder, not here
     }
+
+OUTPUTS = ["final", "final_wm", "web", "instagram", "cover_instagram", "cover_web", "teaser",
+           "info_instagram", "info_youtube", "info_site"]
 
 
 def measure_loudness(path, start=None, dur=None):
