@@ -76,7 +76,7 @@ YouTube Shorts جزو خروجی‌ها نیست؛ عنوان Shorts را فقط
 | مورد | مقدار |
 |---|---|
 | فایل فیلم | `CODE_S01_E01_WEB_vNNN_WM.mp4` |
-| فایل تیزر | `CODE_S01_E01_TEASER_vNNN_WM.mp4` |
+| فایل تیزر | `CODE_S01_E01_TEASER_SITE_vNNN_WM.mp4` (افقی، زیر ۱۰ مگابایت) |
 | کاور | `CODE_S01_E01_COVER_YOUTUBE_SITE_vNNN.jpg` |
 | عنوان صفحه | [نام قسمت] · [نام سریال] |
 | خلاصه (۲ تا ۳ جمله) | [...] |
@@ -91,7 +91,7 @@ YouTube Shorts جزو خروجی‌ها نیست؛ عنوان Shorts را فقط
 
 | مورد | مقدار |
 |---|---|
-| فایل | `CODE_S01_E01_TEASER_vNNN_WM.mp4` (عمودی، زیر ۱۰ مگابایت) |
+| فایل | `CODE_S01_E01_TEASER_INSTAGRAM_vNNN_WM.mp4` (عمودی، زیر ۱۰ مگابایت) |
 | کاور | `CODE_S01_E01_COVER_INSTAGRAM_vNNN.jpg` |
 | جا | Reels اینستاگرام، YouTube Shorts |
 | برچسب | AI info: روشن · Shorts: Altered or synthetic content = Yes |

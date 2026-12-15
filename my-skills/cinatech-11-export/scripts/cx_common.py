@@ -85,7 +85,8 @@ def names(base, ver):
         "instagram": f"{base}_INSTAGRAM_{v}_WM.mp4",   # 4. watermark, small file for Instagram
         "cover_instagram": f"{base}_COVER_INSTAGRAM_{v}.jpg",   # 5. 1080x1920, text inside the 4:5 middle
         "cover_web": f"{base}_COVER_YOUTUBE_SITE_{v}.jpg",      # 5. 1280x720, under 2 MB
-        "teaser": f"{base}_TEASER_{v}_WM.mp4",         # 6. vertical, under 10 MB, Instagram + site
+        "teaser": f"{base}_TEASER_INSTAGRAM_{v}_WM.mp4",  # 6. vertical 1080x1920, under 10 MB
+        "teaser_site": f"{base}_TEASER_SITE_{v}_WM.mp4",  # 6. horizontal 1280x720, same template, under 10 MB
         "info_instagram": f"{base}_INFO_INSTAGRAM_{v}.docx",    # 7. Word forms
         "info_youtube": f"{base}_INFO_YOUTUBE_{v}.docx",
         "info_site": f"{base}_INFO_SITE_{v}.docx",
@@ -93,7 +94,7 @@ def names(base, ver):
         "report": f"{base}_EXPORT_REPORT_{v}.docx",    # saved in the project's گزارش‌ها folder, not here
     }
 
-OUTPUTS = ["final", "final_wm", "web", "instagram", "cover_instagram", "cover_web", "teaser",
+OUTPUTS = ["final", "final_wm", "web", "instagram", "cover_instagram", "cover_web", "teaser", "teaser_site",
            "info_instagram", "info_youtube", "info_site"]
 
 

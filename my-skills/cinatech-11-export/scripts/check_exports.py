@@ -2,10 +2,11 @@ r"""QA for one export set. Read-only on the outputs; writes images + qa.json int
 
   python check_exports.py plan.json
 
-Checks: every expected file exists; sizes, durations, frame rate; the three films have the same
-length; loudness (-14 LUFS +-1, true peak below -1) on FINAL and teaser; teaser 1080x1920 and
-55-65 s; Instagram 1280x720 and at most 50 MB; teaser at most 20 MB. Pictures: one frame per watermark corner (from FINAL_WM) next to
-the approved corner samples, and a contact sheet of the teaser.
+Checks: every expected file exists; sizes, durations, frame rate; the four films have the same
+length; loudness (-14 LUFS +-1, true peak below -1) on FINAL and both teasers; Instagram teaser 1080x1920,
+site teaser 1280x720, both 40-65 s and under 10 MB; Instagram film 1280x720 and at most 50 MB; covers;
+the three Word forms; no extra file of this version. Pictures: one frame per watermark corner (from FINAL_WM)
+next to the approved corner samples, and a contact sheet of each teaser.
 """
 import json
 import subprocess
@@ -35,7 +36,7 @@ def main():
         if not cond:
             fails.append(msg)
 
-    for key in ("final", "final_wm", "web", "instagram", "teaser"):
+    for key in ("final", "final_wm", "web", "instagram", "teaser", "teaser_site"):
         p = out / n[key]
         if not p.exists():
             fails.append(f"missing {p.name}")
@@ -55,22 +56,27 @@ def main():
     if "instagram" in res:
         need((res["instagram"]["w"], res["instagram"]["h"]) == (1280, 720), "Instagram is not 1280x720")
         need(res["instagram"]["mb"] <= 50, f"Instagram is {res['instagram']['mb']} MB (limit 50)")
-    if "teaser" in res:
-        need(res["teaser"]["mb"] < 10, f"teaser is {res['teaser']['mb']} MB (owner limit: under 10)")
-    for name in ("quality.json", "teaser_work/teaser_quality.json"):
+    for key, size in (("teaser", (1080, 1920)), ("teaser_site", (1280, 720))):
+        if key in res:
+            t = res[key]
+            need(t["mb"] < 10, f"{key} is {t['mb']} MB (owner limit: under 10)")
+            need((t["w"], t["h"]) == size, f"{key} is {t['w']}x{t['h']}, want {size[0]}x{size[1]}")
+            need(40 <= t["sec"] <= 65, f"{key} is {t['sec']} s (want 40-65)")
+            need(abs(t["lufs"] + 14) <= 1.0, f"{key} loudness {t['lufs']} (want -14)")
+            need(t["true_peak"] is not None and t["true_peak"] <= -1.0, f"{key} true peak {t['true_peak']}")
+    if "teaser" in res and "teaser_site" in res:
+        need(abs(res["teaser"]["sec"] - res["teaser_site"]["sec"]) < 0.2, "the two teasers differ in length")
+    for name in ("quality.json", "teaser_work/teaser_quality.json", "teaser_site_work/teaser_quality.json"):
         f = qa / name
         if f.exists():
-            res["quality" if name == "quality.json" else "teaser_quality"] = json.loads(f.read_text(encoding="utf-8"))
-    if "teaser" in res:
-        t = res["teaser"]
-        need((t["w"], t["h"]) == (1080, 1920), "teaser is not 1080x1920")
-        need(40 <= t["sec"] <= 65, f"teaser is {t['sec']} s (want 40-65)")
-        need(abs(t["lufs"] + 14) <= 1.0, f"teaser loudness {t['lufs']} (want -14)")
-        need(t["true_peak"] is not None and t["true_peak"] <= -1.0, f"teaser true peak {t['true_peak']}")
-        sheet = qa / "teaser_contact_sheet.jpg"
-        step = max(t["sec"] / 12, 0.5)
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / n["teaser"]), "-vf",
-                        f"fps=1/{step:.3f},scale=270:480,tile=6x2", "-frames:v", "1", str(sheet)], check=True)
+            res[name.split("/")[0].replace("_work", "_quality") if "/" in name else "quality"] = \
+                json.loads(f.read_text(encoding="utf-8"))
+    for key, scale, tile in (("teaser", "270:480", "6x2"), ("teaser_site", "480:270", "4x3")):
+        if key in res:
+            step = max(res[key]["sec"] / 12, 0.5)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / n[key]), "-vf",
+                            f"fps=1/{step:.3f},scale={scale},tile={tile}", "-frames:v", "1",
+                            str(qa / f"{key}_contact_sheet.jpg")], check=True)
     if "final_wm" in res:
         samples = sorted((C.ASSETS / "samples").glob("corner*.png"))
         dur = res["final_wm"]["sec"]

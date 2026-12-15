@@ -162,6 +162,90 @@ def opening_card(path, series_fa, title_fa, ep_label_fa, series_en, title_en):
     c.convert("RGB").save(path)
 
 
+def _stack(c, items, cy):
+    """Paste (image, gap_after) items as one block centred on cy."""
+    total = sum(im.height + g for im, g in items) - items[-1][1]
+    y = cy - total // 2
+    for im, g in items:
+        y = paste_center(c, im, top=y) + g
+
+
+def _wide_bg(w, h):
+    c = Image.new("RGBA", (w, h), BG + (255,))
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([w / 2 - 560, h / 2 - 420, w / 2 + 560, h / 2 + 420], fill=(38, 34, 50, 255))
+    c.alpha_composite(glow.filter(ImageFilter.GaussianBlur(160)))
+    return c
+
+
+ADDRESSES = "www.cinatech.ir · YouTube @CinatechTV · Instagram @cinatech.ir"
+
+
+def opening_card_wide(path, series_fa, title_fa, ep_label_fa, series_en, title_en, w=1920, h=1080):
+    """16:9 version of opening_card for the site teaser: same elements, same order."""
+    faf, enf = find_font(FA_BOLD), find_font(EN_SEMI)
+    c = _wide_bg(w, h)
+    items = [(mark(110), 26), (text_img("سیناتک تقدیم می‌کند", faf, 28, CREAM + (190,), True), 34),
+             (text_img(series_fa, faf, 44, CREAM, True), 22), (text_img(title_fa, faf, 96, GOLD, True), 22)]
+    if ep_label_fa:
+        items.append((text_img(ep_label_fa, faf, 30, CREAM + (204,), True), 16))
+    en = " · ".join(x for x in (series_en, title_en) if x)
+    if en:
+        items.append((text_img(en, enf, 24, CREAM + (153,)), 0))
+    _stack(c, items, h // 2 - 30)
+    paste_center(c, text_img(ADDRESSES, enf, 22, CREAM + (191,)), top=h - 90)
+    c.convert("RGB").save(path)
+
+
+def end_card_wide(path, series_fa, title_fa, w=1920, h=1080):
+    """16:9 version of end_card: mark, names, «قصه، ادامه دارد...», search box with the website, addresses.
+    «لینک‌ها در بایو» is left out: a site has no bio."""
+    faf, enf = find_font(FA_BOLD), find_font(EN_SEMI)
+    c = _wide_bg(w, h)
+    t = text_img(SEARCH_TEXT, enf, 32, (255, 255, 255))
+    bw, bh = t.width + 110, t.height + 36
+    box = Image.new("RGBA", (bw * SS, bh * SS), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(box)
+    bd.rounded_rectangle([0, 0, bw * SS - 1, bh * SS - 1], radius=bh * SS // 2,
+                         fill=(255, 255, 255, 16), outline=CREAM + (85,), width=2 * SS)
+    r, gx, gy = 9 * SS, 36 * SS, bh * SS // 2 - 2 * SS
+    bd.ellipse([gx - r, gy - r, gx + r, gy + r], outline=(255, 255, 255), width=3 * SS)
+    bd.line([gx + r * 0.7, gy + r * 0.7, gx + r * 1.6, gy + r * 1.6], fill=(255, 255, 255), width=3 * SS)
+    box = box.resize((bw, bh), Image.LANCZOS)
+    box.alpha_composite(t, (66, (bh - t.height) // 2))
+    _stack(c, [(mark(130), 30), (text_img(f"{series_fa} · {title_fa}", faf, 32, CREAM + (217,), True), 30),
+               (text_img("قصه، ادامه دارد...", faf, 66, GOLD, True), 18),
+               (text_img("The story goes on.", enf, 24, CREAM + (153,)), 40), (box, 0)], h // 2 - 30)
+    paste_center(c, text_img(ADDRESSES, enf, 22, CREAM + (191,)), top=h - 90)
+    c.convert("RGB").save(path)
+
+
+def title_chip_wide(path, text, color_hex, w=1920, h=1080):
+    faf = find_font(FA_BOLD)
+    col = tuple(int(color_hex[i:i + 2], 16) for i in (1, 3, 5))
+    t = text_img(text, faf, 38, CREAM, persian=True)
+    cw, ch = t.width + 72, t.height + 34
+    chip = Image.new("RGBA", (cw * SS, ch * SS), (0, 0, 0, 0))
+    ImageDraw.Draw(chip).rounded_rectangle([0, 0, cw * SS - 1, ch * SS - 1], radius=ch * SS // 2,
+                                           fill=(0, 0, 0, 178), outline=col, width=3 * SS)
+    chip = chip.resize((cw, ch), Image.LANCZOS)
+    chip.alpha_composite(t, ((cw - t.width) // 2, (ch - t.height) // 2))
+    c = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    paste_center(c, chip, top=h - 200)
+    c.save(path)
+
+
+def draw_all_wide(work, chip_text, series_fa, title_fa, color_hex,
+                  ep_label_fa=None, series_en=None, title_en=None):
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    out = {"chip": work / "chip.png", "end": work / "end.png", "open": work / "open.png"}
+    title_chip_wide(out["chip"], chip_text, color_hex)
+    end_card_wide(out["end"], series_fa, title_fa)
+    opening_card_wide(out["open"], series_fa, title_fa, ep_label_fa, series_en, title_en)
+    return out
+
+
 def draw_all(work, chip_text, series_fa, title_fa, color_hex, chip_y=1060,
              ep_label_fa=None, series_en=None, title_en=None):
     work = Path(work)

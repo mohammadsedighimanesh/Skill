@@ -1,6 +1,6 @@
 ---
 name: cinatech-11-export
-description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes exactly these outputs in the episode's own 11_export folder: full film without watermark, full film with watermark, small watermarked film for site and YouTube, small watermarked Instagram film, Instagram cover, YouTube/site cover, a teaser under 10 MB for Instagram and site, three Word info forms (Instagram, YouTube, site); finally deletes every unapproved version so the episode folder keeps only the approved final of each part. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
+description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes exactly these outputs in the episode's own 11_export folder: full film without watermark, full film with watermark, small watermarked film for site and YouTube, small watermarked Instagram film, Instagram cover, YouTube/site cover, a vertical Instagram teaser and a horizontal site teaser (same template, each under 10 MB), three Word info forms (Instagram, YouTube, site); finally deletes every unapproved version so the episode folder keeps only the approved final of each part. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
 ---
 
 # CinaTech export (خروجی نهایی سیناتک)
@@ -29,7 +29,7 @@ and no backup is made elsewhere.
 | 3 | full film with watermark, small file, for site and YouTube | `..._WEB_vNNN_WM.mp4` | smallest file without visible loss (VMAF ≥ 97) |
 | 4 | full film for Instagram with watermark, small file | `..._INSTAGRAM_vNNN_WM.mp4` | 720p, phone VMAF ≥ 93, never over 48 MB |
 | 5 | covers | `..._COVER_INSTAGRAM_vNNN.jpg` (1080×1920) · `..._COVER_YOUTUBE_SITE_vNNN.jpg` (1280×720, under 2 MB) | made from film frames, no paid generation |
-| 6 | teaser for Instagram and site | `..._TEASER_vNNN_WM.mp4` | vertical, 40–65 s, **under 10 MB** |
+| 6 | teasers | `..._TEASER_INSTAGRAM_vNNN_WM.mp4` (vertical 1080×1920) · `..._TEASER_SITE_vNNN_WM.mp4` (horizontal 1280×720) | same cuts and template, 40–65 s, each **under 10 MB** |
 | 7 | info forms (Word) | `..._INFO_INSTAGRAM_vNNN.docx` · `..._INFO_YOUTUBE_vNNN.docx` · `..._INFO_SITE_vNNN.docx` | from `references/publish_templates.md` |
 | 8 | clean-up | — | only the approved final of each part stays in the episode folder; everything else is deleted |
 
@@ -117,7 +117,7 @@ and ask before going below 720p.
 | `file` | use the user's file as is. |
 Write the model actually used into the report.
 
-## Step 5 — the teaser (vertical, under 10 MB, for Instagram and site)
+## Step 5 — the two teasers (Instagram vertical, site horizontal, each under 10 MB)
 
 Every teaser has the same three parts (template approved by the user):
 1. **Opening card, 3 s** — names the story: CinaTech mark, «سیناتک تقدیم می‌کند», series name, story name
@@ -140,10 +140,17 @@ Steps:
 3. `python scripts/teaser.py QA_vNNN/plan.json cuts.json [--vo voice.wav --vo-start 0.4] [--chip]`.
    (`--chip` adds a title chip over the first cut; `"chip_y"` in cuts.json moves it off faces.)
    It normalises to -14 LUFS and encodes two-pass at the lowest bitrate with phone-VMAF ≥ 93, never over 9.5 MB
-   (owner's limit: under 10 MB), AAC 128k. File: `_TEASER_vNNN_WM.mp4`. The same file serves Instagram and the site.
+   (owner's limit: under 10 MB), AAC 128k. File: `_TEASER_INSTAGRAM_vNNN_WM.mp4`.
    If the size limit forces the quality down (`limited_by_size`), shorten the cuts (down to ~40 s) rather than going over 10 MB.
 4. Check frames (opening, each cut, end) and run `transcribe.py` on the teaser to confirm no clipped words.
    If something is wrong, fix `cuts.json` and rebuild under a new name; the rejected teaser is deleted in the clean-up step.
+
+**Site teaser (owner's rule 2026-12-16):** after the Instagram teaser is approved, run the same command with
+`--site` and the same `cuts.json` (and the same voice file, if any):
+`python scripts/teaser.py QA_vNNN/plan.json cuts.json --site [--vo ...]` → `_TEASER_SITE_vNNN_WM.mp4`.
+Same three parts in 16:9: opening card, the cuts as whole frames (`x` and `mode` are ignored), the films'
+watermark in the bottom-left corner, end card with the search box (no «لینک‌ها در بایو»). Encoded at 1280×720,
+under 10 MB. Look at its contact sheet too.
 
 ## Step 6 — covers
 
@@ -160,14 +167,14 @@ Draft each as Markdown in the scratchpad from `references/publish_templates.md`,
 `python scripts/to_word.py <draft.md> <11_export>\<name>.docx` (names from `plan.json`):
 - `_INFO_INSTAGRAM_vNNN.docx`: full film (file, caption, hashtags, AI label, cover) and teaser (file, caption, cover).
 - `_INFO_YOUTUBE_vNNN.docx`: title, description, tags, playlist, settings (Made for kids, Altered or synthetic content = Yes), file and cover.
-- `_INFO_SITE_vNNN.docx`: page title, summary, full text, length, age group, AI sentence, film, teaser and cover files.
+- `_INFO_SITE_vNNN.docx`: page title, summary, full text, length, age group, AI sentence, film, site teaser and cover files.
 Kids' content: Made for kids = Yes. Never write «به‌زودی» or how many works exist.
 
 ## Step 8 — final check
 
 `python scripts/check_exports.py QA_vNNN/plan.json` → `QA_vNNN/qa.json`: every output present, sizes and limits
-(teaser under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes), loudness, lengths equal,
-watermark corners against `assets/samples`, teaser contact sheet, and no extra file of this version in `11_export`.
+(both teasers under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes), loudness, lengths equal,
+watermark corners against `assets/samples`, a contact sheet of each teaser, and no extra file of this version in `11_export`.
 Look at every image yourself. Tell the owner what to watch and approve. This hub never uploads anything; the owner
 publishes by hand.
 
@@ -184,7 +191,7 @@ Do this after the owner has approved the outputs. Nothing is copied elsewhere fi
    - `05_previs`: the approved storyboard and animatic;
    - `shots\SCxx-SHyyy\`: the selected take and the start, end and bridge frames it was made from;
    - `08_post`: `edit.json` and the edit project; `09_sound`: the locked music, effects and mix stems;
-   - `11_export`: the ten outputs of the approved version (always kept by the script anyway);
+   - `11_export`: the eleven outputs of the approved version (always kept by the script anyway);
    - `state\*.json`, `state\*.csv` and `گزارش‌ها` are always kept by the script.
    The master in `08_post` is replaced by `FINAL` (same film plus titles) and is not kept unless the owner asks.
    `QA_vNNN` work folders, rejected takes, unapproved images, older versions, test renders and caches are not kept.
