@@ -19,6 +19,32 @@ reg=J("registry.json"); con=J("connectors.json"); S=reg["skills"]
 md=io.open(os.path.join(TOOLS,"guide_text.md"),encoding="utf-8").read()
 def tab(head,rows): return "\n".join(["| "+" | ".join(head)+" |","|"+"---|"*len(head)]+["| "+" | ".join(str(c).replace("|","/").replace("\n"," ") for c in r)+" |" for r in rows])
 FAD=lambda n:"".join("۰۱۲۳۴۵۶۷۸۹"[int(c)] for c in str(n))
+def own_commands():
+    own=sorted(n for n in os.listdir(os.path.join(SYS,"my-skills")) if os.path.isfile(os.path.join(SYS,"my-skills",n,"SKILL.md")))
+    extra={"account-handoff":"نگه‌داشتن وضعیت هر پروژه در STATUS.md برای ادامهٔ کار در اکانت، چت یا کامپیوتر دیگر.",
+           "skill-manager":"افزودن، بایگانی، بازگرداندن و بررسی اسکیل‌ها و ساخت دستهٔ تازه."}
+    groups=[("سیناتک: فیلم با هوش مصنوعی (به ترتیب)",lambda n:n.startswith("cinatech-") and "-tool-" not in n),
+            ("سیناتک: ابزارهای کمکی",lambda n:n.startswith("cinatech-tool-")),
+            ("نوآروند: مقاله",lambda n:n.startswith("novarvand-Article-")),
+            ("نوآروند: پایان‌نامه",lambda n:n.startswith("novarvand-Thesis-")),
+            ("نوآروند: کتاب",lambda n:n.startswith("novarvand-Book-")),
+            ("نوآروند: موشن‌گرافیک (به ترتیب)",lambda n:n.startswith("novarvand-Motion-")),
+            ("نوآروند: فرانت، بک‌اند و اپ",lambda n:n.split("-")[1:2] in (["Frontend"],["Backend"],["App"]) and n.startswith("novarvand-")),
+            ("نوآروند: مالی و بازاریابی",lambda n:n.split("-")[1:2] in (["Finance"],["Marketing"]) and n.startswith("novarvand-")),
+            ("نگه‌داری سیستم",lambda n:n in extra),
+            ("اسکیل‌های دیگر خودمان",lambda n:True)]
+    order={"novarvand-Article-TopicSearch":0,"novarvand-Article-Structure":1,"novarvand-Article-Writing":2,"novarvand-Article-Thesiss":3,
+           "novarvand-Thesis-TopicSearch":0,"novarvand-Thesis-Structure":1,"novarvand-Thesis-Writing":2,
+           "novarvand-Book-TopicSearch":0,"novarvand-Book-Structure":1,"novarvand-Book-Writing":2,"novarvand-Book-Thesiss":3}
+    left=list(own); L=[]
+    for title,f in groups:
+        names=[n for n in left if f(n)]
+        if not names: continue
+        left=[n for n in left if n not in names]
+        names.sort(key=lambda n:(order.get(n,9),n))
+        L+=[f"### {title}","",tab(["دستور","به چه کار می‌آید"],[[f"`/{n}`",reg["skills"].get(n,{}).get("fa") or extra.get(n,"")] for n in names]),""]
+    return "\n".join(L)
+
 def catalogue():
     L=[f"در مجموع {FAD(len(S))} اسکیل ثبت شده است. در هر دسته، اول مرحله‌های کار و بعد همهٔ اسکیل‌ها آمده است. اسکیل‌هایی که نامشان دو بخش با `:` دارد از پلاگین‌ها می‌آیند.",""]
     for dom in reg["domains"]+[{"id":"general","title":"اسکیل‌های عمومی","stages":[]}]:
@@ -34,7 +60,7 @@ items=sorted(con["items"],key=lambda i:list(PR).index(i["priority"]))
 for k,v in {"[[DATE]]":datetime.date.today().isoformat(),"[[MARKET]]":"\n".join(m["add"] for m in con["marketplaces"]),
   "[[PLUGINS]]":tab(["نام","اهمیت","نصب در Claude"],[[f"`{i['id']}`",PR[i["priority"]],i["claude"]] for i in items]),
   "[[HUBS]]":tab(["دسته","دستور","چند کلمهٔ فعال‌کننده"],[[x["title"],f"`/{x['hub']}`","، ".join(x["triggers_fa"][:6])] for x in reg["domains"]]),
-  "[[CATALOGUE]]":catalogue()}.items(): md=md.replace(k,v)
+  "[[CATALOGUE]]":catalogue(),"[[OWN]]":own_commands()}.items(): md=md.replace(k,v)
 assert "[[" not in md.replace("[[TOC]]",""), "unfilled placeholder"
 FA="۰۱۲۳۴۵۶۷۸۹"; fa=lambda n:"".join(FA[int(d)] for d in str(n))
 d=Document()

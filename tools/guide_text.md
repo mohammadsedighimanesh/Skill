@@ -132,6 +132,43 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills_backup"
 Move-Item "$HOME\.claude\skills\hyperframes", "$HOME\.claude\skills\uiux-studio" "$HOME\.claude\skills_backup"
 ```
 
+### به‌روزرسانی با یک پیام به Claude یا Codex
+
+به‌جای زدن دستورها، این متن را روی کامپیوتر دیگر در Claude Code یا Codex کامل بفرستید. خودش پوشه را پیدا می‌کند، به‌روز و نصب می‌کند و گزارش می‌دهد:
+
+```
+سیستم اسکیل SkillClaude را روی این کامپیوتر به‌روز کن. به ترتیب انجام بده:
+
+۱) پوشهٔ 0_System را پیدا کن (معمولاً C:\SkillClaude\0_System یا D:\SkillClaude\0_System؛ فایل‌های registry.json و install.py داخلش هستند).
+   - اگر نبود، با این دستور بگیرش:
+     git clone https://github.com/mohammadsedighimanesh/Skill.git C:\SkillClaude\0_System
+   - اگر بود، داخلش git pull بزن. اگر git pull تداخل داد، چیزی را پاک یا بازنویسی نکن و اول به من بگو.
+
+۲) نصب کن:
+   python install.py --target both --update-own
+   (اگر ابزارهای FFmpeg و Real-ESRGAN روی این سیستم نیست، --tools را هم اضافه کن.)
+
+۳) اسکیل‌های بایگانی‌شدهٔ cinatech-12-release، thesis-writer و research-topic-finder را اگر در پوشهٔ skills کاربر هستند، پاک نکن؛ به پوشهٔ skills_backup کنار همان پوشه منتقل کن.
+
+۴) python tools\build.py --check را اجرا کن. اگر ok نبود، مشکل را بگو و بدون اجازهٔ من چیزی را پاک نکن.
+
+۵) در پایان، به فارسی و کوتاه گزارش بده:
+   - نسخهٔ commit (git log --oneline -1)
+   - شمار اسکیل‌های نصب‌شده
+   - اینکه cinatech-11-export و سه اسکیل novarvand-Thesis-TopicSearch، novarvand-Thesis-Structure و novarvand-Thesis-Writing نصب شده‌اند یا نه
+   - هر خطا یا کاری که انجام نشد
+   بعد یادآوری کن که Claude و Codex را ببندم و دوباره باز کنم.
+```
+
+اگر آن کامپیوتر اینترنت ندارد، فایل آفلاین را با فلش ببرید و باز کنید، و در همین متن مرحلهٔ ۱ و ۲ را با این عوض کنید:
+
+```
+۱ و ۲) فایل آفلاین SkillClaude در <مسیر پوشه> باز شده است. از پوشهٔ 0_System آن، بدون اینترنت نصب کن:
+python install.py --target both --update-own --snapshot dist\skills-snapshot-<تاریخ>.zip
+```
+
+بعد از هر به‌روزرسانی، Claude و Codex را کامل ببندید و دوباره باز کنید.
+
 ### گزینه‌های نصب
 
 | گزینه | کار |
@@ -647,6 +684,12 @@ pip install "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5"
 | `novarvand-Marketing-Growth` | متن، سئو، تبلیغ، نرخ تبدیل و آزمون |
 
 خروجی مالی اطلاعات عمومی است، نه توصیهٔ شخصی؛ هیچ معامله‌ای انجام نمی‌شود. هیچ پست، ایمیل یا تبلیغی هم بدون تأیید شما فرستاده نمی‌شود.
+
+## دستورهای اسکیل‌های ساخت خودمان
+
+همهٔ اسکیل‌هایی که خودمان نوشته‌ایم، با کار هر کدام. در Claude Code همین‌طور بنویسید؛ در Codex به‌جای `/` علامت `$` بگذارید. بعد از دستور، خواسته‌تان را به زبان عادی بنویسید.
+
+[[OWN]]
 
 ## مدیریت اسکیل‌ها
 
