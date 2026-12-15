@@ -62,6 +62,14 @@ for k,v in {"[[DATE]]":datetime.date.today().isoformat(),"[[MARKET]]":"\n".join(
   "[[HUBS]]":tab(["دسته","دستور","چند کلمهٔ فعال‌کننده"],[[x["title"],f"`/{x['hub']}`","، ".join(x["triggers_fa"][:6])] for x in reg["domains"]]),
   "[[CATALOGUE]]":catalogue(),"[[OWN]]":own_commands()}.items(): md=md.replace(k,v)
 assert "[[" not in md.replace("[[TOC]]",""), "unfilled placeholder"
+TITLE="راهنمای جامع SkillClaude"
+if "--commands" in sys.argv:   # separate Word file: only the command list of our own skills
+    NAME="فهرست_دستورهای_اسکیل‌ها.docx"; out=os.path.join(SYS,"docs",NAME); TITLE="فهرست دستورهای اسکیل‌های SkillClaude"
+    md="\n".join(["# "+TITLE,"",f"همهٔ اسکیل‌هایی که خودمان ساخته‌ایم، با کار هر کدام. به‌روز شده در {datetime.date.today().isoformat()}.","",
+        "- در Claude Code دستور را همین‌طور بنویسید؛ در Codex به‌جای `/` علامت `$` بگذارید.",
+        "- بعد از دستور، خواسته‌تان را به زبان عادی بنویسید؛ مثلا `/novarvand-Thesis-TopicSearch ارشد مدیریت ورزشی، روش کمی`.",
+        "- چند مرحله را می‌توانید در یک پیام بنویسید و بگویید «به ترتیب انجام بده»؛ فقط سر هزینه، ارسال آنلاین و انتخاب‌های شما می‌ایستد.",
+        "- توضیح کامل هر مسیر در `راهنمای_جامع.docx` است.",""]+[l.replace("### ","## ",1) for l in own_commands().split("\n")])
 FA="۰۱۲۳۴۵۶۷۸۹"; fa=lambda n:"".join(FA[int(d)] for d in str(n))
 d=Document()
 sec=d.sections[0]; sec.left_margin=sec.right_margin=Cm(1.8); sec.top_margin=sec.bottom_margin=Cm(1.8)
@@ -226,7 +234,7 @@ while i<len(lines):
     if l.strip():
         p=d.add_paragraph(); rtl_p(p); p.paragraph_format.space_after=Pt(6); p.paragraph_format.line_spacing=1.25; p.paragraph_format.keep_with_next=l.rstrip().endswith(":"); inline(p,l)
     i+=1
-d.core_properties.title="راهنمای جامع SkillClaude"; d.core_properties.author="SkillClaude"
+d.core_properties.title=TITLE; d.core_properties.author="SkillClaude"
 os.makedirs(os.path.dirname(out),exist_ok=True); d.save(out); print(out)
 g=os.path.join(ROOT,"1_Guides")
 if os.path.isdir(g): shutil.copyfile(out,os.path.join(g,NAME)); print(os.path.join(g,NAME))

@@ -687,7 +687,7 @@ pip install "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5"
 
 ## دستورهای اسکیل‌های ساخت خودمان
 
-همهٔ اسکیل‌هایی که خودمان نوشته‌ایم، با کار هر کدام. در Claude Code همین‌طور بنویسید؛ در Codex به‌جای `/` علامت `$` بگذارید. بعد از دستور، خواسته‌تان را به زبان عادی بنویسید.
+همهٔ اسکیل‌هایی که خودمان نوشته‌ایم، با کار هر کدام. همین فهرست جدا هم در `docs\فهرست_دستورهای_اسکیل‌ها.docx` هست. در Claude Code همین‌طور بنویسید؛ در Codex به‌جای `/` علامت `$` بگذارید. بعد از دستور، خواسته‌تان را به زبان عادی بنویسید.
 
 [[OWN]]
 
@@ -729,6 +729,7 @@ pip install "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5"
 | بررسی بدون تغییر | `python tools\build.py --check` |
 | ثبت محل دانلود اسکیل‌ها | `python tools\lock.py` |
 | ساخت دوبارهٔ همین راهنما | `python tools\guide.py` |
+| ساخت فایل جدای فهرست دستورها | `python tools\guide.py --commands` |
 | فایل آفلاین تازه | `python tools\snapshot.py` |
 
 ## چه چیزی آزموده شده و چه چیزی نه
