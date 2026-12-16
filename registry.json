@@ -958,7 +958,8 @@
       "anything2explainer",
       "explainer-engaging",
       "whiteboard-animation",
-      "presentation-video"
+      "presentation-video",
+      "animate-canvas"
      ],
      "output": "explainer/",
      "note": "book or long text → Persian teaching episodes: book-to-video"
@@ -969,7 +970,8 @@
       "explainer-default",
       "video-shotcraft",
       "product-demo-video",
-      "playwright-recording"
+      "playwright-recording",
+      "repo-launch-video"
      ],
      "output": "demo/"
     },
@@ -1828,7 +1830,8 @@
       "improve-animations",
       "framer-motion",
       "web-animation-skills:micro-interaction",
-      "gsap-scrolltrigger"
+      "gsap-scrolltrigger",
+      "scroll-craft"
      ],
      "output": "code"
     },
@@ -2974,12 +2977,12 @@
   "animation-principles": {
    "domain": "motion",
    "fa": "وقتی حرکت خشک، شناور یا رباتیک است، با اصلاح easing و overshoot آن را طبیعی می‌کند.",
-   "source": "https://github.com/iart-ai/motion-design-skills/tree/main/skills/animation-principles"
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/animation-principles"
   },
   "chart-animation": {
    "domain": "motion",
    "fa": "داده یا فایل CSV را به ویدیوی نمودار متحرک، مسابقه میله‌ای یا شمارنده عدد تبدیل می‌کند.",
-   "source": "https://github.com/iart-ai/data-animation-skills/tree/main/skills/chart-animation"
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/chart-animation"
   },
   "diagram-animation": {
    "domain": "motion",
@@ -2989,7 +2992,7 @@
   "explainer-video": {
    "domain": "motion",
    "fa": "ویدئوی توضیحی متحرک ۳۰ تا ۹۰ ثانیه‌ای را از فیلمنامه و استوری‌بورد تا نریشن تولید می‌کند.",
-   "source": "https://github.com/iart-ai/explainer-video-skills/tree/main/skills/explainer-video"
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/explainer-video"
   },
   "gsap-core": {
    "domain": "motion",
@@ -3014,7 +3017,7 @@
   "lower-thirds": {
    "domain": "motion",
    "fa": "زیرنویس معرفی و گرافیک پخش را به‌صورت ویدئوی شفاف برای Premiere Pro و DaVinci خروجی می‌دهد.",
-   "source": "https://github.com/iart-ai/lower-thirds-skills/tree/main/skills/lower-thirds"
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/lower-thirds"
   },
   "manim": {
    "domain": "motion",
@@ -3029,7 +3032,7 @@
   "motion-art-direction": {
    "domain": "motion",
    "fa": "زبان حرکت، لحن و ریتم موشن گرافیک را کارگردانی هنری و یکدست می‌کند.",
-   "source": "https://github.com/iart-ai/motion-design-skills/tree/main/skills/motion-art-direction"
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/motion-art-direction"
   },
   "motion-design": {
    "domain": "motion",
@@ -4669,7 +4672,7 @@
   "animated-infographic": {
    "domain": "motion",
    "fa": "ساخت ویدیوی اینفوگرافیک متحرک که آیکن‌ها، عددها و خطوط ارتباطی را مرحله‌به‌مرحله نمایش می‌دهد.",
-   "source": "https://github.com/iart-ai/data-animation-skills/tree/main/skills/animated-infographic",
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/animated-infographic",
    "triage_risk": "none"
   },
   "audiogram": {
@@ -5035,7 +5038,7 @@
   "talking-head-b-roll": {
    "domain": "motion",
    "fa": "روی ویدئوی گوینده، گرافیک‌های متحرک تکمیلی متناسب با هر جمله و زمان‌بندی دقیق اضافه می‌کند.",
-   "source": "https://github.com/iart-ai/b-roll-skills/tree/main/skills/talking-head-b-roll",
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/talking-head-b-roll",
    "triage_risk": "scripts"
   },
   "testimonial-video": {
@@ -6525,6 +6528,21 @@
    "domain": "research",
    "fa": "نوآروند، پایان‌نامه، گام ۳: نگارش فصل‌به‌فصل با لحن انتخابی، منبع واقعی، کنترل شواهد و DOI و خروجی Word.",
    "source": "my-skills"
+  },
+  "animate-canvas": {
+   "domain": "motion",
+   "fa": "انیمیشن کدنویسی‌شده در سبک‌های دست‌ساز (کاغذ بریده، هاشور جوهری، ریسو، دفترچه طراحی، پیکسل، ایزومتریک، ریاضی) با سه بازبینی داستان، لوک و استوری‌بورد و موسیقی ساخته‌شده با کد",
+   "source": "https://github.com/cth9191/animate/tree/main/plugins/animate/skills/animate"
+  },
+  "scroll-craft": {
+   "domain": "frontend",
+   "fa": "صفحهٔ فرود سینمایی که با اسکرول جان می‌گیرد: سفر بازدیدکننده، هیروی چندلایه، تنوع حرکت‌ها و بررسی دسکتاپ، موبایل و حرکت کم (ساخت تصویر با kie.ai پولی و فقط با تأیید)",
+   "source": "https://github.com/nateherkai/scroll-craft/tree/main/plugins/nateherk-design/skills/scroll-craft"
+  },
+  "repo-launch-video": {
+   "domain": "motion",
+   "fa": "ویدیوی ۱۵ تا ۳۰ ثانیه‌ای معرفی یک پروژهٔ نرم‌افزاری فقط از واقعیت‌های خود مخزن (README، کد و خروجی واقعی) روی یک صحنهٔ پیوسته",
+   "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/repo-launch-video"
   }
  },
  "system": [

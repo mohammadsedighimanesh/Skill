@@ -56,6 +56,15 @@ def same_tree(a, b):
     return True
 
 
+def fix_name(skill_md, name):
+    """A skill registered under another name (e.g. animate -> animate-canvas): make its front-matter name match."""
+    import re
+    s = open(skill_md, encoding="utf-8").read()
+    t = re.sub(r"(?m)\A(---\s*\n(?:.*\n)*?)name:[ \t]*[^\n]*", lambda m: m.group(1) + "name: " + name, s, count=1)
+    if t != s:
+        open(skill_md, "w", encoding="utf-8").write(t)
+
+
 def update_own(src, dst, dry):
     """Refresh one of the user's own skills. The old folder is moved aside, never deleted."""
     if not os.path.exists(dst):
@@ -235,6 +244,8 @@ def from_github(lock, names, sd, dry):
                 src = os.path.join(d, *lock[n]["path"].split("/")) if lock[n]["path"] else d
                 if ok and os.path.isfile(os.path.join(src, "SKILL.md")):
                     res[n] = copy_dir(src, os.path.join(sd, n), dry)
+                    if res[n] == "installed" and not dry:
+                        fix_name(os.path.join(sd, n, "SKILL.md"), n)
                 else:
                     res[n] = f"FAILED ({repo} {lock[n]['path']})"
             log(f"  {repo}: {sum(1 for n in todo if res[n] == 'installed')}/{len(todo)}")

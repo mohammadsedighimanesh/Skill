@@ -21,6 +21,8 @@ New project: plain site → static HTML or Astro; app behind login → React wit
 | React and Next.js patterns | `vercel-react-best-practices`, `vercel-composition-patterns` |
 | Server data, shared state | `mr-tanstack-query`, `mr-zustand-state-management` |
 | **PWA** | `offline-first-pwa` for the rules; `mr-pwa-development` for manifest, worker, push (the first one wins if they differ) |
+| Ready animated components (copied into the project through the shadcn CLI, so the code is ours) | **SmoothUI** (MIT; React, Tailwind, Motion), **UI Layouts** (MIT; layouts and sections, needs `motion clsx tailwind-merge`), **Canvas UI** (WebGL/WebGPU effects over real HTML; licence MIT + Commons Clause: fine inside a site, but its components may not be resold or redistributed as a kit). Copy one component, read it, adapt it to the tokens; never add a whole second UI library |
+| Scroll-driven page | `scroll-craft` (engine, device kit, desktop/mobile/reduced-motion screenshots); `gsap-scrolltrigger` for single effects |
 | Motion | `framer-motion`; `gsap-core` with `gsap-react` and `gsap-performance`; `vercel-react-view-transitions` |
 | Persian and other languages | `mr-rtl-internationalization`, `mr-internationalization-i18n` |
 | Accessibility, speed | `frontend-a11y`, `web-quality-audit`, `core-web-vitals`, `fix-layout-shift` |
@@ -42,6 +44,6 @@ Tokens → small parts → one full page with real data → the rest. Each data 
 Stores need a shell: continue with `novarvand-App-Capacitor`.
 
 ## Step 5 - Prove it
-Run type check, lint, tests and the production build. Open the built version in a browser at 390, 768 and 1440 px: click through the main path, read the console, take pictures. Measure Lighthouse or Web Vitals on that build; targets LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (INP needs real use, so a lab number is only a hint). Try keyboard only, zoom 200%, reduced motion, very long Persian text.
+Run type check, lint, tests and the production build. Open the built version in a browser at 390, 768 and 1440 px: click through the main path, read the console, take pictures. Measure Lighthouse or Web Vitals on that build; targets LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (INP needs real use, so a lab number is only a hint). Try keyboard only, zoom 200%, reduced motion, very long Persian text. A scroll-driven page also gets screenshots at several scroll positions on desktop and phone, and once with reduced motion (the story must still read without movement).
 
 Report numbers and pictures, what was not tested, and the files changed. Publishing needs a clear yes.

@@ -97,6 +97,12 @@
    "path": "skills/analytics",
    "domain": "marketing"
   },
+  "animate-canvas": {
+   "repo": "cth9191/animate",
+   "ref": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+   "path": "plugins/animate/skills/animate",
+   "domain": "motion"
+  },
   "animate-expo": {
    "repo": "emilkowalski/skills",
    "ref": "main",
@@ -104,14 +110,14 @@
    "domain": "app"
   },
   "animated-infographic": {
-   "repo": "iart-ai/data-animation-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/animated-infographic",
    "domain": "motion"
   },
   "animation-principles": {
-   "repo": "iart-ai/motion-design-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/animation-principles",
    "domain": "motion"
   },
@@ -409,8 +415,8 @@
    "domain": "film"
   },
   "chart-animation": {
-   "repo": "iart-ai/data-animation-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/chart-animation",
    "domain": "motion"
   },
@@ -966,8 +972,8 @@
    "domain": "motion"
   },
   "explainer-video": {
-   "repo": "iart-ai/explainer-video-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/explainer-video",
    "domain": "motion"
   },
@@ -1644,8 +1650,8 @@
    "domain": "motion"
   },
   "lower-thirds": {
-   "repo": "iart-ai/lower-thirds-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/lower-thirds",
    "domain": "motion"
   },
@@ -1902,8 +1908,8 @@
    "domain": "backend"
   },
   "motion-art-direction": {
-   "repo": "iart-ai/motion-design-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/motion-art-direction",
    "domain": "motion"
   },
@@ -2697,6 +2703,12 @@
    "path": "skills/remotion-render",
    "domain": "motion"
   },
+  "repo-launch-video": {
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "path": "skills/repo-launch-video",
+   "domain": "motion"
+  },
   "requesting-code-review": {
    "vendor": true,
    "repo": "obra/superpowers",
@@ -2827,6 +2839,12 @@
    "ref": "main",
    "path": "skills/screenwriting/script-scene-writer",
    "domain": "film"
+  },
+  "scroll-craft": {
+   "repo": "nateherkai/scroll-craft",
+   "ref": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+   "path": "plugins/nateherk-design/skills/scroll-craft",
+   "domain": "frontend"
   },
   "sector-analyst": {
    "repo": "tradermonty/claude-trading-skills",
@@ -3205,8 +3223,8 @@
    "domain": "aivideo"
   },
   "talking-head-b-roll": {
-   "repo": "iart-ai/b-roll-skills",
-   "ref": "main",
+   "repo": "iart-ai/motion-skills",
+   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
    "path": "skills/talking-head-b-roll",
    "domain": "motion"
   },

@@ -16,11 +16,15 @@ Read the project first: an existing design system wins over any new style. Ask i
 ## Step 2 - Style
 If the owner named a style or a site, go to its row in [references/styles.md](references/styles.md). If not, show the Persian list and recommend **three** with a reason tied to the audience. If the owner is unsure, render the same screen in those three styles, side by side, with real text, and let them choose by eye.
 
+A landing page that should feel like an experience (scrolling plays a film, a layered hero, Apple-like product page): use `scroll-craft` for the plan — visitor journey, one emotional peak, at least four different motion devices and never the same one twice in a row, a hero built from separate depth layers, a separate mobile composition. Its picture and video generation through kie.ai is paid: use the owner's photos first, and generate only after a clear yes with the cost.
+
 Open **one** main style skill, not several: two style skills together pull the design apart.
 
 A named brand ("like Apple") means its manner: space, type, depth, movement. Do not copy its logo, pictures, texts or licensed fonts (SF Pro may not be served on the web; use the system font stack, with a Persian font such as Vazirmatn).
 
 ## Step 3 - Tokens
+Free fonts for Latin text (Persian keeps Vazirmatn or the brand font): Mona Sans (GitHub, OFL, variable) for interface and titles, Maple Mono (OFL) for code, Departure Mono for a pixel/retro accent. For a palette or gradient that should mix like paint, compute the steps with `spectral.js` (MIT) instead of a straight RGB blend.
+
 Write `tokens.css`: colours by role (background, surface, text, muted, line, accent, danger, success) for light and dark; type scale; spacing steps; radius; shadow; blur; durations and easing. Screens use tokens only. Check text contrast: 4.5:1 for normal text, 3:1 for large text and controls, also over glass and pictures.
 
 ## Step 4 - Screens

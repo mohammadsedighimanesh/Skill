@@ -25,6 +25,15 @@ Offer three that are really different films, not one film with three titles. For
 | A small character with one problem | children, training, culture |
 | Two things side by side that part ways | decisions, A versus B |
 
+More shapes, each with its rules, are in `animate-canvas` `grammar/FORMATS.md` (machine, chronology joined by morphs, catalogue, mission, fixed-hero journey, process loop, variation reel). Pick one there when a shape above does not fit.
+
+Opening hooks that work in the first 3 seconds (pick one, make it the first picture):
+- **hidden cost**: the price everyone sees next to the real cost;
+- **parting lines**: two things start together, then split far apart;
+- **struck-out belief**: the common belief appears, one word is struck out and the true one is stamped above it;
+- **scale shock**: a familiar small thing, then the camera travels along something far bigger;
+- **the narrow point**: start wide (a map, a system), then zoom into the one place where most of it passes.
+
 Recommend one with the reason. The owner chooses (autopilot: choose, and write why).
 
 ## Step 3 - Script with time
@@ -33,6 +42,7 @@ Word budget = length × pace. Persian narration: about 100 words a minute with t
 - First line inside 3 seconds, and it is a picture or a question, not a greeting or a channel name.
 - One idea a line; a line is at most about 14 words. Short verbs, spoken Persian that still reads correctly.
 - Every line has a thing that can be **shown moving**. If only text could be shown, rewrite the line.
+- Something new must happen on screen every 3.5-5 seconds (a new object, a camera change, a reveal); write it in «چه دیده می‌شود».
 - The turn lands near 60-70% of the time. The last line closes the opening image; one call to action at most.
 - Write numbers, English words and symbols the way they are spoken; keep the written form in the on-screen column. Mark doubtful pronunciation with diacritics.
 
