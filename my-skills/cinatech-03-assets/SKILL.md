@@ -5,9 +5,13 @@ description: "سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و
 
 # دارایی — cinatech-03-assets
 
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. Keep skill names, file names, IDs and statuses in English.
 
-This hub says "what this person, this costume, this place and this object look like". It produces reference images that do not depend on any one platform, proves they hold from another angle, and gets each one locked by the owner. Every later frame and clip consumes these assets by ID, version and hash.
+This hub says "what this person, this costume, this place and this object look like", as a measurable spec (body size, face, finger count, hex colours, every object of a place) that later frames are checked against. Part 1 of the episode image lock: `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md`. It produces reference images that do not depend on any one platform, proves they hold from another angle, and gets each one locked by the owner. Every later frame and clip consumes these assets by ID, version and hash.
 
 ## Stage line (always show first)
 
@@ -40,12 +44,12 @@ Open one or two skills per step. Start at the first step whose input is missing;
 
 | # | Step | Skill to open | Condition | Output |
 |---|---|---|---|---|
-| 1 | Asset bible: one entry per character, costume, location, prop named in the locked script | `character-location-prop-bible` | always | `bible.md` draft per asset, `assets.csv` rows with IDs |
+| 1 | Asset bible as an identity spec: body and size (also next to every other main character), face (eyes, nose, mouth, ears), hands with finger count, hair, every costume part with hex colour, one section per costume state, hand-held objects, things that must never appear; for places every object with count, size, colour and fixed place | `character-location-prop-bible` + part 1 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | always | `bible.md` per asset, `assets.csv` rows with IDs, `03_assets/palette.csv` |
 | 2 | Look: light, palette, lens feel, texture; one anchor frame description | `camera-lighting` | always | look section of `lookbook_vNN.docx` |
-| 3 | Sheet prompts: character sheet, expression sheet, costume sheet, location reference, prop sheet, anchor frame | `cinematic-image-prompting` | always | English prompt per image in `images_manifest.csv` |
+| 3 | Sheet prompts: turnaround (front, side, back, three-quarter), expression sheet, hand sheet with fingers counted, one costume sheet per costume state, size line-up of all main characters side by side, location reference from every planned camera side, prop sheet, anchor frame | `cinematic-image-prompting` | always | English prompt per image in `images_manifest.csv` |
 | 4 | Order: build the image package | internal method A | always | `image_order_vNN.docx` and `HANDOFF_IMG_YYYY-MM-DD_NN/` |
 | 5 | Generation of the approved rows | the worker or tool named in the manifest | decisions 3 and 4 given for these rows | `out/output_vN.png` per image |
-| 6 | Acceptance: sameness test and review of every returned image | `frame-continuity-review` | always; reviewer is not the maker | PASS / FAIL / UNVERIFIED per image with evidence |
+| 6 | Acceptance: sameness test and review of every returned image, item by item against the spec of `bible.md`, colours with `check_continuity.py colors` against `palette.csv` | `frame-continuity-review` | always; reviewer is not the maker | PASS / FAIL / UNVERIFIED per image with evidence |
 | 7 | Asset lock by the owner, one asset at a time | internal method B | image is PASS | `ASSET-<TYPE>-NN/vN/` with image, `bible.md`, hash |
 | 8 | Registration in the tool (Element, Soul ID) | `higgsfield-soul` | only if the chosen route needs a tool ID | mapping asset version → tool ID |
 
@@ -102,7 +106,7 @@ Anything already in `state/project_state.json`: film type, destination, total bu
 
 - `03_assets/lookbook_vNN.docx`
 - `03_assets/ASSET-<TYPE>-NN/vN/` with the image(s), `bible.md` and hash
-- `03_assets/assets.csv`
+- `03_assets/assets.csv`, `03_assets/palette.csv` (asset, state, part, hex, tolerance)
 - `03_assets/images_manifest.csv`, `03_assets/image_order_vNN.docx`, `HANDOFF_IMG_YYYY-MM-DD_NN/`
 
 Image types owned by this hub: moodboard, look book, character / expression / costume sheet, location reference, prop sheet, anchor frame.
@@ -122,6 +126,8 @@ Through the coordinator, using `state_check.py write` — never by editing `stat
 Gate: FilmGuard Gate C applied to reference images, with a sameness test proportional to risk.
 
 - Every main character: at least one fresh frame from a different angle that still reads as the same person (face, hair, build, costume).
+- Every item of the identity spec holds on every sheet: finger count on each visible hand, eyes, nose, mouth, ears, size relative to the other characters, every costume part; each listed colour within its ΔE2000 tolerance in `palette.csv` (default 5).
+- Every costume state planned in the script has its own locked sheet; a costume state with no sheet blocks the frames of the shots that use it.
 - Every multi-person scene: one group frame, with a head count that matches the script.
 - Location and prop references agree with their `bible.md` (materials, colours, marks, scale).
 - No extra element, no unreadable or invented text, dimensions as ordered.
@@ -158,3 +164,9 @@ The hub is never N/A as a whole. Step 8 (registration in the tool) is N/A when t
 - Steps 1-4, 6, 7 cost nothing. Step 5 costs credits or sends data out; Soul ID training is paid. Show an estimate before every paid request and follow `~/.claude/skills/cinatech-tool-state/references/paid-requests.md` (an UNKNOWN request blocks resubmission until the owner decides).
 - Capabilities and prices are per interface (web, API, MCP); never carry one over to another. Anything not tested on this project stays UNVERIFIED.
 - Read the bible of the asset in hand, not all assets. Owner reports are Word only, in `گزارش‌ها`; the manifest, `prompt.txt` and `AGENTS.md` are tools, not reports.
+
+## اول تمام تصاویر حرکت قسمت، سپس ویدیو
+برای هر قسمت، راهنمای ../shot-reconstruction/references/motion.md را پیش از کار بخوان و بخش متناظر با مرحله را اجرا کن. این قاعده در تعارض با استثنای پایلوت یا سفارش صرفاً ابتدا و انتها برای همان قسمت اولویت دارد. شیت‌های کاراکتر و دکور، وضعیت تمام وسایل، مسیر و زمان کنش‌ها، عکس‌های میانی گویای هر حرکت و مرز کلیپ‌ها را برای کل قسمت کامل کن. تا بازبینی مستقل، تأیید صریح مالک روی برگهٔ تصویری Word کل قسمت، قفل قبلی و موفقیت ../shot-reconstruction/scripts/motion_gate.py هیچ کلیپ تولیدی نساز. در مرحلهٔ ویدیو تمام لحظه‌های مصوب و پیوستگی بین کلیپ‌ها را کنترل کن. VACE اختیاری است.
+
+## بافت اختیاری SAM 2 و Unlimited-SVG
+فقط برای نقش دوبعدی در صورت درخواست یا بهبود قابل‌بررسی، راهنمای [../shot-reconstruction/references/masked-svg.md](../shot-reconstruction/references/masked-svg.md) را اجرا کن. پیش‌فرض خاموش است و تأیید راکورد و قفل لازم است.

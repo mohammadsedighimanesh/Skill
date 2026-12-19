@@ -5,6 +5,10 @@ description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خرو�
 
 # CinaTech export (خروجی نهایی سیناتک)
 
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Owner's rule (2026-12-15): this hub makes **exactly** the list below and nothing else. Speak Persian to the
 owner; file names, commands and technical terms stay in English. Also follow `filmguard` and `video-qa`.
 Scripts are in `scripts/` (Python 3 + ffmpeg with libvmaf; Pillow, arabic_reshaper, python-bidi,

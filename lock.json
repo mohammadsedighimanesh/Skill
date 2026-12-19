@@ -3,7 +3,7 @@
  "skills": {
   "3-statement-model": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/financial-analysis/skills/3-statement-model",
    "domain": "finance"
   },
@@ -21,19 +21,19 @@
   },
   "academic-paper": {
    "repo": "Imbad0202/academic-research-skills",
-   "ref": "140a4d60ec045f841b12718bf68f77cb14a1a4bc",
+   "ref": "HEAD",
    "path": "academic-paper",
    "domain": "research"
   },
   "academic-paper-reviewer": {
    "repo": "Imbad0202/academic-research-skills",
-   "ref": "140a4d60ec045f841b12718bf68f77cb14a1a4bc",
+   "ref": "HEAD",
    "path": "academic-paper-reviewer",
    "domain": "research"
   },
   "academic-pipeline": {
    "repo": "Imbad0202/academic-research-skills",
-   "ref": "140a4d60ec045f841b12718bf68f77cb14a1a4bc",
+   "ref": "HEAD",
    "path": "academic-pipeline",
    "domain": "research"
   },
@@ -99,7 +99,7 @@
   },
   "animate-canvas": {
    "repo": "cth9191/animate",
-   "ref": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+   "ref": "main",
    "path": "plugins/animate/skills/animate",
    "domain": "motion"
   },
@@ -111,19 +111,19 @@
   },
   "animated-infographic": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/animated-infographic",
    "domain": "motion"
   },
   "animation-principles": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/animation-principles",
    "domain": "motion"
   },
   "anything2explainer": {
    "repo": "Vincentwei1021/anything2explainer",
-   "ref": "885af45ce9ff16c57deab87cc35c926ff99e7e94",
+   "ref": "HEAD",
    "path": "",
    "domain": "motion"
   },
@@ -177,7 +177,7 @@
   },
   "asset-allocation": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/asset-allocation",
    "domain": "finance"
   },
@@ -201,13 +201,13 @@
   },
   "audit-xls": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/financial-analysis/skills/audit-xls",
    "domain": "finance"
   },
   "auth-implementation-patterns": {
    "repo": "wshobson/agents",
-   "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+   "ref": "HEAD",
    "path": "plugins/developer-essentials/skills/auth-implementation-patterns",
    "domain": "backend"
   },
@@ -219,19 +219,19 @@
   },
   "backtest-expert": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/backtest-expert",
    "domain": "finance"
   },
   "backtesting-frameworks": {
    "repo": "wshobson/agents",
-   "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+   "ref": "HEAD",
    "path": "plugins/quantitative-trading/skills/backtesting-frameworks",
    "domain": "finance"
   },
   "bang-motion": {
    "repo": "bangtutorial/bang-motion",
-   "ref": "c1aa65e921c970d858705fcb4a53a8294d1a4131",
+   "ref": "HEAD",
    "path": "",
    "domain": "motion"
   },
@@ -248,7 +248,7 @@
   },
   "brainstorming-research-ideas": {
    "repo": "Orchestra-Research/AI-Research-SKILLs",
-   "ref": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+   "ref": "HEAD",
    "path": "21-research-ideation/brainstorming-research-ideas",
    "domain": "research"
   },
@@ -272,7 +272,7 @@
   },
   "building-components": {
    "repo": "vercel/components.build",
-   "ref": "0861fbcfe4f78c50eaafc202f5fb7661d641ddff",
+   "ref": "HEAD",
    "path": "skills/building-components",
    "domain": "frontend"
   },
@@ -416,7 +416,7 @@
   },
   "chart-animation": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/chart-animation",
    "domain": "motion"
   },
@@ -452,13 +452,13 @@
   },
   "citation-management": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/citation-management",
    "domain": "research"
   },
   "citation-verification": {
    "repo": "Galaxy-Dawn/claude-scholar",
-   "ref": "a2d2c5f16fa0b2718974beeb81311ddb2ea191cb",
+   "ref": "HEAD",
    "path": "skills/citation-verification",
    "domain": "research"
   },
@@ -548,7 +548,7 @@
   },
   "competitive-analysis": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/financial-analysis/skills/competitive-analysis",
    "domain": "finance"
   },
@@ -566,25 +566,25 @@
   },
   "compose": {
    "repo": "Meet-Miyani/compose-skill",
-   "ref": "5841d1e146d205e7fc6ab22bf297cb1b7f4b4c5b",
+   "ref": "HEAD",
    "path": "skills/compose",
    "domain": "app"
   },
   "compose-architecture": {
    "repo": "Meet-Miyani/compose-skill",
-   "ref": "5841d1e146d205e7fc6ab22bf297cb1b7f4b4c5b",
+   "ref": "HEAD",
    "path": "skills/compose-architecture",
    "domain": "app"
   },
   "compose-platform": {
    "repo": "Meet-Miyani/compose-skill",
-   "ref": "5841d1e146d205e7fc6ab22bf297cb1b7f4b4c5b",
+   "ref": "HEAD",
    "path": "skills/compose-platform",
    "domain": "app"
   },
   "comps-analysis": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/financial-analysis/skills/comps-analysis",
    "domain": "finance"
   },
@@ -602,7 +602,7 @@
   },
   "continuity-check": {
    "repo": "mojomast/open-higgsfield-skills",
-   "ref": "5a1a2d492540d349a2d84d413e4b71f88aa94519",
+   "ref": "main",
    "path": "skills/continuity-check",
    "domain": "film"
   },
@@ -620,7 +620,7 @@
   },
   "copy-editor": {
    "repo": "Calliope-Editor/writing-skills",
-   "ref": "2fad031982cbbcb00c4da14c2fc9712d2daa78da",
+   "ref": "HEAD",
    "path": "skills/editorial/copy-editor",
    "domain": "book"
   },
@@ -638,7 +638,7 @@
   },
   "counterparty-risk": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/trading-operations/skills/counterparty-risk",
    "domain": "finance"
   },
@@ -662,13 +662,13 @@
   },
   "cut-mistakes": {
    "repo": "nateherkai/herk-edit-kit",
-   "ref": "10511e5af86fc47756ea89803b397422e2d89284",
+   "ref": "HEAD",
    "path": ".claude/skills/cut-mistakes",
    "domain": "edit"
   },
   "cut-silences": {
    "repo": "nateherkai/herk-edit-kit",
-   "ref": "10511e5af86fc47756ea89803b397422e2d89284",
+   "ref": "HEAD",
    "path": ".claude/skills/cut-silences",
    "domain": "edit"
   },
@@ -692,19 +692,19 @@
   },
   "dcf-model": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/financial-analysis/skills/dcf-model",
    "domain": "finance"
   },
   "deal-screening": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/private-equity/skills/deal-screening",
    "domain": "finance"
   },
   "deep-research": {
    "repo": "Imbad0202/academic-research-skills",
-   "ref": "140a4d60ec045f841b12718bf68f77cb14a1a4bc",
+   "ref": "HEAD",
    "path": "deep-research",
    "domain": "research"
   },
@@ -734,7 +734,7 @@
   },
   "developmental-editor": {
    "repo": "Calliope-Editor/writing-skills",
-   "ref": "2fad031982cbbcb00c4da14c2fc9712d2daa78da",
+   "ref": "HEAD",
    "path": "skills/editorial/developmental-editor",
    "domain": "book"
   },
@@ -746,7 +746,7 @@
   },
   "dialogue-gym": {
    "repo": "Calliope-Editor/writing-skills",
-   "ref": "2fad031982cbbcb00c4da14c2fc9712d2daa78da",
+   "ref": "HEAD",
    "path": "skills/craft/dialogue-gym",
    "domain": "book"
   },
@@ -782,7 +782,7 @@
   },
   "diversification": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/diversification",
    "domain": "finance"
   },
@@ -842,7 +842,7 @@
   },
   "drawdown-circuit-breaker": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/drawdown-circuit-breaker",
    "domain": "finance"
   },
@@ -866,19 +866,19 @@
   },
   "earnings-analysis": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/equity-research/skills/earnings-analysis",
    "domain": "finance"
   },
   "earshot": {
    "repo": "Leonxlnx/earshot",
-   "ref": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "ref": "main",
    "path": "skills/earshot",
    "domain": "audio"
   },
   "eas-app-stores": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/eas-app-stores",
    "domain": "app"
   },
@@ -896,7 +896,7 @@
   },
   "electron-dev": {
    "repo": "pedronauck/skills",
-   "ref": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+   "ref": "HEAD",
    "path": "skills/curated/electron-dev",
    "domain": "app"
   },
@@ -973,49 +973,49 @@
   },
   "explainer-video": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/explainer-video",
    "domain": "motion"
   },
   "exploratory-data-analysis": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/exploratory-data-analysis",
    "domain": "research"
   },
   "expo-data-fetching": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/expo-data-fetching",
    "domain": "app"
   },
   "expo-dev-client": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/expo-dev-client",
    "domain": "app"
   },
   "expo-native-ui": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/expo-native-ui",
    "domain": "app"
   },
   "expo-overview": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/expo-overview",
    "domain": "app"
   },
   "expo-router": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/expo-router",
    "domain": "app"
   },
   "expo-upgrade": {
    "repo": "expo/skills",
-   "ref": "73052129b6d06f19b5687235cda582ab8d085cf3",
+   "ref": "HEAD",
    "path": "plugins/expo/skills/expo-upgrade",
    "domain": "app"
   },
@@ -1057,7 +1057,7 @@
   },
   "find-bugs": {
    "repo": "getsentry/skills",
-   "ref": "a582c51ee29d0f35e6ac321340796f77d43da733",
+   "ref": "HEAD",
    "path": "skills/find-bugs",
    "domain": "backend"
   },
@@ -1080,7 +1080,7 @@
   },
   "flutter-add-widget-test": {
    "repo": "flutter/skills",
-   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+   "ref": "HEAD",
    "path": "skills/flutter-add-widget-test",
    "domain": "app"
   },
@@ -1092,13 +1092,13 @@
   },
   "flutter-apply-architecture-best-practices": {
    "repo": "flutter/skills",
-   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+   "ref": "HEAD",
    "path": "skills/flutter-apply-architecture-best-practices",
    "domain": "app"
   },
   "flutter-build-responsive-layout": {
    "repo": "flutter/skills",
-   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+   "ref": "HEAD",
    "path": "skills/flutter-build-responsive-layout",
    "domain": "app"
   },
@@ -1110,13 +1110,13 @@
   },
   "flutter-setup-declarative-routing": {
    "repo": "flutter/skills",
-   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+   "ref": "HEAD",
    "path": "skills/flutter-setup-declarative-routing",
    "domain": "app"
   },
   "flutter-setup-localization": {
    "repo": "flutter/skills",
-   "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+   "ref": "HEAD",
    "path": "skills/flutter-setup-localization",
    "domain": "app"
   },
@@ -1128,7 +1128,7 @@
   },
   "forward-risk": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/forward-risk",
    "domain": "finance"
   },
@@ -1466,7 +1466,7 @@
   },
   "historical-risk": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/historical-risk",
    "domain": "finance"
   },
@@ -1496,13 +1496,13 @@
   },
   "hypothesis-generation": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/hypothesis-generation",
    "domain": "research"
   },
   "ic-memo": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/private-equity/skills/ic-memo",
    "domain": "finance"
   },
@@ -1532,7 +1532,7 @@
   },
   "initiating-coverage": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/equity-research/skills/initiating-coverage",
    "domain": "finance"
   },
@@ -1586,7 +1586,7 @@
   },
   "lbo-model": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/financial-analysis/skills/lbo-model",
    "domain": "finance"
   },
@@ -1616,13 +1616,13 @@
   },
   "liquidity-management": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/liquidity-management",
    "domain": "finance"
   },
   "literature-review": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/literature-review",
    "domain": "research"
   },
@@ -1651,7 +1651,7 @@
   },
   "lower-thirds": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/lower-thirds",
    "domain": "motion"
   },
@@ -1687,7 +1687,7 @@
   },
   "market-environment-analysis": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/market-environment-analysis",
    "domain": "finance"
   },
@@ -1873,7 +1873,7 @@
   },
   "ml-paper-writing": {
    "repo": "Orchestra-Research/AI-Research-SKILLs",
-   "ref": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+   "ref": "HEAD",
    "path": "20-ml-paper-writing/ml-paper-writing",
    "domain": "research"
   },
@@ -1909,7 +1909,7 @@
   },
   "motion-art-direction": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/motion-art-direction",
    "domain": "motion"
   },
@@ -2148,7 +2148,7 @@
   },
   "narrative-nonfiction": {
    "repo": "rhavekost/author-toolkit",
-   "ref": "b5e15efacf7b380ff5785ded4eca6f0006fdb383",
+   "ref": "HEAD",
    "path": "skills/narrative-nonfiction",
    "domain": "book"
   },
@@ -2406,13 +2406,13 @@
   },
   "operational-risk": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/trading-operations/skills/operational-risk",
    "domain": "finance"
   },
   "options-strategy-advisor": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/options-strategy-advisor",
    "domain": "finance"
   },
@@ -2424,7 +2424,7 @@
   },
   "paper-self-review": {
    "repo": "Galaxy-Dawn/claude-scholar",
-   "ref": "a2d2c5f16fa0b2718974beeb81311ddb2ea191cb",
+   "ref": "HEAD",
    "path": "skills/paper-self-review",
    "domain": "research"
   },
@@ -2442,7 +2442,7 @@
   },
   "performance-metrics": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/performance-metrics",
    "domain": "finance"
   },
@@ -2490,13 +2490,13 @@
   },
   "portfolio-manager": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/portfolio-manager",
    "domain": "finance"
   },
   "position-sizer": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/position-sizer",
    "domain": "finance"
   },
@@ -2538,7 +2538,7 @@
   },
   "prisma-client-api": {
    "repo": "prisma/skills",
-   "ref": "8bc720f16102b3acce16e789c027f19b26492e87",
+   "ref": "HEAD",
    "path": "prisma-client-api",
    "domain": "backend"
   },
@@ -2580,7 +2580,7 @@
   },
   "prose-rhythm": {
    "repo": "Calliope-Editor/writing-skills",
-   "ref": "2fad031982cbbcb00c4da14c2fc9712d2daa78da",
+   "ref": "HEAD",
    "path": "skills/craft/prose-rhythm",
    "domain": "book"
   },
@@ -2598,7 +2598,7 @@
   },
   "psychic-distance": {
    "repo": "Calliope-Editor/writing-skills",
-   "ref": "2fad031982cbbcb00c4da14c2fc9712d2daa78da",
+   "ref": "HEAD",
    "path": "skills/craft/psychic-distance",
    "domain": "book"
   },
@@ -2640,7 +2640,7 @@
   },
   "react-native-best-practices": {
    "repo": "callstackincubator/agent-skills",
-   "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+   "ref": "HEAD",
    "path": "skills/react-native-best-practices",
    "domain": "app"
   },
@@ -2658,7 +2658,7 @@
   },
   "rebalancing": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/rebalancing",
    "domain": "finance"
   },
@@ -2705,7 +2705,7 @@
   },
   "repo-launch-video": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/repo-launch-video",
    "domain": "motion"
   },
@@ -2722,7 +2722,7 @@
   },
   "research-grants": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/research-grants",
    "domain": "research"
   },
@@ -2734,13 +2734,13 @@
   },
   "return-calculations": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/core/skills/return-calculations",
    "domain": "finance"
   },
   "returns-analysis": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/private-equity/skills/returns-analysis",
    "domain": "finance"
   },
@@ -2758,7 +2758,7 @@
   },
   "review-response": {
    "repo": "Galaxy-Dawn/claude-scholar",
-   "ref": "a2d2c5f16fa0b2718974beeb81311ddb2ea191cb",
+   "ref": "HEAD",
    "path": "skills/review-response",
    "domain": "research"
   },
@@ -2776,7 +2776,7 @@
   },
   "risk-metrics-calculation": {
    "repo": "wshobson/agents",
-   "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+   "ref": "HEAD",
    "path": "plugins/quantitative-trading/skills/risk-metrics-calculation",
    "domain": "finance"
   },
@@ -2794,7 +2794,7 @@
   },
   "scenario-analyzer": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/scenario-analyzer",
    "domain": "finance"
   },
@@ -2812,19 +2812,19 @@
   },
   "scientific-critical-thinking": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/scientific-critical-thinking",
    "domain": "research"
   },
   "scientific-visualization": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/scientific-visualization",
    "domain": "research"
   },
   "scientific-writing": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/scientific-writing",
    "domain": "research"
   },
@@ -2842,13 +2842,13 @@
   },
   "scroll-craft": {
    "repo": "nateherkai/scroll-craft",
-   "ref": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+   "ref": "main",
    "path": "plugins/nateherk-design/skills/scroll-craft",
    "domain": "frontend"
   },
   "sector-analyst": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/sector-analyst",
    "domain": "finance"
   },
@@ -2908,13 +2908,13 @@
   },
   "sfxwright": {
    "repo": "m4bwav/sfxwright",
-   "ref": "d66085dd15e0e48c061b69d935b63efeb6a80c24",
+   "ref": "main",
    "path": "skills/sfxwright",
    "domain": "audio"
   },
   "shadcn": {
    "repo": "shadcn-ui/ui",
-   "ref": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+   "ref": "HEAD",
    "path": "skills/shadcn",
    "domain": "frontend"
   },
@@ -2926,7 +2926,7 @@
   },
   "sharp-edges": {
    "repo": "trailofbits/skills",
-   "ref": "149d7b21f4067765b82e67029730b42d228ef4b4",
+   "ref": "HEAD",
    "path": "plugins/sharp-edges/skills/sharp-edges",
    "domain": "backend"
   },
@@ -3010,7 +3010,7 @@
   },
   "short-form-edit": {
    "repo": "nateherkai/herk-edit-kit",
-   "ref": "10511e5af86fc47756ea89803b397422e2d89284",
+   "ref": "HEAD",
    "path": ".claude/skills/short-form-edit",
    "domain": "edit"
   },
@@ -3070,7 +3070,7 @@
   },
   "statistical-analysis": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/statistical-analysis",
    "domain": "research"
   },
@@ -3088,7 +3088,7 @@
   },
   "stripe-best-practices": {
    "repo": "stripe/ai",
-   "ref": "2946882adfee307ac5f3ab9954595df375d630a7",
+   "ref": "HEAD",
    "path": "skills/stripe-best-practices",
    "domain": "backend"
   },
@@ -3111,7 +3111,7 @@
   },
   "supabase-postgres-best-practices": {
    "repo": "supabase/agent-skills",
-   "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+   "ref": "HEAD",
    "path": "skills/supabase-postgres-best-practices",
    "domain": "backend"
   },
@@ -3201,7 +3201,7 @@
   },
   "swiftui-pro": {
    "repo": "twostraws/SwiftUI-Agent-Skill",
-   "ref": "f2920b63995263f57b3e198674e89a602efba6d2",
+   "ref": "HEAD",
    "path": "swiftui-pro",
    "domain": "app"
   },
@@ -3224,7 +3224,7 @@
   },
   "talking-head-b-roll": {
    "repo": "iart-ai/motion-skills",
-   "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "ref": "main",
    "path": "skills/talking-head-b-roll",
    "domain": "motion"
   },
@@ -3271,13 +3271,13 @@
   },
   "tauri-v2": {
    "repo": "pedronauck/skills",
-   "ref": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+   "ref": "HEAD",
    "path": "skills/curated/tauri-v2",
    "domain": "app"
   },
   "technical-analyst": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/technical-analyst",
    "domain": "finance"
   },
@@ -3301,7 +3301,7 @@
   },
   "thesis-tracker": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/equity-research/skills/thesis-tracker",
    "domain": "finance"
   },
@@ -3361,7 +3361,7 @@
   },
   "time-value-of-money": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/core/skills/time-value-of-money",
    "domain": "finance"
   },
@@ -3373,13 +3373,13 @@
   },
   "unit-economics": {
    "repo": "anthropics/financial-services",
-   "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "ref": "HEAD",
    "path": "plugins/vertical-plugins/private-equity/skills/unit-economics",
    "domain": "finance"
   },
   "us-stock-analysis": {
    "repo": "tradermonty/claude-trading-skills",
-   "ref": "d8d8acb61ac4f17e9ca11a6a5cef6d1fee248cff",
+   "ref": "HEAD",
    "path": "skills/us-stock-analysis",
    "domain": "finance"
   },
@@ -3402,7 +3402,7 @@
   },
   "venue-templates": {
    "repo": "K-Dense-AI/scientific-agent-skills",
-   "ref": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+   "ref": "HEAD",
    "path": "skills/venue-templates",
    "domain": "research"
   },
@@ -3485,19 +3485,19 @@
   },
   "video-qa": {
    "repo": "svenkatreddy/universal-video-skills",
-   "ref": "0c384d395290eaebf416e4bcfc4a7bb19b20aaac",
+   "ref": "main",
    "path": "skills/video-qa",
    "domain": "film"
   },
   "video-shotcraft": {
    "repo": "Vincentwei1021/video-shotcraft",
-   "ref": "4f563b92a0faa6d401ed67249c369609cc304c60",
+   "ref": "HEAD",
    "path": "",
    "domain": "motion"
   },
   "video-storytelling": {
    "repo": "nateherkai/herk-edit-kit",
-   "ref": "10511e5af86fc47756ea89803b397422e2d89284",
+   "ref": "HEAD",
    "path": ".claude/skills/video-storytelling",
    "domain": "motion"
   },
@@ -3545,7 +3545,7 @@
   },
   "volatility-modeling": {
    "repo": "JoelLewis/finance_skills",
-   "ref": "90a62e205583062044697ad83d97fca1b12ad9b8",
+   "ref": "HEAD",
    "path": "plugins/wealth-management/skills/volatility-modeling",
    "domain": "finance"
   },
@@ -3569,7 +3569,7 @@
   },
   "workers-best-practices": {
    "repo": "cloudflare/skills",
-   "ref": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+   "ref": "HEAD",
    "path": "skills/workers-best-practices",
    "domain": "backend"
   },
@@ -3581,7 +3581,7 @@
   },
   "wrangler": {
    "repo": "cloudflare/skills",
-   "ref": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+   "ref": "HEAD",
    "path": "skills/wrangler",
    "domain": "backend"
   },

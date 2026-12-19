@@ -1,0 +1,300 @@
+"""Director's-book gate for one episode: everything about staging comes from Blender. Plain Python, no Blender.
+
+  python -B previs_gate.py EPISODE scenes|cameras|states|motion|renders|animatic|all
+  python -B previs_gate.py EPISODE draft        writes 05_previs/shot_states_draft.csv from the Blender exports
+  python -B previs_gate.py EPISODE inspect      all checks, then prints the token the owner's approval must carry
+  python -B previs_gate.py EPISODE approval     all checks + 05_previs/previs_approval.json matches the token
+
+Reads the *.export.json files written by blender_export.py. Exit 0 PASS, 1 FAIL, 2 bad input.
+It cannot see whether a picture is good; it proves that every shot of the master list has a 3D scene, a camera,
+start and end positions read from Blender, a motion plan that agrees with them, and layout renders.
+"""
+import csv, hashlib, json, re, subprocess, sys, os
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CHECKER = HERE.parents[1] / "cinatech-06-image" / "scripts" / "check_continuity.py"
+SHOT = re.compile(r"^SC\d{2}-SH\d{3}$")
+FIELDS = ("state", "pose", "holding")
+
+
+class Bad(Exception):
+    pass
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def table(p):
+    if not p.is_file():
+        raise Bad(f"missing {p.name}")
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        rows = [{k.strip(): (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+    if not rows:
+        raise Bad(f"empty {p.name}")
+    return rows
+
+
+def png_size(p):
+    with open(p, "rb") as f:
+        head = f.read(24)
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        raise Bad(f"not a PNG: {p.name}")
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def master(root):
+    d = root / "shots"
+    out = {}
+    for n in sorted(os.listdir(d)) if d.is_dir() else []:
+        f = d / n / "shot.json"
+        if f.is_file():
+            out[n] = json.loads(f.read_text(encoding="utf-8-sig"))
+    if not out:
+        raise Bad("no shots/<SHOT_ID>/shot.json: the locked shot list of cinatech-01-development comes first")
+    return out
+
+
+def exports(root):
+    out = []
+    for f in sorted((root / "05_previs" / "layout").glob("*.export.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d["_file"] = f
+        out.append(d)
+    if not out:
+        raise Bad("no 05_previs/layout/*.export.json: build each location in Blender and run blender_export.py")
+    return out
+
+
+def by_shot(root, probs):
+    m, ex, idx = master(root), exports(root), {}
+    for d in ex:
+        for s in d["shots"]:
+            if s["shot"] in idx:
+                probs.append(f"{s['shot']}: staged in two Blender files ({idx[s['shot']][0]['location']}, {d['location']})")
+            idx[s["shot"]] = (d, s)
+    for n in m:
+        if n not in idx:
+            probs.append(f"{n}: no Blender scene and camera (every shot needs one, simple shots and close-ups too)")
+    for n in idx:
+        if n not in m:
+            probs.append(f"{n}: staged in Blender but not in the locked shot list")
+    return m, ex, idx
+
+
+def c_scenes(root):
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    for d in ex:
+        b = root / d["blend"]
+        if not b.is_file():
+            probs.append(f"{d['location']}: {d['blend']} is missing")
+        elif sha(b) != d["blend_sha256"]:
+            probs.append(f"{d['location']}: the .blend changed after the export; run blender_export.py again")
+        if d["unit_system"] != "METRIC" or abs(d["scale_length"] - 1) > 1e-6:
+            probs.append(f"{d['location']}: scene units must be metric at scale 1 (real size)")
+        if not d["marks"]:
+            probs.append(f"{d['location']}: no MARK.<name> empties")
+    if len({tuple(d["fps"]) for d in ex}) > 1 or len({tuple(d["resolution"]) for d in ex}) > 1:
+        probs.append("locations disagree on frame rate or resolution")
+    for n, (d, s) in idx.items():
+        tb = (m.get(n) or {}).get("timebase") or {}
+        if tb.get("fps_num") and tb["fps_num"] * d["fps"][1] != d["fps"][0] * tb.get("fps_den", 1):
+            probs.append(f"{n}: Blender frame rate {d['fps']} differs from shot.json")
+    return probs
+
+
+def c_cameras(root):
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    for n, (d, s) in idx.items():
+        if not s["camera"] or min(s["lens"]) <= 0:
+            probs.append(f"{n}: camera or lens missing")
+        length = s["frame_end"] - s["frame_start"] + 1
+        want = (m.get(n) or {}).get("target_frames")
+        if want and want != length:
+            probs.append(f"{n}: {length} frames in Blender, {want} in the shot list")
+    return probs
+
+
+def state_rows(root):
+    rows = table(root / "05_previs" / "shot_states.csv")
+    need = {"scene", "shot", "order", "moment", "entity", "state", "mark", "pose", "holding", "action", "path"}
+    if need - set(rows[0]):
+        raise Bad("shot_states.csv needs columns " + ",".join(sorted(need)))
+    return {(r["shot"], r["moment"].lower(), r["entity"]): r for r in rows}, rows
+
+
+def c_states(root):
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    st, rows = state_rows(root)
+    for n, (d, s) in idx.items():
+        for e, both in s["entities"].items():
+            for moment in ("start", "end"):
+                b, r = both[moment], st.get((n, moment, e))
+                if not b["mark"]:
+                    probs.append(f"{n} {moment} {e}: stands {b['mark_distance']} m from the nearest mark in Blender; "
+                                 f"add a MARK there or move it onto one")
+                if r is None:
+                    probs.append(f"{n} {moment} {e}: no row in shot_states.csv (write mark offscreen if it is not there)")
+                    continue
+                if r["mark"] != b["mark"]:
+                    probs.append(f"{n} {moment} {e}: table says mark {r['mark']!r}, Blender says {b['mark']!r}")
+    for (n, moment, e), r in st.items():
+        if n in idx and e not in idx[n][1]["entities"]:
+            probs.append(f"{n} {e}: in the table but not an object with ct_entity in that Blender scene")
+    q = subprocess.run([sys.executable, "-B", str(CHECKER), "states", str(root / "05_previs" / "shot_states.csv")],
+                       capture_output=True, encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONUTF8="1"))
+    probs += [x for x in q.stdout.splitlines() if x.startswith(("FAIL", "WARN", "bad"))]
+    if q.returncode and not probs:
+        probs.append("check_continuity.py failed: " + (q.stdout + q.stderr).strip()[-300:])
+    return probs
+
+
+def moves(n, s, st):
+    """What really changes in this shot, from Blender and the table."""
+    out = []
+    if s["camera_moves"]:
+        out.append("camera")
+    for e, both in s["entities"].items():
+        a, b = both["start"], both["end"]
+        if (a["mark"], a["x"], a["y"], a["z"]) != (b["mark"], b["x"], b["y"], b["z"]):
+            out.append(e + " moves")
+        ra, rb = st.get((n, "start", e)), st.get((n, "end", e))
+        if ra and rb and (any(ra[k] != rb[k] for k in FIELDS) or rb["path"] or rb["action"]):
+            out.append(e + " acts")
+    return out
+
+
+def c_motion(root):
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    st, _ = state_rows(root)
+    plan = {}
+    for r in table(root / "05_previs" / "motion_plan.csv"):
+        plan.setdefault(r["shot"], []).append(r)
+    for n, (d, s) in idx.items():
+        clips = plan.get(n)
+        if not clips:
+            probs.append(f"{n}: no clip in motion_plan.csv")
+            continue
+        why = moves(n, s, st)
+        ok = any(c["mode"] == "motion" and len(c["frames"].split("|")) >= 3 for c in clips)
+        if why and not ok:
+            probs.append(f"{n}: declared hold, but {', '.join(sorted(set(why)))}; it needs mode motion with the "
+                         f"middle moments drawn (at least 3 frames)")
+    for n in plan:
+        if n not in idx:
+            probs.append(f"{n}: in motion_plan.csv but not staged in Blender")
+    return probs
+
+
+def c_renders(root):
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    board = root / "05_previs" / "board"
+    for n, (d, s) in idx.items():
+        for moment in ("start", "end"):
+            r = s["renders"].get(moment)
+            f = root / r["file"] if r else None
+            if not r or not f.is_file():
+                probs.append(f"{n} {moment}: no Blender render from this shot's camera (run blender_export.py --render)")
+                continue
+            if sha(f) != r["sha256"]:
+                probs.append(f"{n} {moment}: render changed after the export")
+            w, h = png_size(f)
+            if w < 480 or abs(w * d["resolution"][1] - h * d["resolution"][0]) > max(w, h):
+                probs.append(f"{n} {moment}: render {w}x{h} is too small or not the film's aspect ratio {d['resolution']}")
+        if not (board.is_dir() and any(x.name.startswith(n) and x.stat().st_size for x in board.iterdir())):
+            probs.append(f"{n}: no storyboard frame 05_previs/board/{n}_*.png")
+    return probs
+
+
+def c_animatic(root):
+    import shutil
+    v = sorted((root / "05_previs").glob("animatic_v*.mp4"))
+    if not v or v[-1].stat().st_size < 1000:
+        return ["no 05_previs/animatic_vNN.mp4 of the whole episode"]
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    total = sum(s["frame_end"] - s["frame_start"] + 1 for d, s in idx.values())
+    if not shutil.which("ffprobe"):
+        return probs + ["ffprobe is not on PATH: the animatic length cannot be measured"]
+    q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
+                        "stream=nb_read_frames", "-of", "csv=p=0", str(v[-1])], capture_output=True, text=True)
+    got = q.stdout.strip().split(",")[0]
+    if not got.isdigit() or int(got) != total:
+        probs.append(f"{v[-1].name}: {got or 'unreadable'} frames, the shots add up to {total}")
+    return probs
+
+
+CHECKS = {"scenes": c_scenes, "cameras": c_cameras, "states": c_states, "motion": c_motion, "renders": c_renders,
+          "animatic": c_animatic}
+
+
+def token(root):
+    files = sorted((root / "05_previs" / "layout").glob("*.export.json"))
+    files += [root / "05_previs" / "shot_states.csv", root / "05_previs" / "motion_plan.csv"]
+    files += sorted((root / "05_previs").glob("animatic_v*.mp4"))[-1:]
+    return hashlib.sha256("".join(sha(f) for f in files).encode()).hexdigest()
+
+
+def draft(root):
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    out = root / "05_previs" / "shot_states_draft.csv"
+    with out.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow("scene,shot,order,moment,entity,state,mark,pose,holding,action,path,cut".split(","))
+        for o, n in enumerate(sorted(idx), 1):
+            d, s = idx[n]
+            for e, both in s["entities"].items():
+                for moment in ("start", "end"):
+                    b = both[moment]
+                    w.writerow([d["location"], n, o, moment, e, b["state"], b["mark"], b["pose"], b["holding"], "", "", ""])
+    print("wrote", out, "- marks are from Blender; fill action and path, then save it as shot_states.csv")
+    return probs
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) != 3 or sys.argv[2] not in (*CHECKS, "all", "draft", "inspect", "approval"):
+        print(__doc__)
+        return 2
+    root, what = Path(sys.argv[1]).resolve(), sys.argv[2]
+    try:
+        if what == "draft":
+            probs = draft(root)
+        else:
+            names = [what] if what in CHECKS else list(CHECKS)
+            probs = [p for n in names for p in CHECKS[n](root)]
+            if not probs and what == "inspect":
+                print("REVIEW_ONLY", token(root))
+                return 0
+            if not probs and what == "approval":
+                f = root / "05_previs" / "previs_approval.json"
+                a = json.loads(f.read_text(encoding="utf-8-sig")) if f.is_file() else {}
+                if not (a.get("owner_approved") is True and str(a.get("approval_ref", "")).strip()
+                        and a.get("digest") == token(root)):
+                    probs.append("owner approval of the director's book is missing or older than the files")
+    except Bad as e:
+        print("FAIL", e)
+        return 1
+    except (OSError, KeyError, ValueError) as e:
+        print("bad input:", repr(e))
+        return 2
+    probs = list(dict.fromkeys(probs))
+    for p in probs:
+        print(p if p.startswith(("FAIL", "WARN")) else "FAIL " + p)
+    print(f"{what}: {len(probs)} problem(s) -> {'FAIL' if probs else 'PASS'}")
+    return 1 if probs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

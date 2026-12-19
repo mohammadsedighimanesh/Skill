@@ -199,13 +199,14 @@
     {
      "title": "صحنهٔ قفل‌شده و پریویز سه‌بعدی Blender",
      "skills": [
+      "shot-reconstruction",
       "locked-set-studio",
       "locked-set-plan",
       "blender-matched-previz",
       "blender-higgsfield-film"
      ],
      "output": "BIBLE/objects.md, BLENDER/, 03_بلندر_حرکت_همقاب.mp4",
-     "note": "locked-set-studio = برنامه ← کی‌فریم ← کلیپ؛ blender-higgsfield-film = روش کامل شات‌به‌شات با Higgsfield."
+     "note": "shot-reconstruction برای بازسازی شات از عکس و پلان نور. locked-set-studio = برنامه ← کی‌فریم ← کلیپ؛ blender-higgsfield-film = روش کامل شات‌به‌شات با Higgsfield."
     },
     {
      "title": "تیتراژ، تیزر و موشن",
@@ -6543,6 +6544,11 @@
    "domain": "motion",
    "fa": "ویدیوی ۱۵ تا ۳۰ ثانیه‌ای معرفی یک پروژهٔ نرم‌افزاری فقط از واقعیت‌های خود مخزن (README، کد و خروجی واقعی) روی یک صحنهٔ پیوسته",
    "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/repo-launch-video"
+  },
+  "shot-reconstruction": {
+   "domain": "film",
+   "fa": "بازسازی یک قاب مرجع در Blender با برآورد دوربین، نور و کنترل راکورد",
+   "source": "my-skills"
   }
  },
  "system": [

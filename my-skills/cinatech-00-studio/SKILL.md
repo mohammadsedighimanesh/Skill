@@ -5,6 +5,16 @@ description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ
 
 # ورودی سیناتک — cinatech-00-studio
 
+برای ریگ شخصیت، انتقال حرکت، Kimodo یا راهنمای متحرک Blender، [روال ریگ و آزمون حرکت](../shot-reconstruction/references/kimodo-rig.md) را اجرا کن. وضعیت پل، موتور، متن‌خوان، کنترل اسکلت و رندر را جدا ثبت کن. آزمون فنی مجوز تولید قسمت نیست.
+
+
+در بازسازی یا ادامهٔ پروژه با Blender، [راهنمای ۹ ابزار](../shot-reconstruction/references/blender-nine.md) را بخوان و در مرحلهٔ ۵ با blender_addons_probe.py وضعیت ابزارها و شواهد واقعی هر نما را ثبت کن. نبود ابزار نامرتبط مانع کار نیست.
+
+
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. Keep technical names, file names and statuses in English.
 
 This hub recognises the project, restores its state, shows the open work queue and proposes which hub to open next. It talks to the owner and routes; it does no specialist work. It runs once at the start of every session and every time the owner says «ادامه بده».
@@ -21,7 +31,7 @@ Begin every session reply with «**سیناتک، مرحلهٔ N از ۱۱: <ع�
 | ۳ | `cinatech-03-assets` | شخصیت، لباس و مکان | … |
 | ۴ | `cinatech-04-voice` | گفتار | … |
 | ۵ | `cinatech-05-previs` | استوری‌برد و چیدمان Blender | … |
-| ۶ | `cinatech-06-image` | قاب‌های هر کلیپ | … |
+| ۶ | `cinatech-06-image` | قاب‌های همهٔ نماها و قفل تصویری | … |
 | ۷ | `cinatech-07-video` | ساخت ویدیو | … |
 | ۸ | `cinatech-08-post` | تدوین، رنگ و مستر | … |
 | ۹ | `cinatech-09-sound` | افکت، موسیقی و میکس | … |
@@ -83,12 +93,12 @@ Run order of the 12 working hubs. `||` = parallel. A hub starts at the first sub
 | C | `cinatech-03-assets` | Once, and on revision | Script lock | Asset lock | `cinatech-05-previs` : board |
 | C | `cinatech-04-voice` (conditional) | Film has speech | Script lock | Line lock | `cinatech-05-previs` : board |
 | C | `cinatech-05-previs` : layout (conditional) | Locked set (before plates) or complex staging | Feasibility result | — | `cinatech-05-previs` : board |
-| D | `cinatech-05-previs` : board | Assets at least in draft | Draft assets (stand-ins allowed) | Creative approval of animatic | `cinatech-02-route` : pilot or final |
+| D | `cinatech-05-previs` : board | Assets at least in draft | Draft assets (stand-ins allowed) | Creative approval of animatic and of `shot_states.csv` (who is where, in what, holding what, in every shot) | `cinatech-02-route` : pilot or final |
 | E | `cinatech-02-route` : pilot (conditional) | After animatic approval | Candidates, locked assets of that scene, line take, board frame | Pilot scope and cap; decisions 3 and 4 per clip | `cinatech-02-route` : final |
 | F | `cinatech-02-route` : final | After pilot or equivalent evidence | Approved animatic + pilot result | Per-shot plan and budget | `cinatech-06-image` |
-| G | `cinatech-06-image` | Per clip | Route plan; Gate B before each clip | — | previs:match or `cinatech-07-video` |
+| G | `cinatech-06-image` | Once per episode, all shots before any video | Route plan, approved `shot_states.csv`, locked costume sheets, `palette.csv` | Episode image lock (whole episode board) | previs:match or `cinatech-07-video` |
 | H | `cinatech-05-previs` : match (conditional) | Route needs a motion reference video | Start frame, layout | — | `cinatech-07-video` |
-| I | `cinatech-07-video` | Per clip | Frame `PASS`; in continuous motion the selected take of the previous clip | Take selection (Gate C) | next clip via image, or `cinatech-08-post` : edit |
+| I | `cinatech-07-video` | Per clip, only after the episode image lock | Locked frames of the clip; in continuous motion the selected take of the previous clip, compared with the locked start frame | Take selection (Gate C) | next clip, or `cinatech-08-post` : edit |
 | J | `cinatech-08-post` : edit | All clips have a selected take | Selected takes | Picture lock (Gate D) | post:finish `||` `cinatech-09-sound` |
 | K | `cinatech-08-post` : finish | After picture lock | Picture lock, `finish_profile` | Artistic colour choice | `cinatech-08-post` : master |
 | K | `cinatech-09-sound` | After picture lock | Picture lock | Sound lock | `cinatech-08-post` : master |
@@ -96,7 +106,7 @@ Run order of the 12 working hubs. `||` = parallel. A hub starts at the first sub
 | M | `cinatech-10-qc` | Once, and after every fix | Candidate master with hash | Master approved, full viewing | `cinatech-11-export` |
 | N | `cinatech-11-export` | Once: titles, the fixed output list, clean-up | Approved master | Owner approves the outputs and the deletion list, publishes by hand | end of project (series: next episode at `cinatech-00-studio`) |
 
-Return paths: FAIL at image/video goes back to the same clip only (new permission). FAIL at post:edit goes to image or video for that shot. FAIL at qc goes to the hub that owns the failed item. A script change goes to `cinatech-01-development`, then STALE propagation. A cover or stills request from export goes back to `cinatech-06-image`. `cinatech-tool-state` is a shared service, not a hub.
+Return paths: FAIL at video goes back to the same clip only (new permission). Before the episode image lock a failed frame is fixed inside stage 06; after it, any change to a frame, a costume, a colour or an object is a change request that redoes every shot showing it (`~/.claude/skills/cinatech-06-image/references/episode-image-lock.md`). FAIL at post:edit goes to image or video for that shot. FAIL at qc goes to the hub that owns the failed item. A script change goes to `cinatech-01-development`, then STALE propagation. A cover or stills request from export goes back to `cinatech-06-image`. `cinatech-tool-state` is a shared service, not a hub.
 
 ## Conditional skills
 
@@ -160,3 +170,6 @@ Whatever the queue shows. For a new project: `cinatech-01-development`.
 ## Cost and context
 
 No cost. Read summaries only (`project_state.json`, `shots.csv`, `HANDOFF.md`), not every `shot.json`. Reports for the owner are Word (.docx) in `گزارش‌ها`; JSON, CSV and `HANDOFF.md` are tools, not reports.
+
+## قانون پیش‌تولید
+ترتیب اجباری هر قسمت در [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md) است: فیلمنامه، مسیر، دارایی‌ها، صدا، کتاب کارگردانی در Blender برای همهٔ نماها، همهٔ تصویرهای قسمت و قفل، و فقط بعد از آن ویدیو و صدا. در شروع هر قسمت جدول گام‌ها و تیک‌های آن را به مالک نشان بده و بگو الان کدام تیک باز است.
