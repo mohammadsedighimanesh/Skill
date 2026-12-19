@@ -27,11 +27,12 @@ and no backup is made elsewhere.
 
 | # | Output | File | Rule |
 |---|---|---|---|
-| 0 | opening title + end credits added to the film, then a quality check | (inside output 1) | series name, «فصل n · قسمت n», episode name; credits at the end |
+| 0 | opening title + end credits added to the film, then a quality check | (inside output 1) | series name, «فصل n · قسمت n», episode name; credits at the end («ساخت: سیناتک» by default); both cards carry `www.cinatech.ir · YouTube @CinatechTV · Instagram @cinatech.ir` |
 | 1 | full film without watermark | `CODE_S01_E01_FINAL_vNNN.mp4` | best quality, -14 LUFS |
 | 2 | full film with watermark | `..._FINAL_vNNN_WM.mp4` | full quality (CRF 16) |
 | 3 | full film with watermark, small file, for site and YouTube | `..._WEB_vNNN_WM.mp4` | smallest file without visible loss (VMAF ≥ 97) |
-| 4 | full film for Instagram with watermark, small file | `..._INSTAGRAM_vNNN_WM.mp4` | 720p, phone VMAF ≥ 93, never over 48 MB |
+| 4 | full film for Instagram with watermark, small file | `..._INSTAGRAM_vNNN_WM.mp4` | 720p, phone VMAF ≥ 93; film of 3 minutes or less: under 20 MB; longer: never over 48 MB |
+| 4b | only for a film longer than 3 minutes: Instagram parts, each a finished Reel | `..._INSTAGRAM_P01of05_vNNN_WM.mp4` + `..._COVER_INSTAGRAM_P01of05_vNNN.jpg` per part | consecutive, nothing repeated or left out; each at most 2:30 with its own opening card («بخش k از N») and end card, 720p, under 20 MB, own cover |
 | 5 | covers | `..._COVER_INSTAGRAM_vNNN.jpg` (1080×1920) · `..._COVER_YOUTUBE_SITE_vNNN.jpg` (1280×720, under 2 MB) | made from film frames, no paid generation |
 | 6 | teasers | `..._TEASER_INSTAGRAM_vNNN_WM.mp4` (vertical 1080×1920) · `..._TEASER_SITE_vNNN_WM.mp4` (horizontal 1280×720) | same cuts and template, 40–65 s, each **under 10 MB** |
 | 7 | info forms (Word) | `..._INFO_INSTAGRAM_vNNN.docx` · `..._INFO_YOUTUBE_vNNN.docx` · `..._INFO_SITE_vNNN.docx` | from `references/publish_templates.md` |
@@ -111,6 +112,25 @@ Only 16:9 at 1080p or 2160p is accepted. Report the chosen CRF and bitrate, size
 (`QA_vNNN/quality.json`). If the Instagram film cannot reach phone-VMAF 93 under 48 MB (`limited_by_size`), say so
 and ask before going below 720p.
 
+## Step 3b — Instagram parts (only when the film is longer than 3 minutes)
+
+Owner's rule (2026-12-19): a Reel must stay under 3 minutes, so a longer film is also delivered as parts.
+
+1. `python scripts/parts.py QA_vNNN/plan.json plan` writes `QA_vNNN/parts.json` and prints the table. The film's own
+   opening title and end credits are left out; the story is divided into equal parts of at most 2:30 (cards included)
+   and every cut is moved into a silence, on a shot change when there is one. For a film of 3 minutes or less it
+   says no parts are needed; stop here.
+2. Look at a frame on both sides of every cut and listen to it. A cut marked `CHECK THIS CUT` fell inside sound:
+   move it by hand in `parts.json` (the end of one part and the start of the next must be the same number; never
+   cut inside a word or a movement; prefer the end of a scene). Set `cover_t` / `cover_x` of each part to a clear
+   face from that part, never from the ending.
+3. `python scripts/parts.py QA_vNNN/plan.json build` (long: run in the background). Each part: opening card 3 s
+   (mark, «سیناتک تقدیم می‌کند», series, story name, «فصل n · قسمت n · بخش k از N», addresses), the story part with
+   the films' watermark, end card 5.5 s (search box with the website, addresses), CinaTech sound logo on both cards,
+   1280×720, -14 LUFS, the lowest bitrate with phone-VMAF ≥ 93 and never over 19.5 MB. One 1080×1920 cover per part
+   with «بخش k از N». Report `QA_vNNN/parts_quality.json`; if a part is `limited_by_size`, say so.
+4. Watch the start and the end of every part and look at every cover.
+
 ## Step 4 — teaser voice
 
 | choice | what to do |
@@ -169,7 +189,7 @@ covered, pick another second and make them again under the next version name.
 
 Draft each as Markdown in the scratchpad from `references/publish_templates.md`, then
 `python scripts/to_word.py <draft.md> <11_export>\<name>.docx` (names from `plan.json`):
-- `_INFO_INSTAGRAM_vNNN.docx`: full film (file, caption, hashtags, AI label, cover) and teaser (file, caption, cover).
+- `_INFO_INSTAGRAM_vNNN.docx`: full film (file, caption, hashtags, AI label, cover), teaser (file, caption, cover) and, when the film was cut into parts, one block per part in posting order (file, cover, its own caption that names «بخش k از N» and never reveals what comes later, hashtags).
 - `_INFO_YOUTUBE_vNNN.docx`: title, description, tags, playlist, settings (Made for kids, Altered or synthetic content = Yes), file and cover.
 - `_INFO_SITE_vNNN.docx`: page title, summary, full text, length, age group, AI sentence, film, site teaser and cover files.
 Kids' content: Made for kids = Yes. Never write «به‌زودی» or how many works exist.
@@ -177,7 +197,7 @@ Kids' content: Made for kids = Yes. Never write «به‌زودی» or how many 
 ## Step 8 — final check
 
 `python scripts/check_exports.py QA_vNNN/plan.json` → `QA_vNNN/qa.json`: every output present, sizes and limits
-(both teasers under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes), loudness, lengths equal,
+(both teasers under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes; for a film longer than 3 minutes every part present, consecutive, at most 2:30, under 20 MB, with its cover), loudness, lengths equal,
 watermark corners against `assets/samples`, a contact sheet of each teaser, and no extra file of this version in `11_export`.
 Look at every image yourself. Tell the owner what to watch and approve. This hub never uploads anything; the owner
 publishes by hand.
@@ -195,7 +215,7 @@ Do this after the owner has approved the outputs. Nothing is copied elsewhere fi
    - `05_previs`: the approved storyboard and animatic;
    - `shots\SCxx-SHyyy\`: the selected take and the start, end and bridge frames it was made from;
    - `08_post`: `edit.json` and the edit project; `09_sound`: the locked music, effects and mix stems;
-   - `11_export`: the eleven outputs of the approved version (always kept by the script anyway);
+   - `11_export`: the outputs of the approved version, Instagram parts and their covers included (always kept by the script anyway);
    - `state\*.json`, `state\*.csv` and `گزارش‌ها` are always kept by the script.
    The master in `08_post` is replaced by `FINAL` (same film plus titles) and is not kept unless the owner asks.
    `QA_vNNN` work folders, rejected takes, unapproved images, older versions, test renders and caches are not kept.
@@ -231,4 +251,4 @@ deleted and MB freed) as Word via `scripts/to_word.py` in the episode's `گزا�
 `references/rule_watermark.md`, `references/brand_video_rules.md`, `references/publish_templates.md`,
 `series_codes.json`. Scripts: `form.py`, `titles.py`, `film_check.py`, `export_film.py` (+ `watermark.py`,
 `wm_window.py`, `quality.py`), `transcribe.py`, `voice_discover.py`, `teaser.py` (+ `overlays.py`), `covers.py`,
-`to_word.py`, `check_exports.py`, `cleanup.py`.
+`parts.py`, `to_word.py`, `check_exports.py`, `cleanup.py`.
