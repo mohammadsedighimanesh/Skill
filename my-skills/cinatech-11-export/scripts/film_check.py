@@ -45,9 +45,12 @@ def main():
     fails, notes = [], []
     if not info["has_audio"]:
         fails.append("فیلم صدا ندارد")
-    vdur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+    vdur_lines = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                  "stream=duration", "-of", "csv=p=0", str(src)],
-                                capture_output=True, text=True).stdout.strip() or dur)
+                                capture_output=True, text=True).stdout.strip().splitlines()
+    durations = {float(x.strip()) for x in vdur_lines if x.strip() and x.strip() != "N/A"}
+    if len(durations)>1: raise ValueError("conflicting stream durations")
+    vdur = next(iter(durations), dur)
     if abs(vdur - dur) > 0.2:
         fails.append(f"طول تصویر ({vdur:.2f}s) و کل فایل ({dur:.2f}s) یکی نیست")
     lufs, tp = C.measure_loudness(src) if info["has_audio"] else (None, None)

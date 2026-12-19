@@ -6,14 +6,8 @@ Everything of an episode lives in its own folder; nothing is backed up elsewhere
   python cleanup.py apply <episode folder> <list.csv>
 
 moves.json: [{"from": "rel/path", "to": "rel/path"}, ...] inside the episode folder; never overwrites.
-keep.json:  {"keep": ["rel/path or glob", ...]} = the approved, final version of each thing
-            (script, voice and dialogue, characters, locations, shot list, music and effects, edit,
-            selected images and clips, and the export outputs of the approved version).
-Always kept, whatever keep.json says: state/*.json and state/*.csv, the گزارش‌ها folder,
-and the outputs listed in the newest 11_export/QA_vNNN/plan.json.
-plan writes every other file with its size to list.csv and prints the totals per folder. It deletes nothing.
-apply deletes exactly the files in list.csv (each checked again: same size and time), then empty folders.
-Show the plan totals to the owner and run apply only after a clear yes: deletion is permanent.
+keep.json: explicit keep, dependencies, dependencies_reviewed and remove with reason + replacement.
+Unlisted files stay. Authorize before apply.
 """
 import csv
 import fnmatch
@@ -67,56 +61,73 @@ def cmd_move(root, mj):
         print(f"moved: {m['from']} -> {m['to']}")
 
 
-def cmd_plan(root, kj, out_csv):
-    pats = json.loads(Path(kj).read_text(encoding="utf-8"))["keep"]
-    keep = protected(root)
-    rows, tot = [], defaultdict(lambda: [0, 0])
-    for dp, dns, fns in os.walk(root):
-        dns[:] = [d for d in dns if d not in PROTECT_DIRS]
-        for fn in fns:
-            p = Path(dp) / fn
-            r = rel(root, p)
-            if r in keep or any(fnmatch.fnmatch(r, g) or r.startswith(g.rstrip("/") + "/") for g in pats):
-                continue
-            s = p.stat()
-            rows.append({"path": r, "bytes": s.st_size, "mtime": int(s.st_mtime)})
-            top = r.split("/")[0] if "/" in r else "."
-            tot[top][0] += 1
-            tot[top][1] += s.st_size
-    with open(out_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["path", "bytes", "mtime"])
-        w.writeheader()
-        w.writerows(rows)
-    summary = {k: {"files": v[0], "mb": round(v[1] / 1e6, 1)} for k, v in sorted(tot.items())}
-    print(json.dumps({"delete_files": len(rows), "delete_mb": round(sum(r["bytes"] for r in rows) / 1e6, 1),
-                      "per_folder": summary, "list": str(out_csv)}, ensure_ascii=False, indent=1))
+def digest(p):
+    import hashlib
+    with p.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
 
+def checked(root,name):
+    if not name or any(x in name for x in (':','\\','*','?')) or Path(name).is_absolute() or any(x in ('','.','..') or x.rstrip('. ')!=x for x in name.split('/')):
+        raise ValueError(name)
+    p=root
+    for bit in name.split('/'):
+        p=p/bit
+        if p.is_symlink() or getattr(p.lstat(),'st_file_attributes',0)&1024:
+            raise ValueError(name)
+    if root not in p.resolve().parents or not p.is_file():raise ValueError(name)
+    return p
 
-def cmd_apply(root, in_csv):
-    keep = protected(root)
-    done, skipped, freed = 0, [], 0
-    with open(in_csv, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            p = (root / r["path"]).resolve()
-            if root not in p.parents or r["path"] in keep or p.parts[len(root.parts)] in PROTECT_DIRS:
-                skipped.append((r["path"], "protected"))
-                continue
-            if not p.is_file():
-                skipped.append((r["path"], "gone"))
-                continue
-            s = p.stat()
-            if s.st_size != int(r["bytes"]) or int(s.st_mtime) != int(r["mtime"]):
-                skipped.append((r["path"], "changed since the plan"))
-                continue
-            p.unlink()
-            done += 1
-            freed += s.st_size
-    for dp, dns, fns in sorted(os.walk(root), key=lambda x: -len(x[0])):
-        d = Path(dp)
-        if d != root and not any(d.iterdir()) and d.name not in PROTECT_DIRS:
-            d.rmdir()
-    print(json.dumps({"deleted": done, "freed_mb": round(freed / 1e6, 1), "skipped": skipped},
-                     ensure_ascii=False, indent=1))
+def rows_for(root,spec):
+    if root.parent==root or spec.get('dependencies_reviewed')!=True:raise ValueError('Audit editor dependencies first')
+    refs=[root/'08_post/edit.json',*root.glob('shots/*/shot.json')]
+    state=root/'state/project_state.json'
+    doc=json.loads(state.read_text('utf-8-sig')) if state.exists() else {}
+    live=[doc.get(k) for k in ('locks','preparation')]
+    live.extend(v for k,v in doc.items() if k.endswith('_master'))
+    live.extend(json.loads(p.read_text('utf-8-sig')) for p in refs if p.exists())
+    text=json.dumps(live,ensure_ascii=False).replace('\\\\','/').casefold()
+    keep=protected(root)
+    for name in spec['dependencies']:
+        checked(root,name)
+        keep.add(name)
+    pats=[k.casefold() for k in list(keep)+spec['keep']]
+    targets={x['replacement'].casefold() for x in spec['remove'].values()}
+    rows=[]
+    for name,x in spec['remove'].items():
+        p=checked(root,name);q=checked(root,x['replacement']);k=name.casefold()
+        if not x['reason'].strip() or not q.stat().st_size or k in targets or p.samefile(q):raise ValueError(name)
+        if '/' not in k or set(k.split('/'))&{'state','.git','گزارش‌ها'} or k in text or p.suffix.lower() in ('.drp','.blend','.prproj','.aep') or any(fnmatch.fnmatchcase(k,g) or k.startswith(g.rstrip('/')+'/') for g in pats):raise ValueError('protected '+name)
+        s=p.stat()
+        rows.append([name,str(s.st_size),str(s.st_mtime_ns),digest(p),x['replacement'],digest(q),x['reason']])
+    return rows
+
+def cmd_plan(root,kj,out_csv):
+    spec=json.loads(Path(kj).read_text('utf-8-sig'))
+    rows=rows_for(root,spec)
+    path=Path(out_csv);meta=Path(out_csv+'.json')
+    if meta.exists():raise FileExistsError(meta)
+    with path.open('x',encoding='utf-8-sig',newline='') as f:
+        wr=csv.writer(f);wr.writerow(['path','bytes','mtime_ns','sha256','replacement','replacement_sha256','reason']);wr.writerows(rows)
+    meta.write_text(json.dumps(dict(root=str(root),spec=spec,sha256=digest(path)),ensure_ascii=False),'utf8')
+    for folder in sorted({r[0].split('/')[0] for r in rows}):
+        subset=[r for r in rows if r[0].startswith(folder+'/')]
+        print(folder,len(subset),sum(int(r[1]) for r in subset))
+
+def cmd_apply(root,out_csv):
+    path=Path(out_csv);meta=json.loads(Path(out_csv+'.json').read_text('utf8'))
+    if str(root)!=meta['root'] or digest(path)!=meta['sha256']:raise ValueError('plan mismatch')
+    with path.open(encoding='utf-8-sig',newline='') as f:rows=list(csv.reader(f))[1:]
+    if rows!=rows_for(root,meta['spec']):raise ValueError('changed since plan')
+    total=0
+    for name,size,mtime,h,repl,rh,reason in rows:
+        p=checked(root,name);q=checked(root,repl)
+        if p.stat().st_mtime_ns!=int(mtime) or digest(p)!=h or digest(q)!=rh:raise ValueError(name)
+        total+=int(size) if p.stat().st_nlink==1 else 0
+        p.unlink()
+        d=p.parent
+        while d!=root and not any(d.iterdir()):
+            d.rmdir();d=d.parent
+    print(json.dumps(dict(deleted=len(rows),removed_bytes=total)))
 
 
 def main():

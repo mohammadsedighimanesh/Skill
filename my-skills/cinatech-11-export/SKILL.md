@@ -1,6 +1,6 @@
 ---
 name: cinatech-11-export
-description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes exactly these outputs in the episode's own 11_export folder: full film without watermark, full film with watermark, small watermarked film for site and YouTube, small watermarked Instagram film, Instagram cover, YouTube/site cover, a vertical Instagram teaser and a horizontal site teaser (same template, each under 10 MB), three Word info forms (Instagram, YouTube, site); finally deletes every unapproved version so the episode folder keeps only the approved final of each part. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
+description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes exactly these outputs in the episode's own 11_export folder: full film without watermark, full film with watermark, small watermarked film for site and YouTube, small watermarked Instagram film, Instagram cover, YouTube/site cover, a vertical Instagram teaser and a horizontal site teaser (same template, each under 10 MB), three Word info forms (Instagram, YouTube, site); finally audits storage and deletes only proven obsolete versions while preserving original sources and approved finals. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
 ---
 
 # CinaTech export (خروجی نهایی سیناتک)
@@ -31,7 +31,7 @@ and no backup is made elsewhere.
 | 5 | covers | `..._COVER_INSTAGRAM_vNNN.jpg` (1080×1920) · `..._COVER_YOUTUBE_SITE_vNNN.jpg` (1280×720, under 2 MB) | made from film frames, no paid generation |
 | 6 | teasers | `..._TEASER_INSTAGRAM_vNNN_WM.mp4` (vertical 1080×1920) · `..._TEASER_SITE_vNNN_WM.mp4` (horizontal 1280×720) | same cuts and template, 40–65 s, each **under 10 MB** |
 | 7 | info forms (Word) | `..._INFO_INSTAGRAM_vNNN.docx` · `..._INFO_YOUTUBE_vNNN.docx` · `..._INFO_SITE_vNNN.docx` | from `references/publish_templates.md` |
-| 8 | clean-up | — | only the approved final of each part stays in the episode folder; everything else is deleted |
+| 8 | clean-up | — | retain originals, dependencies and approved finals. Remove verified obsolete versions only |
 
 Not made any more (owner's decision): SRT, cover prompts for Codex, publish texts beside the films, archive
 copies, a cost retrospective, an export report inside `11_export` (the report goes to `گزارش‌ها` only).
@@ -178,31 +178,12 @@ watermark corners against `assets/samples`, a contact sheet of each teaser, and 
 Look at every image yourself. Tell the owner what to watch and approve. This hub never uploads anything; the owner
 publishes by hand.
 
-## Step 9 — clean-up: keep only the approved version of each part
-
-Do this after the owner has approved the outputs. Nothing is copied elsewhere first (owner's rule).
-
-1. Read `state/` through `cinatech-tool-state` (locked script, locked assets, approved voice takes, the
-   `selected` take of each `shot.json`, `08_post/edit.json`, the locked mix) and write `keep.json` in the
-   scratchpad with the approved final of each part:
-   - `01_development`: the locked screenplay, story, shot list and decoupage (last approved version only);
-   - `03_assets`: the locked version of each character, costume, location and prop sheet;
-   - `04_voice`: the approved take of each line;
-   - `05_previs`: the approved storyboard and animatic;
-   - `shots\SCxx-SHyyy\`: the selected take and the start, end and bridge frames it was made from;
-   - `08_post`: `edit.json` and the edit project; `09_sound`: the locked music, effects and mix stems;
-   - `11_export`: the eleven outputs of the approved version (always kept by the script anyway);
-   - `state\*.json`, `state\*.csv` and `گزارش‌ها` are always kept by the script.
-   The master in `08_post` is replaced by `FINAL` (same film plus titles) and is not kept unless the owner asks.
-   `QA_vNNN` work folders, rejected takes, unapproved images, older versions, test renders and caches are not kept.
-2. `python scripts/cleanup.py plan <episode folder> keep.json <scratchpad>\delete_list.csv` lists every other file
-   and prints the totals per folder. It deletes nothing.
-3. Show the owner one short table (folder, number of files, MB) and the files you were unsure about, then ask once:
-   «این فایل‌ها برای همیشه پاک می‌شوند و برنمی‌گردند. پاک کنم؟». Anything the owner wants to keep goes into `keep.json`; run `plan` again.
-4. After a clear yes: `python scripts/cleanup.py apply <episode folder> <delete_list.csv>`. It deletes only files that
-   have not changed since the plan, then empty folders. Report the number of files and MB freed.
-5. A series: through `cinatech-tool-state`, set this episode in `state/world_state.json` from `WIP` to `CANON`
-   (the next episode reads it). This is a state record, not an output.
+## Step 9 — مدیریت حافظه و نگهداری اصل و نسخهٔ نهایی
+Required for every episode and older episode. Run an inventory even if deletion is deferred.
+1. Read state through cinatech-tool-state. Across writing, assets, voices, boards, Blender, images, shots, video, post, sound, QC and exports identify each original and the last approved result by locks, hashes and owner decisions, never by filename order alone. Keep original editable sources, HQ masters, active finals, shot inputs, continuity, permits, reports, costs, state and all dependencies. No external backup.
+2. Inspect the actual editor media pool including disabled media and linked projects, edit.json, shot.json, Blender external files, scripts and manifests. Protect unresolved items and unique sources. In scratch keep.json write keep (relative paths/globs), dependencies (exact relative paths, including active masters), dependencies_reviewed (true after audit), remove (object mapping each proven obsolete relative path to an object with replacement path and reason). Use forward slashes. Unknown files stay. Never remove the last usable version.
+3. Run python scripts/cleanup.py plan <episode> keep.json <list.csv>. Review totals, replacements and exceptions. After output QA and explicit owner authorization for this scope run python scripts/cleanup.py apply <episode> <list.csv>. If authorization is absent, request it first. Do not delete unapproved delivery candidates or supersede an approved export before acceptance. Changed files require a fresh plan.
+4. Verify hashes, state validation, playback and relinking. Record paths, hashes, reasons, storage recovered and exceptions in project history and Word report. Set world_state CANON only after delivery approval.
 
 ## An older film folder
 

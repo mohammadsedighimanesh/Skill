@@ -688,7 +688,8 @@
       "mc-render-compile",
       "bw-suno-engineer",
       "elevenlabs-music",
-      "mc-symbolic-score"
+      "mc-symbolic-score",
+      "novarvand-clipSelection"
      ],
      "output": "06_render/"
     },
@@ -6543,6 +6544,11 @@
    "domain": "motion",
    "fa": "ویدیوی ۱۵ تا ۳۰ ثانیه‌ای معرفی یک پروژهٔ نرم‌افزاری فقط از واقعیت‌های خود مخزن (README، کد و خروجی واقعی) روی یک صحنهٔ پیوسته",
    "source": "https://github.com/iart-ai/motion-skills/tree/main/skills/repo-launch-video"
+  },
+  "novarvand-clipSelection": {
+   "domain": "music",
+   "fa": "نوآروند، انتخاب بخش‌ها: مقایسهٔ چند نسخهٔ آهنگ، فرم شنیداری A/B و ساخت نسخهٔ ترکیبی روی ضرب",
+   "source": "my-skills"
   }
  },
  "system": [
