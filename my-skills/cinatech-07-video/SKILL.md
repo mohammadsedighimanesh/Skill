@@ -187,4 +187,4 @@ Most expensive hub. A low-resolution draft is allowed only if the model has a "f
 
     python -B scripts/gated_run.py EPISODE -- <فرمان ساخت ویدیو>
 
-برای H3 می‌توان به‌جای آن `-Episode EPISODE` را به `h3_video.ps1` داد. اگر تیک‌های ۰ تا ۶ کامل نباشند فرمان اصلاً شروع نمی‌شود. دور زدن دروازه، حتی برای آزمایش همان قسمت، ممنوع است. متن کامل: [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md).
+برای H3 می‌توان به‌جای آن `-Episode EPISODE` را به `h3_video.ps1` داد. اگر تیک‌های ۰ تا ۶ کامل نباشند فرمان اصلاً شروع نمی‌شود. دور زدن دروازه، حتی برای آزمایش همان قسمت، ممنوع است. ترتیب کار به مدل وابسته نیست: ورودی هر نما را برای هر مدلی از `python -B scripts/model_kit.py EPISODE SHOT_ID` بردار (تصویرهای قفل‌شده، رندرها و ویدیوهای راهنمای Blender، دوربین، طول، وضعیت‌ها) و فقط آنچه مدل می‌پذیرد را بده. متن کامل: [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md).

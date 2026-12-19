@@ -1,0 +1,60 @@
+"""Everything one shot gives to ANY video model, collected after the lock. The pipeline does not depend on the model.
+
+  python -B model_kit.py EPISODE SHOT_ID
+
+Runs the video gate first, then writes shots/<SHOT_ID>/model_kit.json: the locked pictures of the shot in order,
+the Blender start and end renders, the preview and depth guide videos, the camera (lens, shot size, move), the
+length, and who is where in which costume holding what. Take from it what the chosen model accepts:
+  start picture only ........ frames[0]                       (image-to-video models)
+  start and end picture ..... frames[0] and frames[-1]        (first/last-frame models)
+  several reference pictures  frames + the locked sheets      (multi-reference models)
+  control video ............. guides.depth or guides.preview  (depth / pose / video-to-video control)
+A model that takes less is given less; nothing new is made here and nothing is invented for a model.
+"""
+import csv, json, subprocess, sys
+from pathlib import Path
+
+GATE = Path(__file__).resolve().parent / "gated_run.py"
+
+
+def table(p):
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) != 3:
+        print(__doc__)
+        return 2
+    root, shot = Path(sys.argv[1]).resolve(), sys.argv[2]
+    rc = subprocess.run([sys.executable, "-B", str(GATE), str(root), "--check"], capture_output=True).returncode
+    if rc:
+        print(f"BLOCKED: the episode is not locked (exit {rc}); no model kit")
+        return rc
+    rec = None
+    for f in sorted((root / "05_previs" / "layout").glob("*.export.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for s in d["shots"]:
+            if s["shot"] == shot:
+                rec, loc = s, d
+    if rec is None:
+        print("unknown shot", shot)
+        return 2
+    kit = {"shot": shot, "location": loc["location"], "fps": loc["fps"], "resolution": loc["resolution"],
+           "frames_total": rec["frame_end"] - rec["frame_start"] + 1,
+           "camera": {"name": rec["camera"], "lens_mm": rec["lens"], "shot_size": rec["shot_size"], "move": rec["camera_move"],
+                      "matrix_start": rec["matrix_start"], "matrix_end": rec["matrix_end"]},
+           "frames": [{"frame": int(r["frame"]), "clip": r["clip"], "beat": r["beat"], "file": r["file"], "sha256": r["sha256"]}
+                      for r in table(root / "06_image" / "motion_frames.csv") if r["shot"] == shot],
+           "blender_renders": rec["renders"], "guides": rec["guides"],
+           "clips": [r for r in table(root / "05_previs" / "motion_plan.csv") if r["shot"] == shot],
+           "states": [r for r in table(root / "05_previs" / "shot_states.csv") if r["shot"] == shot]}
+    out = root / "shots" / shot / "model_kit.json"
+    out.write_text(json.dumps(kit, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("KIT", out, "|", len(kit["frames"]), "locked pictures |", ", ".join(kit["guides"]), "|", kit["camera"]["shot_size"][0], "|", kit["camera"]["move"]["label"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

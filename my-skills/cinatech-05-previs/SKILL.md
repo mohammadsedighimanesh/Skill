@@ -181,7 +181,7 @@ After `board`: `cinatech-02-route`, entry `pilot` (optional) or `final`. After `
 پیش از هر کار این مرحله [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md) را بخوان و گام ۵ آن را قدم‌به‌قدم اجرا کن. خلاصه:
 
 1. هر مکان یک `.blend` در `05_previs/layout/` با اندازهٔ واقعی؛ هر جایگاه یک Empty به نام `MARK.<نام>`؛ هر شخصیت و وسیلهٔ متحرک ویژگی `ct_entity`؛ هر نما یک دوربین و یک نشانگر خط زمان هم‌نام شناسهٔ نما.
-2. خروجی و رندر آغاز و پایان هر نما: `blender -b FILE.blend --python-exit-code 1 -P scripts/blender_export.py -- EPISODE --render`
+2. خروجی و رندر آغاز و پایان هر نما: `blender -b FILE.blend --python-exit-code 1 -P scripts/blender_export.py -- EPISODE --render --guides` (رندر آغاز و پایان، ویدیوی پیش‌نمایش و عمق، اندازهٔ نما و حرکت دوربین هر نما)
 3. جدول وضعیت از Blender: `python -B scripts/previs_gate.py EPISODE draft`، سپس پر کردن کنش و مسیر و ذخیره با نام `shot_states.csv`. جایگاه دستی نوشته نمی‌شود.
 4. `python -B scripts/previs_gate.py EPISODE all` باید PASS شود (صحنه، دوربین، وضعیت، حرکت، رندر و استوری‌برد، انیماتیک).
 5. پس از «بله»ی مالک، شناسهٔ `previs_gate.py EPISODE inspect` در `05_previs/previs_approval.json` ثبت می‌شود. عامل به‌جای مالک تأیید نمی‌نویسد.

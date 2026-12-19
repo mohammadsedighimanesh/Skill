@@ -7,7 +7,8 @@
 
 Reads the *.export.json files written by blender_export.py. Exit 0 PASS, 1 FAIL, 2 bad input.
 It cannot see whether a picture is good; it proves that every shot of the master list has a 3D scene, a camera,
-start and end positions read from Blender, a motion plan that agrees with them, and layout renders.
+start and end positions read from Blender, a motion plan that agrees with them, layout renders, and the two
+model-neutral guide videos (preview and depth) with a named shot size and camera move.
 """
 import csv, hashlib, json, re, subprocess, sys, os
 from pathlib import Path
@@ -195,6 +196,16 @@ def c_motion(root):
     return probs
 
 
+def frames_of(f):
+    import shutil
+    if not shutil.which("ffprobe"):
+        return None
+    q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames",
+                        "-of", "csv=p=0", str(f)], capture_output=True, text=True)
+    t = q.stdout.strip().split(",")[0]
+    return int(t) if t.isdigit() else -1
+
+
 def c_renders(root):
     probs = []
     m, ex, idx = by_shot(root, probs)
@@ -211,6 +222,18 @@ def c_renders(root):
             w, h = png_size(f)
             if w < 480 or abs(w * d["resolution"][1] - h * d["resolution"][0]) > max(w, h):
                 probs.append(f"{n} {moment}: render {w}x{h} is too small or not the film's aspect ratio {d['resolution']}")
+        length = s["frame_end"] - s["frame_start"] + 1
+        for kind in ("preview", "depth"):
+            g = s.get("guides", {}).get(kind)
+            f = root / g["file"] if g else None
+            if not g or not f.is_file():
+                probs.append(f"{n}: no Blender {kind} guide video (run blender_export.py --render --guides)")
+            elif sha(f) != g["sha256"]:
+                probs.append(f"{n}: {kind} guide changed after the export")
+            elif frames_of(f) not in (None, length):
+                probs.append(f"{n}: {kind} guide has {frames_of(f)} frames, the shot has {length}")
+        if not s.get("subject") or not all(s.get("shot_size", ["", ""])):
+            probs.append(f"{n}: no character or object is in frame at the start or the end, so the shot size is unknown")
         if not (board.is_dir() and any(x.name.startswith(n) and x.stat().st_size for x in board.iterdir())):
             probs.append(f"{n}: no storyboard frame 05_previs/board/{n}_*.png")
     return probs
