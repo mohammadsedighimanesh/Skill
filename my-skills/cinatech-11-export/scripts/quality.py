@@ -30,6 +30,7 @@ X264 = ["-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", 
 YT_VMAF_MIN = 97.0
 PHONE_VMAF_MIN = 93.0
 IG_MAX_MB, TEASER_MAX_MB = 48.0, 9.5   # teaser: owner rule, under 10 MB
+IG_SHORT_MAX_MB = 19.5                 # owner rule 2026-12-19: a film of 3 minutes or less, and every part, under 20 MB
 IG_AUDIO_K, TEASER_AUDIO_K = 96, 128
 MUX = 0.97                     # container overhead allowance when turning MB into a bitrate
 NUL = "NUL" if sys.platform == "win32" else "/dev/null"

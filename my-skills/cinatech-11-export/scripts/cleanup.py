@@ -1,4 +1,4 @@
-r"""Keep only the approved versions inside the episode folder; delete the rest (owner rule, 2026-12-15).
+r"""Remove proven obsolete versions from the episode folder; originals, finals and unknown files stay.
 Everything of an episode lives in its own folder; nothing is backed up elsewhere.
 
   python cleanup.py move  <episode folder> moves.json   # put files of an old film into the standard folders
@@ -37,8 +37,10 @@ def protected(root):
     if plans:
         pl = json.loads(plans[-1].read_text(encoding="utf-8"))["plan"]
         out = Path(pl["out_dir"])
-        for k in C.OUTPUTS:
-            f = out / pl["names"][k]
+        pj = plans[-1].parent / "parts.json"
+        extra = [x for p_ in json.loads(pj.read_text(encoding="utf-8"))["parts"] for x in (p_["file"], p_["cover"])] if pj.exists() else []
+        for k in [*C.OUTPUTS, *extra]:
+            f = out / (pl["names"][k] if k in pl["names"] else k)
             if f.exists() and root in f.resolve().parents:
                 keep.add(rel(root, f.resolve()))
     return keep

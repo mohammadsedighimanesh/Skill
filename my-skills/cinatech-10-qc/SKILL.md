@@ -5,6 +5,10 @@ description: "سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت.
 
 # کنترل کیفیت — cinatech-10-qc
 
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. Keep technical names, file names and statuses in English.
 
 Purpose: decide, with evidence, whether one specific candidate master file (identified by its sha256) may become `master_approved`, and close the rights file. This hub only looks, measures and reports. Every correction goes back to the hub that owns the failed item.

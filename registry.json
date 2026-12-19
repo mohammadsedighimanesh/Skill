@@ -199,13 +199,14 @@
     {
      "title": "صحنهٔ قفل‌شده و پریویز سه‌بعدی Blender",
      "skills": [
+      "shot-reconstruction",
       "locked-set-studio",
       "locked-set-plan",
       "blender-matched-previz",
       "blender-higgsfield-film"
      ],
      "output": "BIBLE/objects.md, BLENDER/, 03_بلندر_حرکت_همقاب.mp4",
-     "note": "locked-set-studio = برنامه ← کی‌فریم ← کلیپ؛ blender-higgsfield-film = روش کامل شات‌به‌شات با Higgsfield."
+     "note": "shot-reconstruction برای بازسازی شات از عکس و پلان نور. locked-set-studio = برنامه ← کی‌فریم ← کلیپ؛ blender-higgsfield-film = روش کامل شات‌به‌شات با Higgsfield."
     },
     {
      "title": "تیتراژ، تیزر و موشن",
@@ -6549,6 +6550,11 @@
    "domain": "music",
    "fa": "نوآروند، انتخاب بخش‌ها: مقایسهٔ چند نسخهٔ آهنگ، فرم شنیداری A/B و ساخت نسخهٔ ترکیبی روی ضرب",
    "source": "my-skills"
+  },
+  "shot-reconstruction": {
+   "domain": "film",
+   "fa": "بازسازی یک قاب مرجع در Blender با برآورد دوربین، نور و کنترل راکورد",
+   "source": "my-skills"
   }
  },
  "system": [
@@ -11025,5 +11031,11 @@
   "seo-audit",
   "small-business",
   "social-media-skills"
+ ],
+ "codex_links": [
+  "cinatech-",
+  "novarvand-",
+  "filmguard",
+  "shot-reconstruction"
  ]
 }

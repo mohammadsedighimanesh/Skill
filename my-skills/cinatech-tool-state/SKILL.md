@@ -5,6 +5,10 @@ description: "سیناتک، ابزار کمکی: ثبت وضعیت پروژه. 
 
 # ثبت وضعیت سیناتک — cinatech-tool-state
 
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. File names, statuses and commands stay in English.
 
 This skill does not make film. It answers three questions for every other CinaTech hub: what is true now, who may write, and how a change is recorded so that Claude and Codex never overwrite each other. The tool only reads, validates, derives summaries and replaces files atomically. It decides nothing.

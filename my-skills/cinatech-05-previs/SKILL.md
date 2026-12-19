@@ -5,6 +5,16 @@ description: "سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و
 
 # پیش‌نمایش — cinatech-05-previs
 
+برای ریگ شخصیت، انتقال حرکت، Kimodo یا راهنمای متحرک Blender، [روال ریگ و آزمون حرکت](../shot-reconstruction/references/kimodo-rig.md) را اجرا کن. وضعیت پل، موتور، متن‌خوان، کنترل اسکلت و رندر را جدا ثبت کن. آزمون فنی مجوز تولید قسمت نیست.
+
+
+در بازسازی یا ادامهٔ پروژه با Blender، [راهنمای ۹ ابزار](../shot-reconstruction/references/blender-nine.md) را بخوان و در مرحلهٔ ۵ با blender_addons_probe.py وضعیت ابزارها و شواهد واقعی هر نما را ثبت کن. نبود ابزار نامرتبط مانع کار نیست.
+
+
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. Keep skill names, file names, IDs and statuses in English.
 
 This hub says "where everyone stands in this shot and where the camera is". It owns scene geometry, cameras and their matrices, layout renders, storyboard drafts, the animatic and the motion reference video. It spends nothing: its purpose is to find problems before a frame or a clip is paid for.
@@ -33,17 +43,17 @@ Add ✓ after the previous stage only if state records its acceptance. The numbe
   - `layout`: locked shot list and output of `cinatech-02-route` entry `feasibility`. Missing: `cinatech-01-development` or `cinatech-02-route`.
   - `board`: assets at least in draft (stand-ins are allowed) from `cinatech-03-assets`; locked or guide voice takes from `cinatech-04-voice` unless the film is silent. Missing: open that hub; do not invent a look or a line reading.
   - `match`: a start frame with PASS at Gate C from `cinatech-06-image`. Missing or not PASS: stop; do not match a camera to an unapproved frame.
-- Blender tool check: Blender is used through the Blender MCP if it is connected. Its connection is UNVERIFIED until you have tried it in this session with a read-only call. If it fails, report BLOCKED for `layout` / `match` and say so; do not claim a layout exists.
+- Blender tool check: the export and the renders run with Blender in the background (`blender -b`, no MCP needed). For building the scene, Blender is used through the Blender MCP if it is connected. Its connection is UNVERIFIED until you have tried it in this session with a read-only call. If it fails, report BLOCKED for `layout` / `match` and say so; do not claim a layout exists.
 
 ## Entries
 
 | Entry | When | Conditional? | Result |
 |---|---|---|---|
-| `layout` | after `route:feasibility`, in parallel with assets and voice; for a locked set BEFORE any plate | yes | `.blend`, layout renders, `matrix_world` and `lens` of every camera |
+| `layout` | after `route:feasibility`, in parallel with assets and voice; for a locked set BEFORE any plate | never N/A: every location and every shot | `.blend`, layout renders, `matrix_world` and `lens` of every camera |
 | `board` | after assets and voice | never N/A | board frame per shot, `animatic_vNN.mp4`, owner's creative approval |
 | `match` | per clip, after the start frame is PASS | yes | motion reference video for that clip |
 
-Decide per scene whether Blender pays off. It does for: a fixed set with more than a few clips; a move the model gets wrong without a guide; a crowded scene where positions matter. It does not for: a simple static shot; a face close-up; an exterior whose geometry costs more than two extra takes.
+Blender is mandatory for every shot of the episode: a simple static shot, a face close-up and an exterior too. Each location has one `.blend`; each shot has its own camera and a timeline marker with the shot ID; every character and movable prop stands on a named mark. Detail may be low (proxy geometry), coverage may not: `previs_gate.py` fails for any shot of the locked shot list that has no scene, camera, start and end positions and layout renders. Follow `../cinatech-tool-state/references/preproduction-law.md` step by step.
 
 ## Steps
 
@@ -52,8 +62,9 @@ Decide per scene whether Blender pays off. It does for: a fixed set with more th
 | L1 | Locked room: room, one fixed camera per framing, object book | `locked-set-plan` | entry `layout`, fixed location with locked cameras | `05_previs/layout/*.blend`, camera table, object book |
 | L2 | Other scene: simple proxy-geometry layout | internal method A; or `blender-higgsfield-film` (its stage 2 only) | entry `layout`, complex scene that is not a locked room | `.blend`, layout renders, `matrix_world` and `lens` per camera |
 | B1 | Storyboard frame for every shot | `short-drama-storyboard` + `camera-framing` | entry `board` | `05_previs/board/SC01-SH003_draft.png` |
+| B1b | State of everything, shot by shot: for each shot start and end, every character and object with its costume state, mark (named Blender mark or x,y), pose and what it holds; a `path` for every move inside a shot; a planned bridge shot wherever a character would otherwise jump to a new place. Check with `python ~/.claude/skills/cinatech-06-image/scripts/check_continuity.py states 05_previs/shot_states.csv` until PASS | part 2 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | entry `board`, always | `05_previs/shot_states.csv`, `05_previs/color_boxes.csv` (filled when frames exist), Word summary for the owner |
 | B2 | Animatic | internal method B | board frames exist | `05_previs/animatic_vNN.mp4` |
-| B3 | Creative approval of the animatic | — (owner) | B2 done | approval recorded against the file hash |
+| B3 | Creative approval of the animatic and of the shot-state table (who is where, in what, holding what, in every shot) | — (owner) | B1b PASS and B2 done | approval recorded against both file hashes |
 | M1 | Camera built from the final start frame; motion reference video | `blender-matched-previz` | entry `match`, complex camera or body move | `05_previs/match/SC01-SH003-C01_previz.mp4` |
 
 ### Internal method A — simple proxy-geometry layout (Blender)
@@ -103,6 +114,7 @@ Anything already in `state/project_state.json` or the shot list: frame rate, asp
 
 - `05_previs/board/SC01-SH003_draft.png`
 - `05_previs/animatic_vNN.mp4`
+- `05_previs/shot_states.csv` (approved) and `05_previs/color_boxes.csv`
 - `05_previs/layout/*.blend` (plus layout renders and the camera table)
 - `05_previs/match/SC01-SH003-C01_previz.mp4`
 
@@ -115,13 +127,14 @@ Through the coordinator, using `state_check.py write` — never by editing `stat
 - path and hash of each `.blend`, layout render, board frame, animatic version and previz video;
 - per camera: shot or framing ID, `matrix_world`, `lens`;
 - the owner's creative approval bound to the animatic hash;
-- N/A decisions for `layout` and `match` with the reason;
+- N/A decisions for `match` with the reason (`layout` is never N/A);
 - whether the Blender MCP connection was actually verified in this session.
 
 ## Acceptance
 
 - `layout` (locked set): matrix and lens are identical for all keys of one framing; one fixed camera per framing. Reviewed by the coordinator.
 - `board`: every shot has a frame; animatic timing equals the shot list, frame for frame.
+- `board`: `shot_states.csv` passes `check_continuity.py states` (no jump between shots, no teleport, no silent change, no appearing or vanishing, every costume change planned), its marks agree with the Blender layout, and the owner approved it. Without this, `cinatech-06-image` orders no frame.
 - `match`: overlay of the first frame on the start frame; one mid-move contact point; the end of the move. If the generated frame has the wrong screen direction, do not match the camera to it — the frame is rejected and goes back to `cinatech-06-image`.
 - The reviewer is not the maker of the file under review.
 - The creative approval of the animatic does not replace FilmGuard Gate B, which is still run before the production of each clip.
@@ -146,7 +159,7 @@ One decision never implies another. An approved animatic is not permission to ge
 
 ## N/A cases
 
-`layout` and `match` are N/A for a simple shot; record the reason per scene or clip. `board` is never N/A.
+`match` is N/A for a simple shot; record the reason per clip. `layout` and `board` are never N/A.
 
 ## Next hub
 
@@ -157,3 +170,20 @@ After `board`: `cinatech-02-route`, entry `pilot` (optional) or `final`. After `
 - No credits. Blender is free but slow; a board from layout renders or simple drawings is cheaper than a bought board.
 - Read one scene's shots at a time; do not load every `shot.json`. Inspect a Blender scene progressively, not by dumping it.
 - Owner reports are Word only, in `گزارش‌ها`; `.blend`, CSV and MP4 files are working files.
+
+## اول تمام تصاویر حرکت قسمت، سپس ویدیو
+برای هر قسمت، راهنمای ../shot-reconstruction/references/motion.md را پیش از کار بخوان و بخش متناظر با مرحله را اجرا کن. این قاعده در تعارض با استثنای پایلوت یا سفارش صرفاً ابتدا و انتها برای همان قسمت اولویت دارد. شیت‌های کاراکتر و دکور، وضعیت تمام وسایل، مسیر و زمان کنش‌ها، عکس‌های میانی گویای هر حرکت و مرز کلیپ‌ها را برای کل قسمت کامل کن. تا بازبینی مستقل، تأیید صریح مالک روی برگهٔ تصویری Word کل قسمت، قفل قبلی و موفقیت ../shot-reconstruction/scripts/motion_gate.py هیچ کلیپ تولیدی نساز. در مرحلهٔ ویدیو تمام لحظه‌های مصوب و پیوستگی بین کلیپ‌ها را کنترل کن. VACE اختیاری است.
+
+## بافت اختیاری SAM 2 و Unlimited-SVG
+فقط برای نقش دوبعدی در صورت درخواست یا بهبود قابل‌بررسی، راهنمای [../shot-reconstruction/references/masked-svg.md](../shot-reconstruction/references/masked-svg.md) را اجرا کن. پیش‌فرض خاموش است و تأیید راکورد و قفل لازم است.
+
+## قانون: کتاب کارگردانی در Blender برای همهٔ نماها
+پیش از هر کار این مرحله [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md) را بخوان و گام ۵ آن را قدم‌به‌قدم اجرا کن. خلاصه:
+
+1. هر مکان یک `.blend` در `05_previs/layout/` با اندازهٔ واقعی؛ هر جایگاه یک Empty به نام `MARK.<نام>`؛ هر شخصیت و وسیلهٔ متحرک ویژگی `ct_entity`؛ هر نما یک دوربین و یک نشانگر خط زمان هم‌نام شناسهٔ نما.
+2. خروجی و رندر آغاز و پایان هر نما: `blender -b FILE.blend --python-exit-code 1 -P scripts/blender_export.py -- EPISODE --render --guides` (رندر آغاز و پایان، ویدیوی پیش‌نمایش و عمق، اندازهٔ نما و حرکت دوربین هر نما)
+3. جدول وضعیت از Blender: `python -B scripts/previs_gate.py EPISODE draft`، سپس پر کردن کنش و مسیر و ذخیره با نام `shot_states.csv`. جایگاه دستی نوشته نمی‌شود.
+4. `python -B scripts/previs_gate.py EPISODE all` باید PASS شود (صحنه، دوربین، وضعیت، حرکت، رندر و استوری‌برد، انیماتیک).
+5. پس از «بله»ی مالک، شناسهٔ `previs_gate.py EPISODE inspect` در `05_previs/previs_approval.json` ثبت می‌شود. عامل به‌جای مالک تأیید نمی‌نویسد.
+
+تیک‌های 05.01 تا 05.07 دفتر قسمت همین بررسی‌ها را در هر بار خواندن دوباره اجرا می‌کنند. هر جا این بخش با متن قدیمی‌تر همین فایل ناسازگار بود، این بخش ملاک است.

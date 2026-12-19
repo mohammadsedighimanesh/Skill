@@ -87,7 +87,10 @@ def all_watermarked(final, full, web, insta, wm_start=START, wm_end=None):
     skip = (wm_start, wm_end or info["duration"])
     yt = Q.pick_crf(final, skip=skip)
     print(f"site/YouTube: CRF {yt['crf']} (VMAF {yt['vmaf']})", flush=True)
-    ig = Q.pick_bitrate(final, 1280, 720, Q.IG_MAX_MB, Q.IG_AUDIO_K, skip=skip)
+    # A film that fits one Reel (3 minutes or less) is aimed under 20 MB; a longer one keeps the 48 MB limit
+    # and is also cut into parts by parts.py.
+    ig_max = Q.IG_SHORT_MAX_MB if info["duration"] <= 180 else Q.IG_MAX_MB
+    ig = Q.pick_bitrate(final, 1280, 720, ig_max, Q.IG_AUDIO_K, skip=skip)
     print(f"Instagram: {ig['kbps']} kb/s, about {ig['expected_mb']} MB (phone VMAF {ig['phone_vmaf']})", flush=True)
     render(final, full, height, {"crf": FULL_CRF}, ["-c:a", "copy"], wm_start, wm_end)
     render(final, web, height, {"crf": yt["crf"]}, ["-c:a", "copy"], wm_start, wm_end)

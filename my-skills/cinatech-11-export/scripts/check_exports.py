@@ -109,7 +109,36 @@ def main():
     for key in ("info_instagram", "info_youtube", "info_site"):
         if not (out / n[key]).exists():
             fails.append(f"missing {n[key]}")
-    allowed = {n[k] for k in C.OUTPUTS} | {n["qa_dir"]}
+    # Instagram parts of a film longer than 3 minutes (parts.py)
+    pjs = qa / "parts.json"
+    part_names = set()
+    if "final" in res and res["final"]["sec"] > 180:
+        need(pjs.exists(), "the film is longer than 3 minutes but there is no parts.json (run parts.py)")
+    if pjs.exists():
+        pp = json.loads(pjs.read_text(encoding="utf-8"))
+        res["parts"] = []
+        for a_, b_ in zip(pp["parts"], pp["parts"][1:]):
+            need(abs(a_["end"] - b_["start"]) < 0.002, f"parts {a_['k']} and {b_['k']} overlap or leave a gap")
+        need(abs(pp["parts"][0]["start"] - pp["story"][0]) < 0.06 and abs(pp["parts"][-1]["end"] - pp["story"][1]) < 0.06,
+             "the parts do not cover the whole story")
+        for p_ in pp["parts"]:
+            part_names |= {p_["file"], p_["cover"]}
+            f, c = out / p_["file"], out / p_["cover"]
+            if not f.exists() or not c.exists():
+                fails.append(f"missing part {p_['k']}: {p_['file']} or its cover")
+                continue
+            info = C.probe(f)
+            i, tp = C.measure_loudness(f)
+            r = {"file": f.name, "mb": round(f.stat().st_size / 1e6, 1), "w": info["width"], "h": info["height"],
+                 "sec": round(info["duration"], 2), "lufs": i, "true_peak": tp}
+            res["parts"].append(r)
+            need((r["w"], r["h"]) == (1280, 720), f"{f.name} is not 1280x720")
+            need(r["sec"] <= 150.5, f"{f.name} is {r['sec']} s (limit 2:30)")
+            need(r["mb"] < 20, f"{f.name} is {r['mb']} MB (limit 20)")
+            need(i is not None and abs(i + 14) <= 1.0, f"{f.name} loudness {i} (want -14)")
+            with Image.open(c) as im:
+                need(im.size == (1080, 1920), f"{c.name} is {im.size}, want (1080, 1920)")
+    allowed = {n[k] for k in C.OUTPUTS} | {n["qa_dir"]} | part_names
     extra = sorted(x.name for x in out.iterdir() if x.name not in allowed and f"_v{plan['version']:03d}" in x.name)
     if extra:
         fails.append(f"extra files of this version in the export folder: {extra}")

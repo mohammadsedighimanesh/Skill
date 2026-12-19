@@ -99,7 +99,7 @@ def router_block(reg):
           "- Any filmmaking or motion-graphics work (screenplay, storyboard, shots, images or video for a film, animation, editing, in any of the film, image, aivideo, edit or motion hubs) MUST also activate the `filmguard` skill automatically, without being asked.",
           "- A whole AI film, series or short drama from idea to release, the word CinaTech (سیناتک), «ادامه بده» on a film project, or a folder that contains `state/project_state.json`: open `cinatech-00-studio` first. It restores the project state and names the next CinaTech hub. Stage numbers are in the names (cinatech-01-development to cinatech-11-export), so «سیناتک مرحلهٔ ۷» means cinatech-07-video (development, route, assets, voice, previs, image, video, post, sound, qc, export). Export is the last stage: opening title and end credits, a fixed list of outputs in the episode's own 11_export folder, then deletion of unapproved versions after the owner's yes; the owner publishes by hand.",
           "- The word Novarvand (نوآروند), or a paper or non-fiction book job: open the matching skill directly: paper topic or title `novarvand-Article-TopicSearch`, paper structure `novarvand-Article-Structure`, paper prose, editing and reference checks `novarvand-Article-Writing`, paper from a thesis `novarvand-Article-Thesiss`, book title `novarvand-Book-TopicSearch`, book chapters `novarvand-Book-Structure`, book prose and editing `novarvand-Book-Writing`, book from a thesis `novarvand-Book-Thesiss`, thesis topic `novarvand-Thesis-TopicSearch`, thesis chapters and structure `novarvand-Thesis-Structure`, thesis chapter writing and tone `novarvand-Thesis-Writing`.",
-          "- Other Novarvand lines, opened directly when the owner says نوآروند (or نوآور) with the topic: motion graphics from a topic to a finished video with voice-over `novarvand-Motion-00-Studio` (stages 01-Story, 02-Storyboard, 03-Voice, 04-Build); UI/UX and visual style `novarvand-Frontend-Design`, web code and PWA `novarvand-Frontend-Build`; server, API and database `novarvand-Backend-Build`, security and release check `novarvand-Backend-Check`; web code to Android and iPhone `novarvand-App-Capacitor`, Python, Flutter, React Native or desktop apps `novarvand-App-Native`, stores `novarvand-App-Release`; finance `novarvand-Finance-Analysis`, risk `novarvand-Finance-Risk`; marketing plan `novarvand-Marketing-Plan`, campaigns, SEO and growth `novarvand-Marketing-Growth`. A folder with `motion/state.json` is a Novarvand motion project: continue it with `novarvand-Motion-00-Studio`.",
+          "- Other Novarvand lines, opened directly when the owner says نوآروند (or نوآور) with the topic: motion graphics from a topic to a finished video with voice-over `novarvand-Motion-00-Studio` (stages 01-Story, 02-Storyboard, 03-Voice, 04-Build); UI/UX and visual style `novarvand-Frontend-Design`, web code and PWA `novarvand-Frontend-Build`; server, API and database `novarvand-Backend-Build`, security and release check `novarvand-Backend-Check`; web code to Android and iPhone `novarvand-App-Capacitor`, Python, Flutter, React Native or desktop apps `novarvand-App-Native`, stores `novarvand-App-Release`; finance `novarvand-Finance-Analysis`, risk `novarvand-Finance-Risk`; marketing plan `novarvand-Marketing-Plan`, campaigns, SEO and growth `novarvand-Marketing-Growth`; choosing the best sections of several takes of one song (A/B listening form) and splicing them on the beat `novarvand-clipSelection`. A folder with `motion/state.json` is a Novarvand motion project: continue it with `novarvand-Motion-00-Studio`.",
           f"- Specialist skills are hidden to save context. To use one that is not listed, read `{sd}\\<name>\\SKILL.md` and follow it; never say it is not installed before checking that folder.",
           "- Business plugins are kept off to save context (" + ", ".join(reg.get("off_plugins", [])) + "). When a task needs one, do not ask the owner to name it: find its SKILL.md under the Claude app data folder `rpm\\...\\plugin_*\\skills` (match the name in `.claude-plugin\\plugin.json`), read it and follow it. If its connectors or tools are needed, ask the owner, then turn that one plugin on (`<name>@synced` in `enabledPlugins`); it applies from a new chat.",
           "- Project continuity: in a project folder read `STATUS.md` first and rewrite it after every meaningful step; when the owner changes account, chat or computer, or a usage limit is near, use the `account-handoff` skill.",
@@ -154,6 +154,32 @@ def write_visibility(reg):
     return len(over)
 
 
+def link_codex(reg):
+    """Codex finds skills only in its own folder. With both targets the owner's own skills (registry:
+    codex_links) are linked there (junction on Windows, symlink elsewhere), so $name works in Codex and
+    there is one copy only. An existing real folder is never touched."""
+    if set(C.targets()) != {"claude", "codex"}:
+        return 0
+    import subprocess
+    sd, cd = C.skills_dir(), os.path.join(C.CODEX_DIR, "skills")
+    os.makedirs(cd, exist_ok=True)
+    n = 0
+    for name in sorted(os.listdir(C.MY_SKILLS)):
+        src, dst = os.path.join(sd, name), os.path.join(cd, name)
+        if not name.startswith(tuple(reg.get("codex_links", []))) or not os.path.isfile(os.path.join(src, "SKILL.md")):
+            continue
+        if not os.path.lexists(dst):
+            if os.name == "nt":
+                subprocess.run(["cmd", "/c", "mklink", "/J", dst, src], capture_output=True)
+            else:
+                os.symlink(src, dst, target_is_directory=True)
+        if os.path.isfile(os.path.join(dst, "SKILL.md")):
+            n += 1
+        else:
+            print("PROBLEM: not linked for Codex:", name)
+    return n
+
+
 def main():
     reg = load()
     problems = validate(reg)
@@ -179,6 +205,7 @@ def main():
     for f in C.routing_files():
         put_block(f, block)
     n = write_visibility(reg)
+    print(f"codex: {link_codex(reg)} own skills linked")
     print(f"targets {C.targets()}: built {len(reg['domains'])} hubs, {len(reg['skills'])} registered skills, {n} hidden until needed")
 
 

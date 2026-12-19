@@ -5,6 +5,13 @@ description: "سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو. Cin
 
 # ویدیو: تولید، بازبینی و انتخاب برداشت — cinatech-07-video
 
+برای ریگ شخصیت، انتقال حرکت، Kimodo یا راهنمای متحرک Blender، [روال ریگ و آزمون حرکت](../shot-reconstruction/references/kimodo-rig.md) را اجرا کن. وضعیت پل، موتور، متن‌خوان، کنترل اسکلت و رندر را جدا ثبت کن. آزمون فنی مجوز تولید قسمت نیست.
+
+
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. Keep technical names, file names and statuses in English.
 
 Purpose: for one clip at a time, produce takes, review them with evidence, let the owner choose one take, and hand the real last used frame of that take to the next clip. This is the most expensive hub: every request is planned, estimated and permitted before it is sent.
@@ -13,7 +20,7 @@ Purpose: for one clip at a time, produce takes, review them with evidence, let t
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو** | قبلی: ۶ قاب‌های هر کلیپ | بعدی: ۸ تدوین، رنگ و مستر
+> **سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو** | قبلی: ۶ قاب‌های همهٔ نماها و قفل تصویری | بعدی: ۸ تدوین، رنگ و مستر
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -45,15 +52,16 @@ One clip per pass. Never open more than two skills in one step.
 
 | # | Step | Skill to open | Condition | Output |
 |---|---|---|---|---|
+| 0 | Episode image lock exists and this clip's frames carry its hashes | part 6 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | always (except a pilot permit) | otherwise BLOCKED: back to `cinatech-06-image` |
 | 1 | Gate B for this clip | `filmguard` (internal method 1) | always | Gate B record in `events.jsonl` |
 | 2 | Write the video prompt | `higgsfield-video-prompting` | Higgsfield branch | `prompt.txt` beside the clip |
 | 2 | Write the video prompt | `locked-set-vivix` | Vivix in a locked room | `prompt.txt` |
 | 2 | Write the video prompt | `model-adaptation` | any other model | `prompt.txt` |
 | 3 | Paid-request procedure | `~/.claude/skills/cinatech-tool-state/references/paid-requests.md` (internal method 2) | every request that spends or leaves the machine | one row in `requests.csv`, one `attempt` |
-| 4 | Technical review of the take | `video-qa` | every take that arrived | QA report, `technical` result |
+| 4 | Technical review of the take, plus identity spec and costume colours on start, middle, end and every frame with a large hand or face (`check_continuity.py colors` on extracted frames) | `video-qa` | every take that arrived | QA report, `technical` result |
 | 5 | Join with the neighbours | `continuity-check` | clip has a neighbour (previous clip, or a cut already planned) | join result per boundary |
 | 6 | Owner's artistic choice | internal method 3 | at least one take is PASS | `selected_take`, `selection` |
-| 7 | Extract the real last used frame | internal method 4 | a take is selected | PNG + sha256, `last_used_frame` |
+| 7 | Extract the real last used frame and compare it with the locked start frame of the next clip (identity, colour ΔE, mark, pose, holding) | internal method 4 | a take is selected | PNG + sha256, `last_used_frame`, match result |
 
 ### Internal method 1: Gate B
 
@@ -86,7 +94,8 @@ One clip per pass. Never open more than two skills in one step.
 3. Decide the frame index: the last frame of the take that the clip plan uses (the final frame unless the plan trims the tail). Indexes start at 0.
 4. Extract that single frame to PNG beside the take, named with the frame number, e.g. `T02_f119.png`. Template, to be confirmed at first run: `ffmpeg -i T02.mp4 -vf "select=eq(n\,119)" -frames:v 1 T02_f119.png`.
 5. Open the PNG and look at it: it must be the intended frame, not a black, duplicated or blended frame.
-6. Hash it with `state_check.py hash` and report `take_id`, `frame`, `path`, `sha256` to the coordinator. This PNG is the start frame of the next continuous clip, with source `last_frame_of:<take_id>`.
+6. Hash it with `state_check.py hash` and report `take_id`, `frame`, `path`, `sha256` to the coordinator.
+7. Under the episode image lock the next continuous clip already has a locked start frame. Compare this PNG with it: identity spec, colours with `check_continuity.py colors`, mark, pose and what is held. Match: the owner chooses which of the two starts the next clip. No match: the take is rejected, or the owner decides; the locked frame is never replaced by the drifted one. Only for a pilot or a project made before the lock is this PNG itself the next start frame, with source `last_frame_of:<take_id>`.
 
 ## Conditional skills
 
@@ -139,6 +148,8 @@ FilmGuard Gate C for the clip:
 
 - The video was actually watched: first, middle and last frame, the motion in playback, and the audio if the take has any. Without watching, the status is UNVERIFIED.
 - Identity, costume, props and set match the inputs; no object appears or disappears.
+- No drift inside the take: finger count, eyes, nose, body size and every costume colour (within `palette.csv` tolerance) hold on start, middle, end and every close frame. Colour or costume drift is FAIL.
+- The character moves only along the path of its `shot_states.csv` row and ends on the planned mark and pose; no jump.
 - Measured frame count, fps and size are recorded; a difference from the timeline fps is recorded, not hidden (it is resolved in `cinatech-08-post` entry `finish`).
 - Each boundary with a neighbour has a `continuity-check` result.
 - The reviewer of a take is not the agent that produced it.
@@ -167,3 +178,13 @@ A shot that the route plan fills with a still image, a title card or existing fo
 ## Cost and context
 
 Most expensive hub. A low-resolution draft is allowed only if the model has a "finalise" path from that draft. Keep one clip in context at a time; read only the skill of the current step.
+
+## اول تمام تصاویر حرکت قسمت، سپس ویدیو
+برای هر قسمت، راهنمای ../shot-reconstruction/references/motion.md را پیش از کار بخوان و بخش متناظر با مرحله را اجرا کن. این قاعده در تعارض با استثنای پایلوت یا سفارش صرفاً ابتدا و انتها برای همان قسمت اولویت دارد. شیت‌های کاراکتر و دکور، وضعیت تمام وسایل، مسیر و زمان کنش‌ها، عکس‌های میانی گویای هر حرکت و مرز کلیپ‌ها را برای کل قسمت کامل کن. تا بازبینی مستقل، تأیید صریح مالک روی برگهٔ تصویری Word کل قسمت، قفل قبلی و موفقیت ../shot-reconstruction/scripts/motion_gate.py هیچ کلیپ تولیدی نساز. در مرحلهٔ ویدیو تمام لحظه‌های مصوب و پیوستگی بین کلیپ‌ها را کنترل کن. VACE اختیاری است.
+
+## قانون: دروازهٔ ویدیو
+هیچ فرمان ساخت ویدیو برای قسمت مستقیم اجرا نمی‌شود. با هر مدلی (Vivix، H3، VACE، Higgsfield و بقیه) فقط از این راه:
+
+    python -B scripts/gated_run.py EPISODE -- <فرمان ساخت ویدیو>
+
+برای H3 می‌توان به‌جای آن `-Episode EPISODE` را به `h3_video.ps1` داد، فقط اگر نسخهٔ آن رایانه این گزینه را دارد؛ اگر ندارد، همان فرمان H3 را از راه `gated_run.py` اجرا کن. اگر تیک‌های ۰ تا ۶ کامل نباشند فرمان اصلاً شروع نمی‌شود. دور زدن دروازه، حتی برای آزمایش همان قسمت، ممنوع است. ترتیب کار به مدل وابسته نیست: ورودی هر نما را برای هر مدلی از `python -B scripts/model_kit.py EPISODE SHOT_ID` بردار (تصویرهای قفل‌شده، رندرها و ویدیوهای راهنمای Blender، دوربین، طول، وضعیت‌ها) و فقط آنچه مدل می‌پذیرد را بده. متن کامل: [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md).

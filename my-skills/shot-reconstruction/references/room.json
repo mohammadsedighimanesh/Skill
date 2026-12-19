@@ -1,0 +1,675 @@
+{
+  "title": "Room / blocking test",
+  "max_px": 800,
+  "samples": 4,
+  "camera": {
+    "position": [
+      0,
+      -4.25,
+      1.47
+    ],
+    "aim": [
+      0,
+      0,
+      1.01
+    ],
+    "focus_m": 4.25,
+    "lens_mm": 32,
+    "gate_mm": 36,
+    "fstop": 4,
+    "dof": false
+  },
+  "overview": [
+    5,
+    -7,
+    5
+  ],
+  "overview_width": 10,
+  "objects": [
+    {
+      "id": "Floor",
+      "kind": "box",
+      "position": [
+        0,
+        2,
+        -0.05
+      ],
+      "size": [
+        10,
+        12,
+        0.1
+      ],
+      "rgb": [
+        0.68,
+        0.43,
+        0.23
+      ],
+      "group": "Set",
+      "label": false
+    },
+    {
+      "id": "Wall",
+      "kind": "box",
+      "position": [
+        0,
+        3.6,
+        1.8
+      ],
+      "size": [
+        9,
+        0.1,
+        3.6
+      ],
+      "rgb": [
+        0.75,
+        0.6,
+        0.47
+      ],
+      "group": "Set",
+      "label": false
+    },
+    {
+      "id": "Window",
+      "kind": "box",
+      "position": [
+        0,
+        3.49,
+        1.8
+      ],
+      "size": [
+        2.35,
+        0.05,
+        1.55
+      ],
+      "rgb": [
+        0.68,
+        0.85,
+        1
+      ],
+      "group": "Set",
+      "label": false,
+      "emission": 2
+    },
+    {
+      "id": "Bed",
+      "kind": "box",
+      "position": [
+        -2,
+        1,
+        0.38
+      ],
+      "size": [
+        1.7,
+        2,
+        0.76
+      ],
+      "rgb": [
+        0.22,
+        0.45,
+        0.68
+      ],
+      "group": "Set",
+      "label": false
+    },
+    {
+      "id": "Shelf",
+      "kind": "box",
+      "position": [
+        2.4,
+        1,
+        0.42
+      ],
+      "size": [
+        1.25,
+        0.75,
+        0.84
+      ],
+      "rgb": [
+        0.68,
+        0.43,
+        0.23
+      ],
+      "group": "Set",
+      "label": false
+    },
+    {
+      "id": "Rug",
+      "kind": "cylinder",
+      "position": [
+        0,
+        0,
+        0.01
+      ],
+      "size": [
+        3.6,
+        2.4,
+        0.02
+      ],
+      "rgb": [
+        0.63,
+        0.36,
+        0.17
+      ],
+      "group": "Set",
+      "label": false
+    },
+    {
+      "id": "A",
+      "kind": "sphere",
+      "position": [
+        0.838,
+        0.03,
+        1.43
+      ],
+      "size": [
+        0.9,
+        0.75,
+        0.76
+      ],
+      "rgb": [
+        0.12,
+        0.045,
+        0.023
+      ],
+      "group": "Girl",
+      "label": true
+    },
+    {
+      "id": "Face",
+      "kind": "sphere",
+      "position": [
+        0.838,
+        -0.19,
+        1.4
+      ],
+      "size": [
+        0.66,
+        0.53,
+        0.59
+      ],
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "Body",
+      "kind": "sphere",
+      "position": [
+        0.838,
+        0.03,
+        0.91
+      ],
+      "size": [
+        0.49,
+        0.38,
+        0.69
+      ],
+      "rgb": [
+        0.88,
+        0.45,
+        0.05
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "leg-1",
+      "kind": "sphere",
+      "position": [
+        0.698,
+        0,
+        0.36
+      ],
+      "size": [
+        0.22,
+        0.24,
+        0.68
+      ],
+      "rgb": [
+        0.88,
+        0.45,
+        0.05
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "hand-1",
+      "kind": "sphere",
+      "position": [
+        0.598,
+        -0.26,
+        1
+      ],
+      "size": [
+        0.15,
+        0.14,
+        0.18
+      ],
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "eye-1",
+      "kind": "sphere",
+      "position": [
+        0.732,
+        -0.448,
+        1.42
+      ],
+      "size": [
+        0.041,
+        0.026,
+        0.055
+      ],
+      "rgb": [
+        0.02,
+        0.01,
+        0.005
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "arm-1",
+      "position": [
+        0.6579999999999999,
+        0,
+        1.13
+      ],
+      "end": [
+        0.598,
+        -0.26,
+        1
+      ],
+      "diameter": 0.135,
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Girl"
+    },
+    {
+      "id": "leg1",
+      "kind": "sphere",
+      "position": [
+        0.978,
+        0,
+        0.36
+      ],
+      "size": [
+        0.22,
+        0.24,
+        0.68
+      ],
+      "rgb": [
+        0.88,
+        0.45,
+        0.05
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "hand1",
+      "kind": "sphere",
+      "position": [
+        1.0779999999999998,
+        -0.26,
+        1
+      ],
+      "size": [
+        0.15,
+        0.14,
+        0.18
+      ],
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "eye1",
+      "kind": "sphere",
+      "position": [
+        0.944,
+        -0.448,
+        1.42
+      ],
+      "size": [
+        0.041,
+        0.026,
+        0.055
+      ],
+      "rgb": [
+        0.02,
+        0.01,
+        0.005
+      ],
+      "group": "Girl",
+      "label": false
+    },
+    {
+      "id": "arm1",
+      "position": [
+        1.018,
+        0,
+        1.13
+      ],
+      "end": [
+        1.0779999999999998,
+        -0.26,
+        1
+      ],
+      "diameter": 0.135,
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Girl"
+    },
+    {
+      "id": "B",
+      "kind": "sphere",
+      "position": [
+        -0.72,
+        -0.17,
+        0.2
+      ],
+      "size": [
+        0.36,
+        0.32,
+        0.36
+      ],
+      "rgb": [
+        0.72,
+        0.08,
+        0.025
+      ],
+      "group": "Creature",
+      "label": true
+    },
+    {
+      "id": "horn-1",
+      "kind": "sphere",
+      "position": [
+        -0.825,
+        -0.17,
+        0.37
+      ],
+      "size": [
+        0.055,
+        0.05,
+        0.1
+      ],
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Creature",
+      "label": false
+    },
+    {
+      "id": "horn1",
+      "kind": "sphere",
+      "position": [
+        -0.615,
+        -0.17,
+        0.37
+      ],
+      "size": [
+        0.055,
+        0.05,
+        0.1
+      ],
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Creature",
+      "label": false
+    },
+    {
+      "id": "T0",
+      "kind": "box",
+      "position": [
+        0.017,
+        -0.29,
+        0.106
+      ],
+      "size": [
+        0.51,
+        0.23,
+        0.174
+      ],
+      "rgb": [
+        0.22,
+        0.45,
+        0.68
+      ],
+      "group": "Blocks",
+      "label": false
+    },
+    {
+      "id": "T1",
+      "kind": "box",
+      "position": [
+        0.017,
+        -0.29,
+        0.27999999999999997
+      ],
+      "size": [
+        0.452,
+        0.23,
+        0.174
+      ],
+      "rgb": [
+        0.88,
+        0.45,
+        0.05
+      ],
+      "group": "Blocks",
+      "label": false
+    },
+    {
+      "id": "T2",
+      "kind": "box",
+      "position": [
+        0.017,
+        -0.29,
+        0.45399999999999996
+      ],
+      "size": [
+        0.394,
+        0.23,
+        0.174
+      ],
+      "rgb": [
+        0.72,
+        0.08,
+        0.025
+      ],
+      "group": "Blocks",
+      "label": false
+    },
+    {
+      "id": "T3",
+      "kind": "box",
+      "position": [
+        0.017,
+        -0.29,
+        0.628
+      ],
+      "size": [
+        0.33599999999999997,
+        0.23,
+        0.174
+      ],
+      "rgb": [
+        0.4,
+        0.58,
+        0.13
+      ],
+      "group": "Blocks",
+      "label": false
+    },
+    {
+      "id": "T4",
+      "kind": "box",
+      "position": [
+        0.017,
+        -0.29,
+        0.8019999999999999
+      ],
+      "size": [
+        0.278,
+        0.23,
+        0.174
+      ],
+      "rgb": [
+        0.88,
+        0.51,
+        0.28
+      ],
+      "group": "Blocks",
+      "label": false
+    },
+    {
+      "id": "T5",
+      "kind": "box",
+      "position": [
+        0.017,
+        -0.29,
+        0.9759999999999999
+      ],
+      "size": [
+        0.21999999999999997,
+        0.23,
+        0.174
+      ],
+      "rgb": [
+        0.22,
+        0.45,
+        0.68
+      ],
+      "group": "Blocks",
+      "label": true
+    },
+    {
+      "id": "Pink",
+      "kind": "box",
+      "position": [
+        0.4,
+        -0.64,
+        0.107
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "rgb": [
+        0.8,
+        0.27,
+        0.24
+      ],
+      "group": "Set",
+      "label": false
+    }
+  ],
+  "lights": [
+    {
+      "id": "Key",
+      "position": [
+        -2,
+        -2,
+        3.6
+      ],
+      "aim": [
+        0.85,
+        0,
+        1
+      ],
+      "rgb": [
+        1,
+        0.8,
+        0.64
+      ],
+      "energy": 420,
+      "type": "AREA",
+      "size": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "Sky",
+      "type": "AREA",
+      "position": [
+        0,
+        3.35,
+        2.2
+      ],
+      "aim": [
+        0,
+        0,
+        0.6
+      ],
+      "energy": 540,
+      "rgb": [
+        0.75,
+        0.9,
+        1
+      ],
+      "size": [
+        2,
+        1.6
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "Face",
+      "uv": [
+        0.684,
+        0.354
+      ]
+    },
+    {
+      "id": "B",
+      "uv": [
+        0.347,
+        0.815
+      ]
+    },
+    {
+      "id": "T5",
+      "uv": [
+        0.504,
+        0.53
+      ]
+    }
+  ],
+  "orbit_frames": 48,
+  "evidence": {
+    "observed": "Window behind tower; warm front fill, soft shadows; girl screen right.",
+    "assumed": "36 mm active width, camera height 1.47 m; chair, face and toy proportions estimated.",
+    "unknown": "Physical lens, fixtures, output power, hidden walls and original camera motion."
+  }
+}

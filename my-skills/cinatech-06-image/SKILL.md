@@ -1,19 +1,23 @@
 ---
 name: cinatech-06-image
-description: "سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های هر کلیپ. CinaTech hub (image). Makes the consumable frames of each clip - start, end, bridge - plus locked-set clean plates and promotional stills, through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open per clip after cinatech-02-route (final) or a pilot permit; followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
+description: "سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های همهٔ نماهای قسمت و قفل تصویری. CinaTech hub (image). Makes ALL consumable frames of the whole episode first - start, end, bridge for every shot, whatever video model animates it - plus locked-set clean plates and promotional stills, checks identity spec, colours (ΔE2000), objects, Blender match and the end/start pair of neighbouring shots, then gets one episode image lock from the owner before any video is made; through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open once per episode after cinatech-02-route (final) and the approved shot-state table of cinatech-05-previs (a pilot permit may still make up to 3 clips first); followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، قفل تصویری، پیوستگی نما به نما، پرش، رنگ لباس، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
 ---
 
 # تصویر — cinatech-06-image
 
+## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
+برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
+
+
 Answer the owner in Persian. Keep skill names, file names, IDs and statuses in English.
 
-This hub says "these are exactly the pixels that go to the video model". Per clip it orders, receives and reviews only the frames the chosen mode needs, and records each accepted frame with path, hash, version and source. It also makes the clean plates of a locked set and, on request of `cinatech-11-export`, promotional stills.
+This hub says "these are exactly the pixels that go to the video model". For the whole episode at once it orders, receives and reviews the frames every shot's mode needs, checks that each shot ends exactly where the next one starts, and records each accepted frame with path, hash, version and source. It ends with the episode image lock: after it, no costume, colour, finger, eye, body size, object or position changes silently. The full rule: `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md`. It also makes the clean plates of a locked set and, on request of `cinatech-11-export`, promotional stills.
 
 ## Stage line (always show first)
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های هر کلیپ** | قبلی: ۵ استوری‌برد و چیدمان Blender | بعدی: ۷ ساخت ویدیو
+> **سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های همهٔ نماها و قفل تصویری** | قبلی: ۵ استوری‌برد و چیدمان Blender | بعدی: ۷ ساخت ویدیو
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -34,12 +38,13 @@ Add ✓ after the previous stage only if state records its acceptance. The numbe
   - Locked assets with version and hash. Missing or STALE: go to `cinatech-03-assets`.
   - The board frame and its prompt from `cinatech-05-previs` entry `board`. Missing: go to `cinatech-05-previs`.
   - Locked set only: cameras (`matrix_world`, `lens`) from previs `layout`. Missing: no plate may be made.
-  - Continuous chain only: the selected take of the previous clip and its real last frame from `cinatech-07-video`. Missing: this clip is BLOCKED.
+  - The owner-approved `05_previs/shot_states.csv` that passes `check_continuity.py states`. Missing: go to `cinatech-05-previs` entry `board`; no frame is ordered without it.
+  - Every costume state used in the episode has a locked sheet, and `03_assets/palette.csv` exists. Missing: go to `cinatech-03-assets`.
 
 ## Rules of this hub
 
 1. Only needed inputs. Make only the frames the chosen mode requires. In a reference-driven or continuation mode an end frame is not mandatory; do not order it "just in case".
-2. Continuous chain. Inside one continuous move, the start frame of the next clip is the real last frame of the selected take of the previous clip, extracted by `cinatech-07-video` from the original take and identified by take ID, frame number and hash (source `last_frame_of:SC01-SH003-C01-T02`). Never an upscaled, retouched or regenerated copy. This holds until the next cut.
+2. Continuous chain. Inside one continuous move, the start frame of the next clip is also planned, made and locked here like every other frame (it equals the end frame of the previous clip). After video, `cinatech-07-video` compares the real last used frame of the selected take with this locked frame; the locked frame never drifts. The older practice of using the real last frame itself as the source (`last_frame_of:SC01-SH003-C01-T02`) is kept only for the pilot and for projects made before the episode image lock. Never an upscaled, retouched or regenerated copy. This holds until the next cut.
 3. Upscale. Upscaling an image is allowed only before its approval, and the upscaled frame is reviewed again from zero as a new version. The frame sent to the video model is the approved file itself, byte for byte (same hash).
 4. Review does not transfer. A PASS on an image says nothing about the video made from it. Gate C is run again on the clip in `cinatech-07-video`; never copy an image verdict into a take.
 5. Board prompt is the base. Only technical changes are made to it, and each change is versioned.
@@ -48,19 +53,21 @@ Add ✓ after the previous stage only if state records its acceptance. The numbe
 
 | # | Step | Skill to open | Condition | Output |
 |---|---|---|---|---|
-| 1 | Order list from the shot plan: which frames this clip's mode needs, with source | internal method A | always | rows in `images_manifest.csv` |
-| 2 | Prompt per frame, from the board prompt | `cinematic-image-prompting` | frame source is `generated` | English prompt in the manifest, versioned |
+| 1 | Order list for EVERY shot of the episode from the shot plan and `shot_states.csv`: which frames each shot's mode needs, with source; the end of shot N and the start of shot N+1 as a pair | internal method A + part 3 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | always | rows in `images_manifest.csv` for the whole episode |
+| 2 | Prompt per frame, from the board prompt and that shot's row of `shot_states.csv` (who, where, which costume state, pose, holding what) | `cinematic-image-prompting` | frame source is `generated` | English prompt in the manifest, versioned |
 | 3 | Image package: Word order sheet and handoff folder | internal method B | at least one row to generate | `image_order_vNN.docx`, `HANDOFF_IMG_YYYY-MM-DD_NN/` |
 | 4 | Generation of the approved rows | the worker or tool named in the manifest | decisions 3 and 4 for these rows; FilmGuard Gate B before each clip's production | `out/output_vN.png` |
-| 5 | Acceptance of every frame | `frame-continuity-review` | always; reviewer is not the maker | PASS / FAIL / UNVERIFIED with evidence, acceptance report per frame |
+| 5 | Acceptance of every frame: identity spec item by item (fingers, eyes, nose, size, every costume part), colours with `~/.claude/skills/cinatech-06-image/scripts/check_continuity.py` `colors` against `palette.csv`, every object of the place, Blender match, neighbour pair end N / start N+1; fix stiff or broken images as new versions | `frame-continuity-review` + part 4 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | always; reviewer is not the maker | PASS / FAIL / UNVERIFIED with evidence, acceptance report per frame |
 | 6 | Promotion of accepted files to the shot folder | internal method C | frame is PASS | `shots/SC01-SH003/C01/frames/start_v1.png` etc. |
+| 7 | Episode board for the owner: all shots in edit order, start and end frames side by side, costume state and sheet thumbnails | part 5 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | every frame of the episode PASS | `06_image/episode_board_vNN.docx` |
+| 8 | Episode image lock on the owner's yes: hash every frame, record `episode_image_lock` (version, date, frame count, manifest hash) | part 5 of `~/.claude/skills/cinatech-06-image/references/episode-image-lock.md` | step 7 approved | lock recorded in state; from now on changes only by change request |
 
 ### Internal method A — order list
 
 1. Read the clip's `route` (model, interface, mode) from its `shot.json`.
 2. From the mode list the required inputs: start only; start and end; references only; continuation.
 3. For each required frame set the source: `generated`, `storyboard_promoted`, or `last_frame_of:<take id>`.
-4. `last_frame_of`: no order row for generation; take the file `cinatech-07-video` extracted, verify take ID, frame number and hash, and go straight to step 5 (the review still runs).
+4. `last_frame_of`: only for the pilot or an older project made before the episode image lock; otherwise the frame is planned and generated like any other (rule 2). No order row for generation; take the file `cinatech-07-video` extracted, verify take ID, frame number and hash, and go straight to step 5 (the review still runs).
 5. `storyboard_promoted`: allowed if the board frame matches in dimensions, identity and geometry; it still needs Gate C in step 5, and then the same file becomes the consumable frame.
 6. Write the remaining rows into `images_manifest.csv` with exact output dimensions of the video input.
 
@@ -133,7 +140,9 @@ Through the coordinator, using `state_check.py write` — never by editing `stat
 
 FilmGuard Gate B before the production of each clip; FilmGuard Gate C for every frame, by a reviewer independent of the maker:
 
-- identity of each character against the locked asset version; costume; location;
+- identity of each character against the locked asset version, item by item of the identity spec (finger count, eyes, nose, mouth, ears, hair, body size next to the others, every costume part); colours within tolerance of `palette.csv`; location with every object of its bible, count, size and place;
+- the shot's row in `shot_states.csv`: mark, pose, costume state, what is held; end of shot N equals start of shot N+1 unless the table says `time_jump`;
+- framing, camera and scale against the Blender layout render of that shot;
 - exact output dimensions of the video input (pixel count, aspect ratio);
 - no extra element, no extra person or limb, no stray text; correct screen direction;
 - locked set: room pixels unchanged against the plate; same matrix and lens for all keys of one framing;
@@ -152,7 +161,8 @@ One decision never implies another. A PASS frame is not permission to generate i
 
 ## On FAIL / UNVERIFIED / BLOCKED
 
-- FAIL: write the exact defect in that image's folder. The next version needs a new permission; it is a new file with a new number. The failure stays inside this clip. No automatic paid retry.
+- FAIL: write the exact defect in that image's folder. The next version needs a new permission; it is a new file with a new number. No automatic paid retry. A failed frame keeps the whole episode from being locked.
+- After the episode image lock a change is a change request only: list from `shot_states.csv` every shot that shows the changed thing, regenerate and re-review all of them, mark takes made from the old frames STALE, lock a new version. Never change one shot alone.
 - UNVERIFIED: evidence is insufficient (no independent reviewer, dimensions not measured, upscaled copy not re-reviewed). The frame does not go to video.
 - BLOCKED: previous clip has no selected take, asset not locked, permission missing. Name the hub that supplies it.
 - An UNKNOWN paid request blocks resubmission until the owner decides (`~/.claude/skills/cinatech-tool-state/references/paid-requests.md`).
@@ -165,10 +175,20 @@ One decision never implies another. A PASS frame is not permission to generate i
 
 ## Next hub
 
-`cinatech-05-previs` entry `match` (only for a complex camera or body move), otherwise `cinatech-07-video` for the same clip. Cover and still requests come back here from `cinatech-11-export`.
+After the episode image lock: `cinatech-05-previs` entry `match` (only for a complex camera or body move), otherwise `cinatech-07-video`, clip by clip. Cover and still requests come back here from `cinatech-11-export`.
 
 ## Cost and context
 
 - Show an estimate before every paid request and follow `~/.claude/skills/cinatech-tool-state/references/paid-requests.md`. Codex on its own subscription costs no credits but still needs decision 3.
 - Capabilities and prices are per interface; anything not tested on this project stays UNVERIFIED.
-- Work one clip at a time: read that clip's `shot.json` and its assets only. Owner reports are Word only, in `گزارش‌ها`.
+- Plan and review the whole episode, but read one shot's `shot.json` and its assets at a time. Owner reports are Word only, in `گزارش‌ها`.
+
+## اول تمام تصاویر حرکت قسمت، سپس ویدیو
+برای هر قسمت، راهنمای ../shot-reconstruction/references/motion.md را پیش از کار بخوان و بخش متناظر با مرحله را اجرا کن. این قاعده در تعارض با استثنای پایلوت یا سفارش صرفاً ابتدا و انتها برای همان قسمت اولویت دارد. شیت‌های کاراکتر و دکور، وضعیت تمام وسایل، مسیر و زمان کنش‌ها، عکس‌های میانی گویای هر حرکت و مرز کلیپ‌ها را برای کل قسمت کامل کن. تا بازبینی مستقل، تأیید صریح مالک روی برگهٔ تصویری Word کل قسمت، قفل قبلی و موفقیت ../shot-reconstruction/scripts/motion_gate.py هیچ کلیپ تولیدی نساز. در مرحلهٔ ویدیو تمام لحظه‌های مصوب و پیوستگی بین کلیپ‌ها را کنترل کن. VACE اختیاری است.
+
+## قانون: تصویرها از روی Blender و زیر پالت
+[قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md) گام ۶ را اجرا کن. هر تصویر از روی رندر Blender همان نما ساخته می‌شود و ستون `camera` در `motion_frames.csv` نام دوربین Blender همان نما است. جعبه‌های رنگ در `06_image/color_boxes.csv` ثبت می‌شوند. پیش از تیک 06.02 اجرا کن:
+
+    python -B scripts/image_gate.py EPISODE
+
+اندازه و نسبت تصویر، دوربین، وجود جعبهٔ رنگ برای هر تصویر و هر شخصیت یا وسیلهٔ داخل قاب، و فاصلهٔ رنگ با `palette.csv` سنجیده می‌شود. چهره، انگشت‌ها و اندام را بازبینِ غیر از سازنده می‌بیند (تیک 06.03 با `--reviewer`). برگهٔ 06.04 باید فایل Word واقعی باشد.

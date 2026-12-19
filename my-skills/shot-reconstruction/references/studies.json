@@ -1,0 +1,732 @@
+[
+  {
+    "id": 1,
+    "files": [
+      "SHOT-UNFOLDED-study (2).pdf"
+    ],
+    "sha256": "9716639db45203c11c660f02c1deb50248fb6d85b5b87614cf491b2258f6f575",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN Project Hail Mary · Reading the eyes in shadow PRIVATE REVIEW SHOT_c317a9",
+    "test": "Keep brow shadow while testing eye catchlights and sleeve bounce.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [],
+      "layout": [],
+      "optics": []
+    }
+  },
+  {
+    "id": 2,
+    "files": [
+      "SHOT-UNFOLDED-study (3).pdf"
+    ],
+    "sha256": "0f7dfc72a4ccb803bd6a11e423f17d90009353ed67ea894fd3b24c0d5c3fd8a3",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN Avengers: Infinity War · Thor arrives PRIVATE REVIEW SHOT_09e6dee138280d9",
+    "test": "Read the trio against sky. Separate forehead exposure from neck occlusion.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        4
+      ],
+      "limits": [
+        2,
+        4
+      ],
+      "layout": [],
+      "optics": []
+    }
+  },
+  {
+    "id": 3,
+    "files": [
+      "SHOT-UNFOLDED-study (4).pdf"
+    ],
+    "sha256": "501d7593e0d1f3dff1e98a7ab589bb1c655d60488bca8000e9a18fdf6c5b3f1b",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN Thor: Ragnarok · Before the shockwave PRIVATE REVIEW SHOT_c86773458c151a7",
+    "test": "Check the downward eyeline and rim independently from frontal fill.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        4
+      ],
+      "limits": [
+        2,
+        4
+      ],
+      "layout": [],
+      "optics": []
+    }
+  },
+  {
+    "id": 4,
+    "files": [
+      "SHOT-UNFOLDED-study (5).pdf"
+    ],
+    "sha256": "748dcaa3cef95f2d1e994f29dcd6547470e9807aa31f57f3518bf0f589fc95f9",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN Avengers: Doomsday | The reveal in depth PRIVATE REVIEW SHOT_553f846f9690",
+    "test": "Let the cropped near figure mask the edge. Keep the distant reveal legible.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        4
+      ],
+      "limits": [
+        1,
+        2,
+        4
+      ],
+      "layout": [
+        2
+      ],
+      "optics": []
+    }
+  },
+  {
+    "id": 5,
+    "files": [
+      "SHOT-UNFOLDED-study (6).pdf"
+    ],
+    "sha256": "22e6b17bd69d583c1539b6ff14a6ceebe3524612c58048f0cef3b51d2c75fb61",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN Avengers: Doomsday · Why this angle? PRIVATE REVIEW SHOT_07739106ae97f88f",
+    "test": "Use a near shoulder to frame the face. Treat the flash as one instant.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2
+      ],
+      "limits": [
+        2,
+        4
+      ],
+      "layout": [
+        2
+      ],
+      "optics": []
+    }
+  },
+  {
+    "id": 6,
+    "files": [
+      "SHOT-UNFOLDED-study (7).pdf"
+    ],
+    "sha256": "2cc660c6ed382987aef8988ccd38e1d65e9fe69e950ecd6b695ba037b3422137",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN The Great Gatsby · Why two levels? RECONSTRUCTION STUDY SHOT_89404dedcbda",
+    "test": "Solve upper and lower floor levels before sizing the railing and figures.",
+    "page_index": {
+      "camera": [
+        1,
+        2
+      ],
+      "light": [
+        1,
+        2,
+        4
+      ],
+      "limits": [
+        2,
+        4
+      ],
+      "layout": [
+        2
+      ],
+      "optics": [
+        2
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "files": [
+      "SHOT-UNFOLDED-study (8).pdf"
+    ],
+    "sha256": "63db2a96e257cdb1f2cca24cc8cf52377daf9dafaf826a1ee378a0f452188302",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN The Great Gatsby: Why does Daisy cry? RECONSTRUCTION STUDY SHOT_0c4ce4db4",
+    "test": "Anchor the eyes first. Use foreground blur to check depth ordering.",
+    "page_index": {
+      "camera": [
+        1,
+        2
+      ],
+      "light": [
+        1,
+        2,
+        4
+      ],
+      "limits": [
+        2,
+        4
+      ],
+      "layout": [
+        2
+      ],
+      "optics": [
+        2
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "files": [
+      "SHOT-UNFOLDED-study.pdf"
+    ],
+    "sha256": "2ab265723fb1ecdad8ed81394a8d6c86c955cd89e8fa57365a70592d979a971a",
+    "pages": 8,
+    "title": "SHOT UNFOLDED / INSIDE THE CHASE Spider-Man: Inside the Chase Brand New Day · Shot 06/18 · Hood / cabin ",
+    "test": "Use roof, windshield and dash as a framing aperture. Test camera clearance.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [],
+      "layout": [
+        1,
+        4
+      ],
+      "optics": [
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "files": [
+      "study.pdf"
+    ],
+    "sha256": "faa344675e6f08e1ff6bcb11ace7f8244049ee9225c403fa3a663f4dc1fb663f",
+    "pages": 4,
+    "title": "SHOT UNFOLDED FRAME STUDY / EN Why do we keep looking at Rocky? PRIVATE REVIEW ROCKY_BALBOA_DIALOGUE / S",
+    "test": "Hold the off-centre face and recover its narrow edge against the dark wall.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [
+        2
+      ],
+      "layout": [],
+      "optics": []
+    }
+  },
+  {
+    "id": 10,
+    "files": [
+      "SU_BRAND_NEW_DAY_PART3_EYE_CAMERA_LIGHTING_EN_RU_v1.pdf"
+    ],
+    "sha256": "9c2372a1d70d85a2c8dd1cf737374465884a896c14f163994bdbe0238f4fa8a4",
+    "pages": 6,
+    "title": "SHOT UNFOLDED BRAND NEW DAY / PART 03 / EN WHAT DOES THE EYE REVEAL? One key frame. Documented camera fa",
+    "test": "Test reflection direction and occlusion at the eye. A flat ray sketch is approximate.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "limits": [
+        3
+      ],
+      "layout": [
+        1,
+        2,
+        3
+      ],
+      "optics": [
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "files": [
+      "SU_GATSBY_SHOT11_CAMERA_LIGHT_EN_RU.pdf"
+    ],
+    "sha256": "05f689504bc6c092aefe3d9fef6635cb4081a7d897f01a793f726d58b5c6f12d",
+    "pages": 4,
+    "title": "SHOT UNFOLDED KEY SHOT ATLAS / EN GATSBY / COTTAGE R05 / S11 • STUDY 01 EN 01 / 02 THE GREAT GATSBY (201",
+    "test": "Match reverse eyelines and negative space at the cottage doorway.",
+    "page_index": {
+      "camera": [
+        1,
+        2
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [
+        1,
+        2
+      ],
+      "layout": [
+        2
+      ],
+      "optics": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "files": [
+      "SU_GLADIATOR_PART1_CAMERA_LIGHTING_EN_RU_v3.pdf"
+    ],
+    "sha256": "bcd455d65af7aa0c77a3da8eab89a84d1b925f12389a84ef44326d348e21d55a",
+    "pages": 4,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. GLADIATOR (2000) · PART 1 · KEY SHOT · EN Camera above. Ligh",
+    "test": "Check a high camera against face angle. Keep hard sun and soft sky separate.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [
+        2
+      ],
+      "layout": [
+        1,
+        2
+      ],
+      "optics": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "files": [
+      "SU_GLADIATOR_PART2_CAMERA_LIGHTING_EN_RU_v1.pdf"
+    ],
+    "sha256": "a0b0e5ccbe8cf6a8f4d33c4da37aac5128e275468ec6781c55d33738fb9ec7f5",
+    "pages": 4,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. @shotunfolded · GLA02 · CAMERA + LIGHTING v1 · DESIGNED / NO",
+    "test": "Maintain readable witnesses beyond the hero and stop background spill.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [],
+      "layout": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "optics": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "files": [
+      "SU_INFINITY_WAR_COMPLETE_SETUP_EN_RU_v1 (2).pdf",
+      "SU_INFINITY_WAR_COMPLETE_SETUP_EN_RU_v1.pdf"
+    ],
+    "sha256": "5458f26ee2281bb2853b5b5953244b08cdca182308ec89f691547316abc460e8",
+    "pages": 8,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. EN · INFINITY WAR / VISION What makes the energy touch him? ",
+    "test": "Separate visible energy, local coloured spill and contact occlusion.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "limits": [
+        1,
+        3,
+        4,
+        5,
+        8
+      ],
+      "layout": [
+        1,
+        3,
+        4
+      ],
+      "optics": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "files": [
+      "SU_ODYSSEY_COMPLETE_PORTRAIT_SETUP_EN_RU_v3 (2).pdf",
+      "SU_ODYSSEY_COMPLETE_PORTRAIT_SETUP_EN_RU_v3.pdf"
+    ],
+    "sha256": "f778dc6325dae631870251516755a183770cfbf329b6643ed5f4103673fc192d",
+    "pages": 8,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. EN · THE ODYSSEY / THE COST OF VICTORY What keeps this face ",
+    "test": "Keep warm practicals independent from the key. Protect shadow detail.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "limits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "layout": [
+        1,
+        3,
+        4
+      ],
+      "optics": [
+        1
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "files": [
+      "SU_ODYSSEY_FINISH_PROFILE_CAMERA_LIGHT_EN_RU_v1.pdf"
+    ],
+    "sha256": "7d6e520ffb62fa12a2c9c1443752d2deb9b10fd7315408ebe301107edc03842b",
+    "pages": 8,
+    "title": "SHOT UNFOLDED CAMERA + LIGHT / EN What changes when the lattice leaves the frame? THE ODYSSEY · Final pr",
+    "test": "Check profile silhouette and optical gate. Workbench only checks geometry.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "limits": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "layout": [
+        1,
+        2,
+        4
+      ],
+      "optics": [
+        2,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "files": [
+      "SU_ODYSSEY_LATTICE_COMPLETE_SETUP_EN_RU_v1 (2).pdf",
+      "SU_ODYSSEY_LATTICE_COMPLETE_SETUP_EN_RU_v1.pdf"
+    ],
+    "sha256": "d336ccfe9e6fd6baab5d68854c0236d564225e1747de768fc97e71bbb83f0adf",
+    "pages": 8,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. EN · THE ODYSSEY / A FACE BEHIND THE LATTICE The face is lit",
+    "test": "Build a real slatted occluder. Sweep its depth to test the eye opening.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "limits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "layout": [
+        1,
+        3,
+        4
+      ],
+      "optics": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "files": [
+      "SU_SPIDERMAN_DAY2_LIGHTING_ATLAS_EN_RU_v1_3_corrected.pdf"
+    ],
+    "sha256": "b7f8cbaf63f642788b8ec4eaf72eb6b430cd57f4955e8495d86cea2eb20a404f",
+    "pages": 4,
+    "title": "SHOT UNFOLDED KEY SHOT ATLAS / EN SPIDER-MAN: BRAND NEW DAY / PART 2 1/2 Light above the camera A face a",
+    "test": "Keep a bright ceiling opening above the low lens. Flag the face separately.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        4
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "limits": [
+        2
+      ],
+      "layout": [
+        1,
+        2
+      ],
+      "optics": [
+        2
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "files": [
+      "SU_SPIDERMAN_KEY_SHOT_SETUP_EN_RU_v1.pdf"
+    ],
+    "sha256": "55f9066ed7568a40cd8cd8ab16a850cf047dfc27f4e9100cd97e5256f61143f7",
+    "pages": 8,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. EN · SPIDER-MAN: BRAND NEW DAY / THREE LAYERS How do three l",
+    "test": "Measure the three overlapping planes and keep the foreground back cropped.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "limits": [
+        1,
+        2,
+        4,
+        5,
+        8
+      ],
+      "layout": [
+        1,
+        3,
+        4
+      ],
+      "optics": [
+        1,
+        4,
+        5,
+        8
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "files": [
+      "SU_TROY_GATEWAY_COMPLETE_SETUP_EN_RU_v1 (2).pdf",
+      "SU_TROY_GATEWAY_COMPLETE_SETUP_EN_RU_v1.pdf"
+    ],
+    "sha256": "62a288ca5e670d044153c313aca57745702be1cade76a5c360bf16065dafa50f",
+    "pages": 8,
+    "title": "SHOT UNFOLDED SEE THE SHOT. KNOW THE SETUP. EN · THE ODYSSEY / TROY AT THE GATE Why does the dark figure",
+    "test": "Balance gate silhouette, two side groups and a narrow edge highlight.",
+    "page_index": {
+      "camera": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "light": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "limits": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "layout": [
+        1,
+        3,
+        4
+      ],
+      "optics": [
+        1,
+        4
+      ]
+    }
+  }
+]

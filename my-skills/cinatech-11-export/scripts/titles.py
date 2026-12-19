@@ -56,6 +56,8 @@ def opening(path, form):
     en = " · ".join(x for x in (form.get("series_en"), form.get("title_en")) if x)
     if en:
         O.paste_center(c, O.text_img(en, enf, 28, O.CREAM + (160,)), top=y)
+    # Owner's rule 2026-12-19: website, YouTube and Instagram addresses on both cards of the film.
+    O.paste_center(c, O.text_img(O.ADDRESSES, enf, 24, O.CREAM + (191,)), top=c.height - 90)
     c.convert("RGB").save(path)
 
 
@@ -74,6 +76,8 @@ def credits(path, form):
     y = O.paste_center(c, O.mark(70), top=max(y + 30, 760)) + 20
     y = O.paste_center(c, O.text_img("قصه، ادامه دارد...", faf, 34, O.CREAM, True), top=y) + 14
     O.paste_center(c, O.text_img(O.SEARCH_TEXT, enf, 28, O.CREAM + (200,)), top=y)
+    # Owner's rule 2026-12-19: website, YouTube and Instagram addresses on both cards of the film.
+    O.paste_center(c, O.text_img(O.ADDRESSES, enf, 24, O.CREAM + (191,)), top=c.height - 90)
     c.convert("RGB").save(path)
 
 
