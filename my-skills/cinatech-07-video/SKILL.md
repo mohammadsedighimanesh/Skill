@@ -188,3 +188,6 @@ Most expensive hub. A low-resolution draft is allowed only if the model has a "f
     python -B scripts/gated_run.py EPISODE -- <فرمان ساخت ویدیو>
 
 برای H3 می‌توان به‌جای آن `-Episode EPISODE` را به `h3_video.ps1` داد، فقط اگر نسخهٔ آن رایانه این گزینه را دارد؛ اگر ندارد، همان فرمان H3 را از راه `gated_run.py` اجرا کن. اگر تیک‌های ۰ تا ۶ کامل نباشند فرمان اصلاً شروع نمی‌شود. دور زدن دروازه، حتی برای آزمایش همان قسمت، ممنوع است. ترتیب کار به مدل وابسته نیست: ورودی هر نما را برای هر مدلی از `python -B scripts/model_kit.py EPISODE SHOT_ID` بردار (تصویرهای قفل‌شده، رندرها و ویدیوهای راهنمای Blender، دوربین، طول، وضعیت‌ها) و فقط آنچه مدل می‌پذیرد را بده. در حالت `full3d` ویدیوی مرجع سه‌بعدی نما (`ref3d.video`) همیشه داده می‌شود، به Vivix و هر مدلی که ویدیوی مرجع می‌پذیرد. متن کامل: [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md).
+
+## کاربرد ابزارها در نمای سه‌بعدی کامل
+در full3d انتخاب VACE را با shot_tools.csv تطبیق بده. planned به معنای اجرای ویدیو نیست. فقط پس از قفل معتبر و انتخاب VACE خروجی واقعی را تولید و جداگانه ثبت کن. [راهنمای شش ابزار و ثبت شواهد](../shot-reconstruction/references/shot-tools.md)

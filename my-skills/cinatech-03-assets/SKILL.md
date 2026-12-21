@@ -170,3 +170,6 @@ The hub is never N/A as a whole. Step 8 (registration in the tool) is N/A when t
 
 ## بافت اختیاری SAM 2 و Unlimited-SVG
 فقط برای نقش دوبعدی در صورت درخواست یا بهبود قابل‌بررسی، راهنمای [../shot-reconstruction/references/masked-svg.md](../shot-reconstruction/references/masked-svg.md) را اجرا کن. پیش‌فرض خاموش است و تأیید راکورد و قفل لازم است.
+
+## کاربرد ابزارها در نمای سه‌بعدی کامل
+برای ساخت دارایی از عکس، SAM2 و TripoSR و Unlimited-SVG را طبق کاربرد بررسی کن و خروجی تأییدشده را به نماهای مربوط پیوند بده. [راهنمای شش ابزار و ثبت شواهد](../shot-reconstruction/references/shot-tools.md)

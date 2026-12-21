@@ -1,6 +1,7 @@
 """Director's-book gate for one episode: everything about staging comes from Blender. Plain Python, no Blender.
 
   python -B previs_gate.py EPISODE scenes|cameras|states|motion|renders|animatic|all
+  python -B previs_gate.py EPISODE tool-plan    create a pending full3d checklist without overwriting
   python -B previs_gate.py EPISODE draft        writes 05_previs/shot_states_draft.csv from the Blender exports
   python -B previs_gate.py EPISODE inspect      all checks, then prints the token the owner's approval must carry
   python -B previs_gate.py EPISODE approval     all checks + 05_previs/previs_approval.json matches the token
@@ -98,6 +99,76 @@ def by_shot(root, probs):
     return m, ex, idx
 
 
+TOOLS = ("SAM2", "TripoSR", "Unlimited-SVG", "Kimodo", "Blender", "VACE")
+TOOL_FIELDS = ("shot", "tool", "status", "evidence", "note")
+
+
+def tool_plan(root):
+    if blender_mode(root) != "full3d":
+        return ["tool-plan requires full3d"]
+    shots = master(root)
+    path = root / "05_previs" / "shot_tools.csv"
+    if path.exists():
+        return ["shot_tools.csv exists: preserve decisions and add missing rows manually"]
+    with path.open("x", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(TOOL_FIELDS)
+        for shot in shots:
+            for tool in TOOLS:
+                writer.writerow([shot, tool, "pending", "", ""])
+    print("Template only. Complete the evidence before review.")
+    return []
+
+
+def tool_review(root, shots, idx):
+    path = root / "05_previs" / "shot_tools.csv"
+    if not path.is_file():
+        return ["full3d: run previs_gate.py EPISODE tool-plan and document each shot"], []
+    expected = {(n, t) for n in shots for t in TOOLS}
+    errors, files = [], {path}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        rows = csv.reader(f)
+        if next(rows, []) != list(TOOL_FIELDS):
+            return ["invalid shot_tools.csv header"], []
+        for row in rows:
+            if len(row) != len(TOOL_FIELDS):
+                errors.append(f"shot_tools.csv line {rows.line_num}: expected five columns")
+                continue
+            n, tool, status, evidence, note = (v.strip() for v in row)
+            label = f"{n}/{tool}"
+            if (n, tool) not in expected:
+                errors.append(label + ": duplicate or unknown")
+                continue
+            expected.remove((n, tool))
+            allowed = {"used", "reused", "na"}
+            if tool == "Blender":
+                allowed = {"used"}
+            elif tool == "VACE":
+                allowed = {"planned", "na"}
+            if status not in allowed or not note or note.lower() in {"-", "todo", "pending", "n/a"}:
+                errors.append(label + ": record status and concrete use or reason")
+                continue
+            if status == "na":
+                if evidence:
+                    errors.append(label + ": na cannot claim output")
+                continue
+            p = (root / evidence).resolve()
+            if (not evidence or Path(evidence).is_absolute() or not p.is_relative_to(root.resolve())
+                    or not p.is_file() or not p.stat().st_size or p == path.resolve()):
+                errors.append(label + ": missing or invalid evidence")
+                continue
+            if tool == "Blender":
+                if n not in idx or p != (root / idx[n][0]["blend"]).resolve() or p.suffix.lower() != ".blend":
+                    errors.append(label + ": expected this shot's exported Blender file")
+            else:
+                files.add(p)
+    errors.extend(f"{n}/{t}: missing row" for n, t in sorted(expected))
+    return errors, sorted(files)
+
+
+
+
+
 def c_scenes(root):
     probs = []
     m, ex, idx = by_shot(root, probs)
@@ -117,6 +188,8 @@ def c_scenes(root):
         tb = (m.get(n) or {}).get("timebase") or {}
         if tb.get("fps_num") and tb["fps_num"] * d["fps"][1] != d["fps"][0] * tb.get("fps_den", 1):
             probs.append(f"{n}: Blender frame rate {d['fps']} differs from shot.json")
+    if blender_mode(root) == "full3d":
+        probs.extend(tool_review(root, m, idx)[0])
     return probs
 
 
@@ -359,6 +432,12 @@ def token(root):
     files += [root / "05_previs" / "shot_states.csv", root / "05_previs" / "motion_plan.csv",
               root / "05_previs" / "camera_plan.csv"]
     files += sorted((root / "05_previs").glob("animatic_v*.mp4"))[-1:]
+    if blender_mode(root) == "full3d":
+        m, _, idx = by_shot(root, [])
+        errors, evidence = tool_review(root, m, idx)
+        if errors:
+            raise Bad(errors[0])
+        files.extend([root / "05_previs" / "blender_mode.json", *evidence])
     return hashlib.sha256("".join(sha(f) for f in files).encode()).hexdigest()
 
 
@@ -391,11 +470,16 @@ def draft(root):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    if len(sys.argv) != 3 or sys.argv[2] not in (*CHECKS, "all", "draft", "inspect", "approval"):
+    if len(sys.argv) != 3 or sys.argv[2] not in (*CHECKS, "tool-plan", "all", "draft", "inspect", "approval"):
         print(__doc__)
         return 2
     root, what = Path(sys.argv[1]).resolve(), sys.argv[2]
     try:
+        if what == "tool-plan":
+            for error in tool_plan(root):
+                print("FAIL", error)
+                return 1
+            return 0
         if what == "draft":
             probs = draft(root)
         else:
