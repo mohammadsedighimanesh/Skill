@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cx_common as C  # noqa: E402
+import overlays as O  # noqa: E402
 
 
 def frame(src, t, dst, scale=None):
@@ -35,6 +36,11 @@ def main():
     def need(cond, msg):
         if not cond:
             fails.append(msg)
+
+    fa_font, en_font = O.font_names()  # owner's rule 2026-12-21: all card text in IRANSans
+    res["fonts"] = {"persian": fa_font, "latin": en_font}
+    need("IRANSans" in fa_font and "IRANSans" in en_font,
+         f"cards use {fa_font} / {en_font}, not IRANSans: install IRANSans and build the cards again")
 
     for key in ("final", "final_wm", "web", "instagram", "teaser", "teaser_site"):
         p = out / n[key]
@@ -133,7 +139,7 @@ def main():
                  "sec": round(info["duration"], 2), "lufs": i, "true_peak": tp}
             res["parts"].append(r)
             need((r["w"], r["h"]) == (1280, 720), f"{f.name} is not 1280x720")
-            need(r["sec"] <= 150.5, f"{f.name} is {r['sec']} s (limit 2:30)")
+            need(r["sec"] < 179.5, f"{f.name} is {r['sec']} s (a part must stay under 3 minutes)")
             need(r["mb"] < 20, f"{f.name} is {r['mb']} MB (limit 20)")
             need(i is not None and abs(i + 14) <= 1.0, f"{f.name} loudness {i} (want -14)")
             with Image.open(c) as im:

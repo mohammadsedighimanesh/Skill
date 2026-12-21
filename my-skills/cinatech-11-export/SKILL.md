@@ -14,6 +14,15 @@ owner; file names, commands and technical terms stay in English. Also follow `fi
 Scripts are in `scripts/` (Python 3 + ffmpeg with libvmaf; Pillow, arabic_reshaper, python-bidi,
 faster-whisper). Run them with `PYTHONIOENCODING=utf-8`. No script overwrites a file.
 
+## Font of all brand text (owner's rule 2026-12-21)
+
+Every text on the opening card, the end card, the credits, the part cards («بخش k از N»), the teaser cards and the
+covers is **IRANSans** (Persian and Latin, address line included), in films and in motion graphics alike.
+`scripts/overlays.py` picks IRANSans first (IRANSansX, IRANSans, IRANSansWeb, with or without FaNum). IRANSans is a
+paid font and is not in the repository: each computer installs its own copy. If it is missing the scripts print
+`WARNING: IRANSans is not installed` and fall back to Vazirmatn; then `check_exports.py` fails, so nothing is
+published with the wrong font.
+
 ## Stage line (always show first)
 
 > **سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی** | قبلی: ۱۰ کنترل کیفیت | بعدی: پایان قسمت
@@ -32,7 +41,7 @@ and no backup is made elsewhere.
 | 2 | full film with watermark | `..._FINAL_vNNN_WM.mp4` | full quality (CRF 16) |
 | 3 | full film with watermark, small file, for site and YouTube | `..._WEB_vNNN_WM.mp4` | smallest file without visible loss (VMAF ≥ 97) |
 | 4 | full film for Instagram with watermark, small file | `..._INSTAGRAM_vNNN_WM.mp4` | 720p, phone VMAF ≥ 93; film of 3 minutes or less: under 20 MB; longer: never over 48 MB |
-| 4b | only for a film longer than 3 minutes: Instagram parts, each a finished Reel | `..._INSTAGRAM_P01of05_vNNN_WM.mp4` + `..._COVER_INSTAGRAM_P01of05_vNNN.jpg` per part | consecutive, nothing repeated or left out; each at most 2:30 with its own opening card («بخش k از N») and end card, 720p, under 20 MB, own cover |
+| 4b | only for a film longer than 3 minutes: Instagram parts, each a finished Reel | `..._INSTAGRAM_P01of05_vNNN_WM.mp4` + `..._COVER_INSTAGRAM_P01of05_vNNN.jpg` per part | consecutive, nothing repeated or left out; each under 3 minutes (2:58 at most) with its own opening card («بخش k از N») and end card, 720p, under 20 MB, own cover |
 | 5 | covers | `..._COVER_INSTAGRAM_vNNN.jpg` (1080×1920) · `..._COVER_YOUTUBE_SITE_vNNN.jpg` (1280×720, under 2 MB) | made from film frames, no paid generation |
 | 6 | teasers | `..._TEASER_INSTAGRAM_vNNN_WM.mp4` (vertical 1080×1920) · `..._TEASER_SITE_vNNN_WM.mp4` (horizontal 1280×720) | same cuts and template, 40–65 s, each **under 10 MB** |
 | 7 | info forms (Word) | `..._INFO_INSTAGRAM_vNNN.docx` · `..._INFO_YOUTUBE_vNNN.docx` · `..._INFO_SITE_vNNN.docx` | from `references/publish_templates.md` |
@@ -114,10 +123,13 @@ and ask before going below 720p.
 
 ## Step 3b — Instagram parts (only when the film is longer than 3 minutes)
 
-Owner's rule (2026-12-19): a Reel must stay under 3 minutes, so a longer film is also delivered as parts.
+Owner's rule (2026-12-19, changed 2026-12-21): a Reel must stay under 3 minutes, so a longer film is also delivered
+as parts, each one a whole Reel under 3 minutes. Use as few parts as possible: a 4-minute film becomes 2 parts
+(2 + 2 minutes, or 1:30 + 2:30 when the story breaks better there), a 6-minute film 3 parts.
 
 1. `python scripts/parts.py QA_vNNN/plan.json plan` writes `QA_vNNN/parts.json` and prints the table. The film's own
-   opening title and end credits are left out; the story is divided into equal parts of at most 2:30 (cards included)
+   opening title and end credits are left out; the story is divided into the fewest equal parts that each stay under 3 minutes, 2:58 at most (cards included);
+   a cut may move up to 12 s from the even point to land on a better place, so parts need not be equal
    and every cut is moved into a silence, on a shot change when there is one. For a film of 3 minutes or less it
    says no parts are needed; stop here.
 2. Look at a frame on both sides of every cut and listen to it. A cut marked `CHECK THIS CUT` fell inside sound:
@@ -197,7 +209,7 @@ Kids' content: Made for kids = Yes. Never write «به‌زودی» or how many 
 ## Step 8 — final check
 
 `python scripts/check_exports.py QA_vNNN/plan.json` → `QA_vNNN/qa.json`: every output present, sizes and limits
-(both teasers under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes; for a film longer than 3 minutes every part present, consecutive, at most 2:30, under 20 MB, with its cover), loudness, lengths equal,
+(both teasers under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes; for a film longer than 3 minutes every part present, consecutive, each under 3 minutes, under 20 MB, with its cover), loudness, lengths equal,
 watermark corners against `assets/samples`, a contact sheet of each teaser, and no extra file of this version in `11_export`.
 Look at every image yourself. Tell the owner what to watch and approve. This hub never uploads anything; the owner
 publishes by hand.

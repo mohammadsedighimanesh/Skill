@@ -53,8 +53,12 @@ Fix, then make a low-size preview with sound. Ask: «پیش‌نمایش تأی�
 ## Step 5 - Final
 Render after approval: MP4 H.264, yuv420p, 30 fps, AAC 48 kHz, faststart. Check the file with `ffprobe` (size, length, sound) and view frames decoded from the file itself. Another shape (9:16, 1:1) means placing the elements again, not cropping; check the text of every shape separately, since a caption that fits 16:9 can run off 9:16. Deliver: video, `.srt`, cover picture, credits, project folder; set `approved.preview` and the output path in `state.json`. Report which checks were done by machine, and that movement and listening must be judged by the owner.
 
+CinaTech rules for a finished motion video (owner's rule 2026-12-21):
+- The CinaTech opening card, end card and credits are written in **IRANSans** (Persian and Latin). If IRANSans is not installed on this computer, stop and tell the owner; do not fall back to another font.
+- A video longer than 3 minutes is also delivered for Instagram as parts, each a whole Reel **under 3 minutes** (2:58 at most with its cards), with the fewest parts: 4 minutes becomes 2 parts (2 + 2, or 1:30 + 2:30 where the story breaks better). Parts follow each other with nothing repeated or left out, every cut falls in a pause of the voice at the end of a scene, and each part has its own card «بخش k از N», end card and cover. Follow Step 3b and the part checks of `cinatech-11-export`.
+
 ## Free fonts and colour (Latin text only)
-Persian text keeps its Persian font (Vazirmatn or the brand's). For Latin words, code or numbers on screen:
+Persian text keeps its Persian font (IRANSans for CinaTech, otherwise the brand's). For Latin words, code or numbers on screen:
 Mona Sans (GitHub, OFL, variable width and weight) for clean titles; Maple Mono (OFL, rounded, ligatures) for code;
 Departure Mono (pixel, retro) for a tech or nostalgic look. Copy the font file into the project and note its licence in
 `credits.md`. For gradients that must look like real paint mixing (blue and yellow give green, not grey), use

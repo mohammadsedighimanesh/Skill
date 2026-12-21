@@ -14,17 +14,39 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H = 1080, 1920
 SS = 3  # supersampling for clean edges
 FONT_DIRS = [Path(r"C:\Windows\Fonts"), Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/Windows/Fonts"]
-FA_BOLD = ["Vazirmatn-Black.ttf", "Vazirmatn-ExtraBold.ttf", "Vazirmatn-Bold.ttf", "Vazirmatn[wght].ttf",
-           "Damavand-Bold.ttf", "B Titr Bold.ttf", "tahomabd.ttf"]
-EN_SEMI = ["Inter-SemiBold.ttf", "seguisb.ttf", "segoeuib.ttf", "arialbd.ttf"]
+# Owner's rule 2026-12-21: every text on the opening card, end card, credits, part cards and covers is IRANSans
+# (Persian and Latin). IRANSans is a paid font: it is not in the repository, each computer installs its own copy.
+# The other names are only a fallback, and using one prints a warning (see find_font).
+IRANSANS_FA = ["IRANSansX-Black.ttf", "IRANSansX-ExtraBold.ttf", "IRANSansX-Bold.ttf",
+               "IRANSansXFaNum-Black.ttf", "IRANSansXFaNum-ExtraBold.ttf", "IRANSansXFaNum-Bold.ttf",
+               "IRANSans_Black.ttf", "IRANSans_Bold.ttf", "IRANSans(FaNum)_Black.ttf", "IRANSans(FaNum)_Bold.ttf",
+               "IRANSansWeb_Black.ttf", "IRANSansWeb_Bold.ttf",
+               "IRANSansWeb(FaNum)_Black.ttf", "IRANSansWeb(FaNum)_Bold.ttf"]
+IRANSANS_EN = ["IRANSansX-DemiBold.ttf", "IRANSansX-Medium.ttf", "IRANSans_Medium.ttf", "IRANSansWeb_Medium.ttf",
+               "IRANSansXFaNum-DemiBold.ttf", "IRANSansXFaNum-Medium.ttf", "IRANSans(FaNum)_Medium.ttf",
+               "IRANSansWeb(FaNum)_Medium.ttf"]
+FA_BOLD = IRANSANS_FA + ["Vazirmatn-Black.ttf", "Vazirmatn-ExtraBold.ttf", "Vazirmatn-Bold.ttf",
+                         "Vazirmatn[wght].ttf", "tahomabd.ttf"]
+EN_SEMI = IRANSANS_EN + ["Inter-SemiBold.ttf", "seguisb.ttf", "segoeuib.ttf", "arialbd.ttf"]
 SEARCH_TEXT = "www.cinatech.ir"
 CREAM, GOLD, CORAL, BG = (245, 243, 238), (242, 184, 58), (255, 90, 60), (14, 13, 20)
 
 
+_warned = set()
+
+
 def find_font(names):
-    for d in FONT_DIRS:
-        for n in names:
+    for n in names:  # list order decides, so IRANSans always wins when it is installed
+        for d in FONT_DIRS:
             if (d / n).exists():
+                if "IRANSans" not in n and n not in _warned:
+                    _warned.add(n)
+                    print(f"WARNING: IRANSans is not installed, the cards use {n}. Install IRANSans "
+                          f"(the owner's rule) and build again before publishing.")
+                if names is EN_SEMI and "FaNum" in n and n not in _warned:
+                    _warned.add(n)
+                    print(f"WARNING: the Latin text uses {n}, which draws 0-9 as Persian digits. Install IRANSansX "
+                          f"(without FaNum) so English lines keep 0-9.")
                 return str(d / n)
     raise SystemExit(f"None of these fonts is installed: {names}")
 
@@ -58,7 +80,31 @@ def mark(height, line=(255, 255, 255), tri=CORAL):
     return img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
 
 
+_SUBST = {"\u00b7": "\u2022", "\u2022": "|"}  # a sign the font lacks -> the nearest sign it has
+_cmaps = {}
+
+
+def fit_font(text, font_path):
+    """Replace signs the font does not have (IRANSansWeb Medium has no middle dot) so no empty box is drawn."""
+    if "IRANSans" in Path(font_path).name:
+        # IRANSansX draws · and • on the baseline and IRANSansWeb Medium has no ·, so on every IRANSans card the
+        # separator is a thin bar (checked by eye 2026-12-21)
+        text = text.replace("\u00b7", "|").replace("\u2022", "|")
+    if font_path not in _cmaps:
+        from fontTools.ttLib import TTFont
+        _cmaps[font_path] = set(TTFont(font_path, lazy=True).getBestCmap())
+    cm = _cmaps[font_path]
+    for ch in sorted(set(text)):
+        alt = ch
+        while ord(alt) not in cm and alt in _SUBST:
+            alt = _SUBST[alt]
+        if alt != ch:
+            text = text.replace(ch, alt)
+    return text
+
+
 def text_img(text, font_path, size, color, persian=False):
+    text = fit_font(text, font_path)
     f = ImageFont.truetype(font_path, size * SS)
     t = fa(text) if persian else text
     box = f.getbbox(t)

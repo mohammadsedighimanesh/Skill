@@ -1,7 +1,7 @@
 r"""Instagram parts of a film longer than 3 minutes (owner's rule 2026-12-19).
 
 A Reel must stay under 3 minutes, so a long film is cut into parts that follow each other with nothing repeated
-and nothing left out. Every part is a finished Reel of at most 2:30: opening card (3 s, names + «بخش k از N»),
+and nothing left out. Every part is a finished Reel under 3 minutes (2:58 at most): opening card (3 s, names + «بخش k از N»),
 the story part with the films' watermark, end card (5.5 s, website and addresses), CinaTech sound logo on both
 cards, 1280x720, -14 LUFS, aimed under 20 MB. Each part gets its own 1080x1920 cover.
 
@@ -28,7 +28,7 @@ import quality as Q  # noqa: E402
 import overlays as O  # noqa: E402
 
 REEL_LIMIT = 180.0          # Instagram: a Reel is under 3 minutes
-PART_MAX = 150.0            # owner's rule: each part at most 2:30, cards included
+PART_MAX = 178.0            # owner's rule 2026-12-21: each part under 3 minutes, cards included (2 s margin)
 OPEN_SEC, END_SEC = 3.0, 5.5
 PART_MAX_MB = 19.5          # owner's wish: under 20 MB
 SEARCH = 12.0               # how far a cut may move from the even split to reach a silence
