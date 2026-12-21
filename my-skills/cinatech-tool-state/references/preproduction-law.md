@@ -49,6 +49,22 @@ Blender برای همهٔ نماها اجباری است: نمای ساده، ن
 10. بسنج: `python -B previs_gate.py EPISODE all` باید PASS شود.
 11. کتاب را به مالک نشان بده. بعد از «بله»ی مالک: `previs_gate.py EPISODE inspect` یک شناسه می‌دهد؛ آن را با ارجاع تأیید در `05_previs/previs_approval.json` بنویس (`owner_approved`، `approval_ref`، `digest`).
 
+## نقشهٔ دوربین هر نما (قانون ۲۰۲۶-۱۲-۲۱)
+
+پیش از ساختن دوربین‌ها در Blender، از روی دکوپاژ برای همهٔ نماها `05_previs/camera_plan.csv` نوشته می‌شود و صاحب پروژه آن را می‌بیند:
+
+`shot,shot_size,angle,move,axis,cross_line,note`
+
+| ستون | مقدارهای مجاز (انگلیسی در فایل) | معنی |
+|---|---|---|
+| `shot_size` | `extreme long shot`، `long shot`، `full shot`، `medium shot`، `medium close-up`، `close-up`، `extreme close-up` | خیلی دور، دور، تمام‌قد، متوسط، متوسط نزدیک، نزدیک (تصویر بزرگ)، خیلی نزدیک |
+| `angle` | `eye level`، `high`، `low`، `overhead`، `worm's-eye`؛ برای قاب کج ` dutch` اضافه شود | هم‌سطح چشم، از بالا، از پایین، عمود از بالا، از زمین؛ کج |
+| `move` | `static` یا ترکیب با `+` از `push in`، `pull back`، `truck`، `crane`، `pan/tilt`، `zoom in`، `zoom out` | ثابت، جلو رفتن، عقب رفتن، حرکت پهلو، بالا و پایین رفتن، چرخش، زوم |
+| `axis` | نام خط کنش (خط ۱۸۰ درجه) که نما از آن پیروی می‌کند | در Blender دو Empty با نام `AXIS.<نام>.A` و `AXIS.<نام>.B` روی دو شخصیت |
+| `cross_line` | `yes` فقط وقتی عبور از خط عمدی است (با حرکت دوربین یا نمای خنثی) | |
+
+در Blender هر دوربین واقعاً همین را انجام می‌دهد: لنز و جای دوربین برای اندازهٔ نما، زاویه، و حرکت کلیدخورده روی خط زمان. `blender_export.py` اندازهٔ نما، زاویه و کجی، حرکت دوربین و سمتِ خط کنش را از خود Blender می‌خواند. `previs_gate.py EPISODE cameras` هر نما را با نقشه می‌سنجد و رد می‌کند اگر اندازه، زاویه یا حرکت با نقشه نخواند، یا دوربین بدون برنامه از خط ۱۸۰ درجه بپرد. `previs_gate.py EPISODE draft` جدول `05_previs/camera_sheet.csv` را می‌نویسد: آنچه هر دوربین Blender واقعاً می‌کند، برای برگهٔ Word صاحب پروژه. همین اطلاعات در `model_kit.json` هر نما به مدل ویدیو می‌رسد.
+
 ## سه‌بعدی کامل در Blender (انتخاب مالک برای هر قسمت، قانون ۲۰۲۶-۱۲-۲۱)
 
 پیش از شروع گام ۵ از مالک بپرس: «این قسمت در Blender سه‌بعدی کامل ساخته شود یا چیدمان ساده بس است؟» و جواب را در `05_previs/blender_mode.json` بنویس: `{"mode": "full3d" یا "layout", "decided_by": "owner", "date": "...", "why": "..."}`. عامل خودش انتخاب نمی‌کند.

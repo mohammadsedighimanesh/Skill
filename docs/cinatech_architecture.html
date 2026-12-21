@@ -141,6 +141,14 @@ main{counter-reset:sec}h2::before{counter-increment:sec;content:counter(sec,pers
 <li><code>previs_gate.py all</code> باید PASS شود؛ بعد «بله»ی تو در <code>previs_approval.json</code></li>
 </ol></div></div>
 
+<h2>نقشهٔ دوربین هر نما</h2>
+<div class="card"><ol class="steps">
+<li>پیش از ساختن دوربین‌ها، از روی دکوپاژ: <code>05_previs/camera_plan.csv</code> با ستون‌های <code>shot, shot_size, angle, move, axis, cross_line, note</code>.</li>
+<li>اندازهٔ نما: خیلی دور، دور، تمام‌قد، متوسط، متوسط نزدیک، نزدیک، خیلی نزدیک. زاویه: هم‌سطح چشم، بالا، پایین، عمود از بالا، از زمین، و کج (dutch). حرکت: ثابت، جلو، عقب، پهلو، کرین، چرخش، زوم.</li>
+<li>خط ۱۸۰ درجه: دو Empty <code>AXIS.نام.A</code> و <code>.B</code> روی دو شخصیت؛ پریدن از خط فقط با <code>cross_line yes</code>.</li>
+<li><code>blender_export.py</code> همه را از خود Blender می‌خواند؛ <code>previs_gate.py cameras</code> (تیک 05.02) با نقشه می‌سنجد؛ <code>draft</code> جدول <code>camera_sheet.csv</code> را برای برگهٔ Word می‌نویسد؛ زاویه و خط در <code>model_kit.json</code> به مدل ویدیو می‌رسد.</li>
+</ol></div>
+
 <h2>سه‌بعدی کامل در Blender (انتخاب تو برای هر قسمت)</h2>
 <div class="two">
 <div class="card"><b>پرسش اول مرحلهٔ ۵</b>

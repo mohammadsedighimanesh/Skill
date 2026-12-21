@@ -8,6 +8,8 @@ Conventions inside the .blend (one file per location, metres, real scale):
   * every character and every movable prop carries the custom property  ct_entity = its asset ID.
     Optional animated custom properties ct_state, ct_pose, ct_holding describe costume state, pose, held object.
   * every standing or resting place is an Empty named MARK.<name> (MARK.bench, MARK.table_left ...).
+  * every line of action (the 180-degree line between two characters) is two Empties AXIS.<name>.A and
+    AXIS.<name>.B; the export says on which side of it each camera stands, and the camera angle of each shot.
   * a prop in someone's hand is parented to that character (or has an active Child Of constraint): its mark
     becomes held:<asset ID>. A thing that is not in the scene at that moment has render visibility off: offscreen.
 Writes EPISODE/05_previs/layout/<blend name>.export.json and, with --render, one still for the first and the
@@ -115,6 +117,31 @@ def shot_size(h):
         if h <= limit:
             return name
     return "extreme close-up"
+
+
+def camera_angle(cm):
+    """Vertical angle and roll of the camera: eye level, high, low, overhead, worm's-eye; dutch when tilted."""
+    M = Matrix([cm[i:i + 4] for i in range(0, 16, 4)]).to_3x3()
+    fwd, right = -(M @ Vector((0, 0, 1))), M @ Vector((1, 0, 0))
+    pitch = math.degrees(math.asin(max(-1.0, min(1.0, fwd.normalized().z))))
+    roll = math.degrees(math.asin(max(-1.0, min(1.0, right.normalized().z))))
+    name = ("overhead" if pitch < -60 else "high" if pitch < -10 else "eye level" if pitch <= 10
+            else "low" if pitch <= 45 else "worm's-eye")
+    return {"name": name + (" dutch" if abs(roll) > 5 else ""), "pitch": round(pitch, 1), "roll": round(roll, 1)}
+
+
+def axis_sides(cm):
+    """Side of every line of action (AXIS.<name>.A -> AXIS.<name>.B, two Empties) the camera stands on."""
+    pos = Matrix([cm[i:i + 4] for i in range(0, 16, 4)]).translation
+    out = {}
+    for o in scene.objects:
+        if o.name.startswith("AXIS.") and o.name.endswith(".A"):
+            b = scene.objects.get(o.name[:-2] + ".B")
+            if b:
+                a, bb = o.matrix_world.translation, b.matrix_world.translation
+                z = (bb - a).cross(pos - a).z
+                out[o.name[5:-2]] = "left" if z > 0 else "right"
+    return out
 
 
 def camera_move(a, b, la, lb):
@@ -263,6 +290,7 @@ for i, m in enumerate(tl):
     rec = {"shot": m.name, "camera": cam.name, "frame_start": a, "frame_end": b, "lens": [ls, le],
            "sensor_width": round(cam.data.sensor_width, 3), "matrix_start": ms, "matrix_end": me,
            "camera_moves": ms != me or ls != le, "camera_move": camera_move(ms, me, ls, le), "guides": {},
+           "camera_angle": [camera_angle(ms), camera_angle(me)], "axis_side": [axis_sides(ms), axis_sides(me)],
            "entities": {e: {"start": es[e], "end": ee[e]} for e in es}, "renders": {}}
     for moment, fr in (("start", a), ("end", b)):
         f = still(fr, cam, f"{m.name}_{moment}.png") if render else layout / "renders" / f"{m.name}_{moment}.png"

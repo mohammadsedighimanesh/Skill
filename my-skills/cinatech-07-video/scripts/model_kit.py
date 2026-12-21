@@ -45,6 +45,7 @@ def main():
     kit = {"shot": shot, "location": loc["location"], "fps": loc["fps"], "resolution": loc["resolution"],
            "frames_total": rec["frame_end"] - rec["frame_start"] + 1,
            "camera": {"name": rec["camera"], "lens_mm": rec["lens"], "shot_size": rec["shot_size"], "move": rec["camera_move"],
+                      "angle": rec.get("camera_angle", []), "axis_side": rec.get("axis_side", []),
                       "matrix_start": rec["matrix_start"], "matrix_end": rec["matrix_end"]},
            "frames": [{"frame": int(r["frame"]), "clip": r["clip"], "beat": r["beat"], "file": r["file"], "sha256": r["sha256"]}
                       for r in table(root / "06_image" / "motion_frames.csv") if r["shot"] == shot],

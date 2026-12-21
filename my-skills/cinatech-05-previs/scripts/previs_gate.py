@@ -130,7 +130,7 @@ def c_cameras(root):
         want = (m.get(n) or {}).get("target_frames")
         if want and want != length:
             probs.append(f"{n}: {length} frames in Blender, {want} in the shot list")
-    return probs
+    return probs + [x for x in c_camplan(root) if x not in probs]  # tick 05.02 includes the camera plan
 
 
 def state_rows(root):
@@ -274,6 +274,64 @@ def c_renders(root):
     return probs
 
 
+SIZES = ("extreme long shot", "long shot", "full shot", "medium shot", "medium close-up", "close-up",
+         "extreme close-up")
+ANGLES = ("eye level", "high", "low", "overhead", "worm's-eye")
+MOVES = ("static", "push in", "pull back", "truck", "crane", "pan/tilt", "zoom in", "zoom out")
+
+
+def c_camplan(root):
+    """The director's camera plan of every shot (05_previs/camera_plan.csv, written from the decoupage) against the
+    camera actually built in Blender: shot size, angle, dutch, move, and the 180-degree line between shots."""
+    probs = []
+    m, ex, idx = by_shot(root, probs)
+    f = root / "05_previs" / "camera_plan.csv"
+    if not f.is_file():
+        return probs + ["no 05_previs/camera_plan.csv (shot, shot_size, angle, move, axis, cross_line, note): "
+                        "write the director's camera plan of every shot from the decoupage first"]
+    plan = {r.get("shot", ""): r for r in table(f)}
+    last_side = {}
+    for n in sorted(idx):
+        d, s = idx[n]
+        r = plan.get(n)
+        if not r:
+            probs.append(f"{n}: no row in camera_plan.csv")
+            continue
+        size, ang, mv = r.get("shot_size", "").lower(), r.get("angle", "").lower(), r.get("move", "").lower()
+        if size not in SIZES:
+            probs.append(f"{n}: shot_size '{size}' is not one of {', '.join(SIZES)}")
+        elif size not in [x.lower() for x in s.get("shot_size", [])]:
+            probs.append(f"{n}: planned {size}, Blender gives {' -> '.join(s.get('shot_size', []))}")
+        got = [a["name"] for a in s.get("camera_angle", [])]
+        if not got:
+            probs.append(f"{n}: no camera angle in the export (run blender_export.py again)")
+        else:
+            base = ang.replace(" dutch", "").strip()
+            if base not in ANGLES:
+                probs.append(f"{n}: angle '{ang}' is not one of {', '.join(ANGLES)} (add ' dutch' for a tilted frame)")
+            elif not any(g.replace(" dutch", "") == base for g in got):
+                probs.append(f"{n}: planned {ang} angle, Blender gives {' -> '.join(got)}")
+            elif ("dutch" in ang) != any("dutch" in g for g in got):
+                probs.append(f"{n}: planned {'a' if 'dutch' in ang else 'no'} dutch tilt, Blender gives {' -> '.join(got)}")
+        want = [x.strip() for x in mv.split("+") if x.strip()]
+        have = s.get("camera_move", {}).get("label", "")
+        if not want or any(x not in MOVES for x in want):
+            probs.append(f"{n}: move '{mv}' must be static or a + list of {', '.join(MOVES[1:])}")
+        elif want == ["static"] and have != "static" or want != ["static"] and any(x not in have for x in want):
+            probs.append(f"{n}: planned move {mv}, Blender camera does {have}")
+        ax = r.get("axis", "").strip()
+        if ax:
+            sides = s.get("axis_side", [{}, {}])
+            if ax not in sides[0]:
+                probs.append(f"{n}: axis {ax} is planned but there are no Empties AXIS.{ax}.A / .B in the Blender file")
+            else:
+                if ax in last_side and last_side[ax] != sides[0][ax] and r.get("cross_line", "").lower() not in ("yes", "y", "1"):
+                    probs.append(f"{n}: the camera jumps across the line {ax} ({last_side[ax]} -> {sides[0][ax]}); "
+                                 "keep the side, or plan the crossing (cross_line yes, with a move or a neutral shot)")
+                last_side[ax] = sides[-1].get(ax, sides[0][ax])
+    return probs
+
+
 def c_animatic(root):
     import shutil
     v = sorted((root / "05_previs").glob("animatic_v*.mp4"))
@@ -298,7 +356,8 @@ CHECKS = {"scenes": c_scenes, "cameras": c_cameras, "states": c_states, "motion"
 
 def token(root):
     files = sorted((root / "05_previs" / "layout").glob("*.export.json"))
-    files += [root / "05_previs" / "shot_states.csv", root / "05_previs" / "motion_plan.csv"]
+    files += [root / "05_previs" / "shot_states.csv", root / "05_previs" / "motion_plan.csv",
+              root / "05_previs" / "camera_plan.csv"]
     files += sorted((root / "05_previs").glob("animatic_v*.mp4"))[-1:]
     return hashlib.sha256("".join(sha(f) for f in files).encode()).hexdigest()
 
@@ -316,7 +375,17 @@ def draft(root):
                 for moment in ("start", "end"):
                     b = both[moment]
                     w.writerow([d["location"], n, o, moment, e, b["state"], b["mark"], b["pose"], b["holding"], "", "", ""])
+    cs = root / "05_previs" / "camera_sheet.csv"
+    with cs.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow("shot,camera,lens_mm,shot_size,angle,move,axis_side".split(","))
+        for n in sorted(idx):
+            s = idx[n][1]
+            w.writerow([n, s["camera"], " -> ".join(str(x) for x in s["lens"]), " -> ".join(s.get("shot_size", [])),
+                        " -> ".join(a["name"] for a in s.get("camera_angle", [])), s["camera_move"]["label"],
+                        "; ".join(f"{k}:{v}" for k, v in (s.get("axis_side") or [{}])[0].items())])
     print("wrote", out, "- marks are from Blender; fill action and path, then save it as shot_states.csv")
+    print("wrote", cs, "- what each Blender camera really does; compare it with camera_plan.csv")
     return probs
 
 
