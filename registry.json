@@ -849,7 +849,8 @@
     "اینترو",
     "زیرنویس متحرک",
     "کتاب به ویدیو",
-    "ویدیوی آموزشی"
+    "ویدیوی آموزشی",
+    "فانوس موشن"
    ],
    "triggers_en": [
     "motion graphics",
@@ -864,9 +865,10 @@
     "GSAP",
     "Manim",
     "After Effects",
-    "book to video"
+    "book to video",
+    "Fanoos Motion"
    ],
-   "intro": "For a whole piece from a topic, open `novarvand-Motion-00-Studio` first. For one part of a job use the matching stage. Plan first, then build with one engine.",
+   "intro": "For فانوس or Fanoos motion, open fanoos-Motion-00-Studio first. For other projects: For a whole piece from a topic, open `novarvand-Motion-00-Studio` first. For one part of a job use the matching stage. Plan first, then build with one engine.",
    "rules": [
     "Always open `filmguard` (FilmGuard) first and follow it at every stage: screenplay, storyboard, images, video or motion generation, review and assembly. Never create unplanned paid assets or retry without explicit approval.",
     "Pick the engine once: HyperFrames or Remotion for code video, GSAP for web, Manim for math, Three.js for 3D, After Effects or Lottie for designers. HyperFrames asks to send a usage note to its maker: answer no unless the owner agrees.",
@@ -1107,6 +1109,14 @@
       "client-revisions"
      ],
      "output": "client/"
+    },
+    {
+     "title": "خط مستقل فانوس از نقشه تا خروجی",
+     "skills": [
+      "fanoos-Motion-00-Studio"
+     ],
+     "note": "Open 00 first, then only the requested stage 01–06. Separate approval for the brand sample and multipart cuts.",
+     "output": "motion/chNN/ENN/06_export/"
     }
    ],
    "notes": [
@@ -6555,6 +6565,41 @@
    "domain": "film",
    "fa": "بازسازی یک قاب مرجع در Blender با برآورد دوربین، نور و کنترل راکورد",
    "source": "my-skills"
+  },
+  "fanoos-Motion-00-Studio": {
+   "domain": "motion",
+   "fa": "فانوس موشن، ادامهٔ فانوس، نقشهٔ فانوس را نشان بده",
+   "source": "my-skills"
+  },
+  "fanoos-Motion-01-Plan": {
+   "domain": "motion",
+   "fa": "نقشهٔ قسمت‌ها، تقسیم کتاب فانوس",
+   "source": "my-skills"
+  },
+  "fanoos-Motion-02-Script": {
+   "domain": "motion",
+   "fa": "متن فانوس، گفت‌وگوی دونفره، پوشش منبع",
+   "source": "my-skills"
+  },
+  "fanoos-Motion-03-Storyboard": {
+   "domain": "motion",
+   "fa": "استوری‌برد فانوس، دستور تصویر، طراحی نما",
+   "source": "my-skills"
+  },
+  "fanoos-Motion-04-Voice": {
+   "domain": "motion",
+   "fa": "صدای فانوس، زمان‌بندی واژه، گویندگی",
+   "source": "my-skills"
+  },
+  "fanoos-Motion-05-Build": {
+   "domain": "motion",
+   "fa": "ساخت فانوس، موشن و لب‌خوانی، فیلم پاک",
+   "source": "my-skills"
+  },
+  "fanoos-Motion-06-Export": {
+   "domain": "motion",
+   "fa": "خروجی فانوس بگیر، خروجی فانوس، برش ریلز فانوس",
+   "source": "my-skills"
   }
  },
  "system": [
@@ -11036,6 +11081,7 @@
   "cinatech-",
   "novarvand-",
   "filmguard",
-  "shot-reconstruction"
+  "shot-reconstruction",
+  "fanoos-Motion-"
  ]
 }

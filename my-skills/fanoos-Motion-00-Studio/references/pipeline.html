@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقشهٔ خط اسکیل فانوس موشن</title>
+<style>
+  :root{--bg:#0B1E28;--panel:#12303d;--panel2:#173b4a;--line:#2b5566;--gold:#E8A838;--text:#eef4f6;--mute:#a9c0c9;
+        --claude:#7cc4ff;--codex:#9be28f;--ext:#ffb37a;--owner:#E8A838;--pay:#ff8c8c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"IRANSansWeb","IRANSans","Vazirmatn",Tahoma,sans-serif;line-height:1.9}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:28px;margin:0 0 6px;color:var(--gold)}
+  h2{font-size:20px;margin:40px 0 12px;color:var(--gold)}
+  p.lead{color:var(--mute);margin:0 0 18px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .tag{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;border:1px solid currentColor;white-space:nowrap}
+  .claude{color:var(--claude)}.codex{color:var(--codex)}.ext{color:var(--ext)}.owner{color:var(--owner)}.pay{color:var(--pay)}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 8px}
+  .flow a{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;color:var(--text);text-decoration:none;font-size:14px}
+  .flow a:hover{border-color:var(--gold)}
+  .flow span{color:var(--gold)}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0}
+  .stage header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+  .num{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#0B1E28;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .stage h3{margin:0;font-size:19px}
+  .stage code,.mono{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:13px;color:#cfe6ee;background:#0d2732;padding:1px 6px;border-radius:6px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .box{background:var(--panel2);border-radius:12px;padding:10px 14px}
+  .box h4{margin:0 0 4px;font-size:14px;color:var(--gold)}
+  .box ul{margin:0;padding-inline-start:18px}
+  .box li{margin:2px 0}
+  .gate{margin-top:10px;border:1px dashed var(--gold);border-radius:12px;padding:8px 14px}
+  .gate b{color:var(--gold)}
+  .arrow{text-align:center;color:var(--gold);font-size:22px;margin:4px 0}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+  th{background:var(--panel2);color:var(--gold)}
+  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card h4{margin:0 0 6px;color:var(--gold)}
+  .parts{display:flex;gap:6px;margin-top:8px;direction:rtl}
+  .parts div{flex:1;background:var(--panel2);border-radius:8px;padding:6px;text-align:center;font-size:13px}
+  .note{color:var(--mute);font-size:13px}
+  .tree,.tree ul{list-style:none;margin:0;padding:0}
+  .tree ul{margin-inline-start:22px;border-inline-start:2px solid var(--line);padding-inline-start:16px}
+  .tree li{margin:8px 0;position:relative}
+  .tree ul>li::before{content:"";position:absolute;inset-inline-start:-16px;top:20px;width:14px;border-top:2px solid var(--line)}
+  .node{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;max-width:100%}
+  .node.q{border-color:var(--gold);color:var(--gold);font-weight:700}
+  .node.out{border-color:var(--codex)}
+  .node small{display:block;color:var(--mute);font-size:13px}
+  pre.dir{background:#0d2732;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:13px;line-height:1.7;color:#cfe6ee;margin:0}
+  pre.dir i{color:var(--mute);font-style:normal;unicode-bidi:isolate;direction:rtl}
+  @media(max-width:720px){.grid,.split{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>نقشهٔ خط اسکیل «فانوس موشن»</h1>
+<p class="lead">هفت اسکیل مستقل برای Claude و Codex · یک مرحلهٔ خروجی · انتشار دستی</p><p class="note"><!--STATUS--></p>
+
+<div class="legend">
+  <span class="tag claude">Claude انجام می‌دهد</span>
+  <span class="tag codex">Codex انجام می‌دهد</span>
+  <span class="tag ext">ابزار بیرونی</span>
+  <span class="tag owner">تصمیم یا تأیید شما</span>
+  <span class="tag pay">پولی، پیش از اجرا هزینه گفته می‌شود</span>
+</div>
+
+<div class="flow">
+  <a href="#s0">۰ میز پروژه</a><span>←</span>
+  <a href="#s1">۱ نقشهٔ قسمت‌ها</a><span>←</span>
+  <a href="#s2">۲ متن</a><span>←</span>
+  <a href="#s3">۳ استوری‌برد و تصویر</a><span>←</span>
+  <a href="#s4">۴ صدا</a><span>←</span>
+  <a href="#s5">۵ ساخت فیلم</a><span>←</span>
+  <a href="#s6">۶ خروجی</a>
+</div>
+
+<h2>قاعدهٔ انتخاب ابزار</h2>
+<div class="card">
+  <p style="margin:0">هر مرحله‌ای که ابزار بیرونی می‌خواهد، اول فایل <code>motion/brand.json</code> را می‌خواند. اگر ابزار و مدل آن مرحله قبلاً انتخاب شده باشد، با همان جلو می‌رود. اگر نشده باشد، <b>یک بار</b> از شما می‌پرسد: گزینه‌ها، مدل، هزینهٔ تخمینی، و اینکه چه چیزی به سرویس آنلاین فرستاده می‌شود. پاسخ شما ثبت می‌شود و تا پایان سری همان می‌ماند. هیچ ابزار پولی بدون «بله»ی شما اجرا نمی‌شود و عوض‌کردن مدل وسط سری تأیید تازه می‌خواهد، چون یکدستی قسمت‌ها را به هم می‌زند.</p>
+</div>
+
+<h2>مرحله‌ها</h2>
+
+<section class="stage" id="s0">
+  <header><div class="num">۰</div><h3>میز پروژه</h3><code>fanoos-Motion-00-Studio</code><span class="tag claude">Claude</span><span class="tag codex">Codex</span></header>
+  <div class="grid">
+    <div class="box"><h4>ورودی</h4><ul><li>کتاب، متن یا پوشهٔ پروژهٔ قبلی</li></ul></div>
+    <div class="box"><h4>کار</h4><ul><li>وضعیت پروژه را می‌خواند و از همان‌جا ادامه می‌دهد</li><li>مرحلهٔ درست را باز می‌کند</li><li>مشخصات برند و ابزارها را نگه می‌دارد</li></ul></div>
+    <div class="box"><h4>از شما می‌پرسد</h4><ul><li>مخاطب، زبان، قاب، میزبان‌ها</li><li>ابزار هر مرحله (جدول پایین صفحه)</li></ul></div>
+    <div class="box"><h4>خروجی</h4><ul><li><code>motion/state.json</code></li><li><code>motion/brand.json</code></li></ul></div>
+  </div>
+</section>
+<div class="arrow">↓</div>
+
+<section class="stage" id="s1">
+  <header><div class="num">۱</div><h3>نقشهٔ قسمت‌ها</h3><code>fanoos-Motion-01-Plan</code><span class="tag claude">Claude</span></header>
+  <div class="grid">
+    <div class="box"><h4>ورودی</h4><ul><li>فایل کتاب</li></ul></div>
+    <div class="box"><h4>کار</h4><ul><li>هر فصل را به قسمت‌های کوتاه تقسیم می‌کند</li><li>برای هر قسمت بخش منبع و طول تخمینی می‌نویسد</li><li>فصل‌ها را در چند فصلِ پخش دسته می‌کند</li></ul></div>
+    <div class="box"><h4>ابزار</h4><ul><li>بدون ابزار بیرونی، بدون هزینه</li></ul></div>
+    <div class="box"><h4>خروجی</h4><ul><li><code>motion/series_map.json</code></li><li>نقشهٔ قسمت‌ها در Word</li></ul></div>
+  </div>
+  <div class="gate"><b>دروازه:</b> شما نقشهٔ قسمت‌ها را تأیید می‌کنید.</div>
+</section>
+<div class="arrow">↓</div>
+
+<section class="stage" id="s2">
+  <header><div class="num">۲</div><h3>متن و گفت‌وگو</h3><code>fanoos-Motion-02-Script</code><span class="tag claude">Claude</span></header>
+  <div class="grid">
+    <div class="box"><h4>ورودی</h4><ul><li>یک قسمت از نقشه و بخش کتابش</li></ul></div>
+    <div class="box"><h4>کار</h4><ul><li>ساختار ثابت: قلاب، عنوان، سه پرده، جملهٔ یادگاری، جمع‌بندی، پایان</li><li>متن خودمانی برای گوش؛ عددها به حروف</li><li>تقسیم حرف بین دو میزبان؛ بودجهٔ واژه برای طول قسمت</li><li>جدول پوشش: هر مطلب کتاب کجای متن آمده</li></ul></div>
+    <div class="box"><h4>ابزار</h4><ul><li>بدون ابزار بیرونی، بدون هزینه</li><li>معرفی میزبان‌ها فقط از منبعی که شما می‌دهید</li></ul></div>
+    <div class="box"><h4>خروجی</h4><ul><li><code>src/E01.txt</code> و <code>.json</code></li><li>متن خواندنی در Word</li><li>تخمین هزینهٔ صدا</li></ul></div>
+  </div>
+  <div class="gate"><b>دروازه:</b> شما متن را می‌خوانید و تأیید می‌کنید. تغییر بعدی شمارهٔ خط‌ها را نگه می‌دارد تا فقط همان خط‌ها دوباره صدا شوند.</div>
+</section>
+<div class="arrow">↓</div>
+
+<section class="stage" id="s3">
+  <header><div class="num">۳</div><h3>استوری‌برد و تصویر</h3><code>fanoos-Motion-03-Storyboard</code><span class="tag claude">Claude</span><span class="tag ext">ابزار تصویر</span></header>
+  <div class="grid">
+    <div class="box"><h4>ورودی</h4><ul><li>متن تأییدشده</li></ul></div>
+    <div class="box"><h4>کار</h4><ul><li>جدول شات: هر خط چه تصویری و چه نوشته‌ای دارد</li><li>فهرست تصویرهای لازم؛ اول از تصویرهای موجود استفاده می‌شود</li><li>نوشتن دستور ساخت برای تصویرهای تازه</li><li>بازبینی تصویرهای ساخته‌شده: واقع‌گرا، بدون نوشتهٔ خوانا، جای خالی برای عنوان</li></ul></div>
+    <div class="box"><h4>ابزار (به انتخاب شما)</h4><ul><li>تصویر صحنه: Codex، Gemini یا سرویس دیگر</li><li>چهرهٔ میزبان‌ها: فقط عکس‌های تأییدشده</li><li>دستور ساخت را Claude می‌نویسد؛ ساخت با ابزار انتخابی</li></ul></div>
+    <div class="box"><h4>خروجی</h4><ul><li>جدول شات و سبک</li><li><code>CODEX_IMAGES_E01.md</code></li><li>پوشهٔ <code>images/</code> و برگهٔ تماس</li></ul></div>
+  </div>
+  <div class="gate"><b>دروازه:</b> شما سبک و تصویرها را تأیید می‌کنید. <span class="pay">اگر ابزار تصویر پولی باشد، تعداد و هزینه پیش از ساخت گفته می‌شود.</span></div>
+</section>
+<div class="arrow">↓</div>
+
+<section class="stage" id="s4">
+  <header><div class="num">۴</div><h3>صدا</h3><code>fanoos-Motion-04-Voice</code><span class="tag claude">Claude</span><span class="tag ext">ElevenLabs یا ابزار دیگر</span><span class="tag pay">پولی</span></header>
+  <div class="grid">
+    <div class="box"><h4>ورودی</h4><ul><li>متن تأییدشده</li><li>صداهای قفل‌شدهٔ برند</li></ul></div>
+    <div class="box"><h4>کار</h4><ul><li>بررسی قفل صداها</li><li>ساخت هر خط با صدای میزبان خودش</li><li>پردازش هر صدا فقط با زنجیرهٔ خودش، یک بار</li><li>هم‌ترازی بلندی، چسباندن با مکث، رونویسی ماشینی برای کنترل</li></ul></div>
+    <div class="box"><h4>ابزار (به انتخاب شما)</h4><ul><li>ElevenLabs با مدلی که فارسی را پشتیبانی کند</li><li>مدل فارسی محلی، رایگان، برای نسخهٔ آزمایشی</li><li>ضبط خودتان</li></ul></div>
+    <div class="box"><h4>خروجی</h4><ul><li><code>lines/</code>، <code>narration.wav</code></li><li><code>timing.json</code> با زمان هر واژه</li><li>فایل شنیدن و فهرست واژه‌های مشکوک</li></ul></div>
+  </div>
+  <div class="gate"><b>دروازه:</b> پیش از ساخت تعداد نویسه و هزینه گفته می‌شود. بعد شما می‌شنوید و تأیید می‌کنید. هر تکرار یعنی هزینهٔ دوباره و تأیید تازه.</div>
+</section>
+<div class="arrow">↓</div>
+
+<section class="stage" id="s5">
+  <header><div class="num">۵</div><h3>ساخت فیلم</h3><code>fanoos-Motion-05-Build</code><span class="tag codex">Codex</span><span class="tag ext">ابزار ویدیوی چهره</span><span class="tag pay">بخش چهره پولی</span></header>
+  <div class="grid">
+    <div class="box"><h4>ورودی</h4><ul><li>جدول شات، تصویرها، <code>timing.json</code></li></ul></div>
+    <div class="box"><h4>کار</h4><ul><li>موشن‌گرافیک روی زمان صدا با حروف شیشه‌ای</li><li>هر چیز روی واژه‌ای که نامش را می‌برد ظاهر می‌شود</li><li>زیرنویس، برچسب نام گوینده، سنجش خوانایی روی موبایل</li><li>بازبینی خودکار تا سه دور</li><li>برداشت‌های چهره‌دار شروع و پایان با هماهنگی لب</li></ul></div>
+    <div class="box"><h4>ابزار (به انتخاب شما)</h4><ul><li>موشن‌گرافیک: HyperFrames روی همین رایانه، رایگان</li><li>ویدیوی چهره و هماهنگی لب: Vivix، یا هر سایت و مدلی که شما بگویید</li><li>اسکیل نام سایت، مدل، وضوح و هزینه را می‌پرسد و ثبت می‌کند</li></ul></div>
+    <div class="box"><h4>خروجی</h4><ul><li><code>master_clean_1080p.mp4</code> بدون سر و ته</li><li><code>.srt</code> و برگهٔ تماس</li><li>پروژهٔ قابل ویرایش</li></ul></div>
+  </div>
+  <div class="gate"><b>دروازه:</b> اول نسخه با چهرهٔ ثابت ساخته می‌شود و هزینهٔ ویدیوی چهره برآورد می‌شود. با تأیید شما برداشت‌های چهره ساخته می‌شود. بعد پیش‌نمایش را تأیید می‌کنید.</div>
+</section>
+<div class="arrow">↓</div>
+
+<section class="stage" id="s6">
+  <header><div class="num">۶</div><h3>خروجی (یک مرحله)</h3><code>fanoos-Motion-06-Export</code><span class="tag codex">Codex</span></header>
+  <div class="grid">
+    <div class="box"><h4>شرط شروع</h4><ul><li>فیلم پاک، بدون سر و ته و واترمارک، تأیید نهایی شما را از نظر تصویر و کیفیت گرفته باشد</li></ul></div>
+    <div class="box"><h4>ورودی</h4><ul><li><code>master_clean_1080p.mp4</code></li><li><code>timing.json</code> و بستهٔ برند فانوس</li></ul></div>
+    <div class="box"><h4>کار، با یک فرمان</h4><ul><li>سنجش طول فیلم</li><li>افتتاحیه، پایان، واترمارک، امضای سایت و مشخصات میزبان‌ها</li><li>نسخهٔ یوتیوب و سایت</li><li>نسخه یا بخش‌های اینستاگرام</li><li>کاورها و متن انتشار</li></ul></div>
+    <div class="box"><h4>ابزار</h4><ul><li>FFmpeg روی همین رایانه، بدون هزینه</li><li>بدون بارگذاری؛ انتشار با شماست</li></ul></div>
+  </div>
+  <div class="gate"><b>دروازه:</b> فقط برای فیلم بلند: شما جدول نقطه‌های برش را تأیید می‌کنید، بعد همه‌چیز ساخته می‌شود.</div>
+</section>
+
+<h2>درخت تصمیم مرحلهٔ خروجی</h2>
+<div class="card">
+<ul class="tree">
+  <li><span class="node">فیلم پاکِ تأییدشده<small>بدون سر و ته، بدون واترمارک</small></span>
+    <ul>
+      <li><span class="node">۱. سنجش طول فیلم</span></li>
+      <li><span class="node">۲. یوتیوب و سایت<small>همیشه، با هر طولی؛ هرگز تکه نمی‌شود</small></span>
+        <ul>
+          <li><span class="node out">نسخهٔ کامل با کیفیت بالا<small>افتتاحیه، پایان، واترمارک، امضای سایت، مشخصات میزبان‌ها</small></span></li>
+          <li><span class="node out">نسخهٔ کامل کم‌حجم<small>برای سایت و بارگذاری سریع</small></span></li>
+          <li><span class="node out">یک کاور افقی</span></li>
+          <li><span class="node out">زیرنویس و فایل Word<small>عنوان، توضیح، برچسب‌ها، فصل‌بندی زمانی</small></span></li>
+        </ul>
+      </li>
+      <li><span class="node q">۳. اینستاگرام: طول با کارت‌ها پس از تنظیم حاشیه به سقف می‌رسد؟</span>
+        <ul>
+          <li><span class="node">نه<small>کمتر از سقف</small></span>
+            <ul>
+              <li><span class="node out">یک فایل عمودی، کل قسمت<small>با همان واترمارک، امضا و مشخصات</small></span></li>
+              <li><span class="node out">یک کاور عمودی</span></li>
+              <li><span class="node out">کپشن و هشتگ</span></li>
+            </ul>
+          </li>
+          <li><span class="node">بله<small>برابر یا بیشتر از سقف</small></span>
+            <ul>
+              <li><span class="node">پیشنهاد نقطه‌های برش<small>کمترین تعداد بخش، روی مرز شات، در سکوت بین دو جمله</small></span></li>
+              <li><span class="node q">تأیید شما</span></li>
+              <li><span class="node out">بخش ۱ از N، بخش ۲ از N، … هر کدام یک فایل عمودی زیر سقف<small>شروع: «قسمت n · بخش k از N» و عنوان بخش · از بخش دوم: «در بخش قبل …»<br>پایان: «بخش بعدی: …» و در بخش آخر «قسمت کامل در یوتیوب»<br>برچسب ثابت «قسمت n · بخش k از N» در تمام طول بخش</small></span></li>
+              <li><span class="node out">برای هر بخش یک کاور عمودی<small>هم‌خانواده؛ فقط شماره و عنوان بخش فرق دارد</small></span></li>
+              <li><span class="node out">برای هر بخش کپشن و هشتگ، و ترتیب انتشار روزانه</span></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><span class="node">۴. سنجش خروجی‌ها و گزارش<small>طول، اندازه، بلندی صدا، برگهٔ تماس</small></span></li>
+    </ul>
+  </li>
+</ul>
+</div>
+<p class="note">پرسش و پاسخش با هم می‌مانند؛ چیزی تکرار نمی‌شود و چیزی جا نمی‌ماند. حد سیاست انتشار تنظیم‌پذیر است. زیرنویس چسبیده پیش از چیدمان دوم از منبع خام جدا شود.</p>
+
+<h2>ساختار درختی اسکیل‌ها</h2>
+<pre class="dir">my-skills/
+├─ fanoos-Motion-00-Studio/        <i>میز پروژه، وضعیت، برند و ابزارها</i>
+│  ├─ SKILL.md
+│  └─ references/
+│     ├─ pipeline.html             <i>همین نقشه</i>
+│     ├─ brand.schema.json         <i>قالب brand.json: میزبان‌ها، صداها، قلم، رنگ، ابزارها، حدهای خروجی</i>
+│     └─ state.schema.json
+├─ fanoos-Motion-01-Plan/          <i>کتاب ← نقشهٔ قسمت‌ها</i>
+│  └─ SKILL.md
+├─ fanoos-Motion-02-Script/        <i>متن خودمانی و گفت‌وگوی دونفره</i>
+│  ├─ SKILL.md
+│  ├─ references/episode-structure.md
+│  └─ scripts/build_script.py      <i>txt ← json، شمارش واژه، تخمین هزینهٔ صدا</i>
+├─ fanoos-Motion-03-Storyboard/    <i>شات‌ها، متن روی تصویر، دستور تصویر</i>
+│  ├─ SKILL.md
+│  └─ references/look-rules.md     <i>حروف شیشه‌ای، تصویر واقع‌گرا، قاب امن</i>
+├─ fanoos-Motion-04-Voice/         <i>صدا و زمان‌بندی</i>
+│  ├─ SKILL.md
+│  └─ scripts/
+│     ├─ build_voice.py            <i>پردازش هر صدا، هم‌ترازی، چسباندن</i>
+│     └─ asr_check.py              <i>رونویسی ماشینی و زمان واژه‌ها</i>
+├─ fanoos-Motion-05-Build/         <i>فیلم پاک، بدون سر و ته</i>
+│  ├─ SKILL.md
+│  └─ references/
+│     ├─ build-rules.md
+│     └─ face-video.md             <i>برداشت‌های چهره: سایت، مدل، وضوح، هزینه</i>
+└─ fanoos-Motion-06-Export/        <i>خروجی، یک مرحله</i>
+   ├─ SKILL.md
+   ├─ references/publish-templates.md   <i>قالب عنوان، توضیح، کپشن، هشتگ</i>
+   └─ scripts/
+      ├─ fanoos_export.py          <i>دو دستور: plan و build</i>
+      ├─ brand_wrap.py             <i>افتتاحیه، پایان، واترمارک، امضا</i>
+      ├─ vertical.py               <i>چیدمان عمودی اینستاگرام</i>
+      ├─ covers.py                 <i>کاور یوتیوب و کاور هر بخش</i>
+      └─ check_exports.py          <i>سنجش خروجی‌ها</i>
+</pre>
+
+<h2>ساختار درختی پوشهٔ هر قسمت</h2>
+<pre class="dir">motion/
+├─ brand.json   state.json   series_map.json
+└─ ch01/E01/
+   ├─ 02_script/      <i>E01.txt، E01.json، متن Word، جدول پوشش</i>
+   ├─ 03_storyboard/  <i>جدول شات، دستور تصویر</i>
+   ├─ images/
+   ├─ 03_voice/       <i>lines/، narration.wav، timing.json</i>
+   ├─ 04_build/       <i>پروژهٔ قابل ویرایش</i>
+   ├─ 05_output/      <i>master_clean_1080p.mp4، زیرنویس، برگهٔ تماس</i>
+   └─ 06_export/v001/
+      ├─ E01_YOUTUBE_v001.mp4          <i>کامل، کیفیت بالا</i>
+      ├─ E01_WEB_v001.mp4              <i>کامل، کم‌حجم</i>
+      ├─ E01_YOUTUBE_v001.srt
+      ├─ E01_COVER_YOUTUBE_v001.jpg
+      ├─ E01-1of4_INSTAGRAM_v001.mp4   <i>یا یک فایل E01_INSTAGRAM اگر زیر سقف است</i>
+      ├─ E01-1of4_COVER_INSTAGRAM_v001.jpg
+      ├─ …                             <i>بخش‌های ۲ تا ۴ با کاورشان</i>
+      ├─ E01_INFO_YOUTUBE_v001.docx
+      ├─ E01_INFO_INSTAGRAM_v001.docx  <i>کپشن و هشتگ هر پست، ترتیب انتشار</i>
+      ├─ parts.json                    <i>نقطه‌های برش تأییدشده</i>
+      └─ export_report.json
+</pre>
+<p class="note">هر اجرا پوشهٔ نسخهٔ جدا دارد؛ پوشه‌بندی فعلی قسمت‌های ساخته‌شده عوض نمی‌شود.</p>
+
+<h2>جدول ابزارها: چه کسی، با چه چیزی</h2>
+<div class="tbl">
+<table>
+  <tr><th>کار</th><th>انجام‌دهنده</th><th>ابزار فعلی</th><th>مدل</th><th>هزینه</th><th>دادهٔ ارسالی</th></tr><tr><td colspan="6">اطلاعات ابزار از تنظیمات پروژه خوانده می‌شود.</td></tr></table>
+</div>
+<p class="note">ثبت یک ابزار مجوز پرداخت و بارگذاری نیست. انتخاب نهایی در <span class="mono">motion/brand.json</span> ثبت می‌شود.</p>
+
+</div>
+</body>
+</html>
