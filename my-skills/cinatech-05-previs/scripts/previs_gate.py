@@ -23,6 +23,16 @@ class Bad(Exception):
     pass
 
 
+
+def blender_mode(root):
+    """Owner's choice for the episode: 'full3d' (finished 3D render of every shot, the reference video for the video
+    model) or 'layout' (simple layout and guides only, e.g. some cartoons). None when not chosen yet."""
+    f = root / "05_previs" / "blender_mode.json"
+    if not f.is_file():
+        return None
+    m = json.loads(f.read_text(encoding="utf-8")).get("mode")
+    return m if m in ("full3d", "layout") else None
+
 def sha(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -232,6 +242,31 @@ def c_renders(root):
                 probs.append(f"{n}: {kind} guide changed after the export")
             elif frames_of(f) not in (None, length):
                 probs.append(f"{n}: {kind} guide has {frames_of(f)} frames, the shot has {length}")
+        # owner's rule 2026-12-21: when the owner chose "full3d" for this episode (05_previs/blender_mode.json), every
+        # shot has a finished 3D render (GPU) as its reference video and 5 ordered stills. "layout" needs only the guides.
+        mode = blender_mode(root)
+        if mode is None:
+            probs.append(f"{n}: the owner has not chosen the Blender mode (05_previs/blender_mode.json: full3d or layout)")
+            continue
+        if mode != "full3d":
+            if not s.get("subject") or not all(s.get("shot_size", ["", ""])):
+                probs.append(f"{n}: no character or object is in frame at the start or the end, so the shot size is unknown")
+            if not (board.is_dir() and any(x.name.startswith(n) and x.stat().st_size for x in board.iterdir())):
+                probs.append(f"{n}: no storyboard frame 05_previs/board/{n}_*.png")
+            continue
+        r3 = s.get("ref3d") or {}
+        v3 = r3.get("video")
+        if not v3 or not (root / v3["file"]).is_file():
+            probs.append(f"{n}: no finished 3D reference video (run blender_export.py --render --guides --full3d)")
+        elif sha(root / v3["file"]) != v3["sha256"]:
+            probs.append(f"{n}: 3D reference video changed after the export")
+        elif frames_of(root / v3["file"]) not in (None, length):
+            probs.append(f"{n}: 3D reference video has {frames_of(root / v3['file'])} frames, the shot has {length}")
+        st = r3.get("stills") or []
+        if [x.get("order") for x in st] != [1, 2, 3, 4, 5] or not all((root / x["file"]).is_file() for x in st):
+            probs.append(f"{n}: the five ordered 3D stills _ref3d_01 .. _05 are missing or out of order")
+        if r3.get("engine") == "BLENDER_WORKBENCH":
+            probs.append(f"{n}: the 3D reference was rendered with Workbench (grey); render it with Cycles or EEVEE")
         if not s.get("subject") or not all(s.get("shot_size", ["", ""])):
             probs.append(f"{n}: no character or object is in frame at the start or the end, so the shot size is unknown")
         if not (board.is_dir() and any(x.name.startswith(n) and x.stat().st_size for x in board.iterdir())):

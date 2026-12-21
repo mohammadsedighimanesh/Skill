@@ -187,7 +187,7 @@ After the episode image lock: `cinatech-05-previs` entry `match` (only for a com
 برای هر قسمت، راهنمای ../shot-reconstruction/references/motion.md را پیش از کار بخوان و بخش متناظر با مرحله را اجرا کن. این قاعده در تعارض با استثنای پایلوت یا سفارش صرفاً ابتدا و انتها برای همان قسمت اولویت دارد. شیت‌های کاراکتر و دکور، وضعیت تمام وسایل، مسیر و زمان کنش‌ها، عکس‌های میانی گویای هر حرکت و مرز کلیپ‌ها را برای کل قسمت کامل کن. تا بازبینی مستقل، تأیید صریح مالک روی برگهٔ تصویری Word کل قسمت، قفل قبلی و موفقیت ../shot-reconstruction/scripts/motion_gate.py هیچ کلیپ تولیدی نساز. در مرحلهٔ ویدیو تمام لحظه‌های مصوب و پیوستگی بین کلیپ‌ها را کنترل کن. VACE اختیاری است.
 
 ## قانون: تصویرها از روی Blender و زیر پالت
-[قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md) گام ۶ را اجرا کن. هر تصویر از روی رندر Blender همان نما ساخته می‌شود و ستون `camera` در `motion_frames.csv` نام دوربین Blender همان نما است. جعبه‌های رنگ در `06_image/color_boxes.csv` ثبت می‌شوند. پیش از تیک 06.02 اجرا کن:
+[قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md) گام ۶ را اجرا کن. هر تصویر از روی رندر Blender همان نما ساخته می‌شود و ستون `camera` در `motion_frames.csv` نام دوربین Blender همان نما است. جعبه‌های رنگ در `06_image/color_boxes.csv` ثبت می‌شوند. اگر حالت قسمت `full3d` است (`05_previs/blender_mode.json`)، تصویرهای هر نما از روی پنج عکس `05_previs/layout/ref3d/<نما>_ref3d_01..05.png` و به همان ترتیب ساخته می‌شوند تا نما به هم نریزد. پیش از تیک 06.02 اجرا کن:
 
     python -B scripts/image_gate.py EPISODE
 

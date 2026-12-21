@@ -1,6 +1,6 @@
 """Export the director's layout of ONE location from Blender. Run inside Blender, never by hand-typing numbers.
 
-  blender -b EPISODE/05_previs/layout/LOC01.blend --python-exit-code 1 -P blender_export.py -- EPISODE [--render] [--guides] [--tolerance 0.3]
+  blender -b EPISODE/05_previs/layout/LOC01.blend --python-exit-code 1 -P blender_export.py -- EPISODE [--render] [--guides] [--full3d] [--tolerance 0.3]
 
 Conventions inside the .blend (one file per location, metres, real scale):
   * one timeline marker per shot, named with the shot ID (SC01-SH003) and bound to that shot's camera
@@ -15,6 +15,10 @@ last frame of every shot from that shot's own camera. With --guides it also rend
 model-neutral guide videos any video model may need: <shot>_preview.mp4 (the staged motion from the shot camera)
 and <shot>_depth.mp4 (near = white, far = black). It also names the shot size (from how tall the main character
 is in frame) and the camera move (from the camera's real travel). It never saves or changes the .blend.
+With --full3d (owner's rule 2026-12-21, needed for every shot) it renders the shot as a finished 3D scene with
+its real materials and lights on the graphics card (Cycles with OptiX or CUDA, else EEVEE): <shot>_ref3d.mp4,
+the reference video every video model is given, and five stills in time order <shot>_ref3d_01.png .. _05.png
+(start, 25 %, 50 %, 75 %, end) that the pictures of cinatech-06-image are made from, in that order.
 """
 import bpy, sys, json, hashlib, re, os, math
 from mathutils import Vector, Matrix
@@ -28,6 +32,7 @@ if not argv:
 root = Path(argv[0]).resolve()
 render = "--render" in argv
 guides = "--guides" in argv
+full3d = "--full3d" in argv
 tol = float(argv[argv.index("--tolerance") + 1]) if "--tolerance" in argv else 0.3
 blend = Path(bpy.data.filepath).resolve()
 layout = root / "05_previs" / "layout"
@@ -174,6 +179,66 @@ def movie(a, b, cam, name, depth_far=None):
     return f
 
 
+def use_gpu():
+    """Cycles on the graphics card (OptiX, else CUDA). Returns the engine name used for the full 3D render."""
+    r = scene.render
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+            try:
+                prefs.compute_device_type = kind
+            except TypeError:
+                continue
+            prefs.get_devices()
+            gpus = [d for d in prefs.devices if d.type == kind]
+            if gpus:
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                r.engine = "CYCLES"
+                scene.cycles.device = "GPU"
+                return f"CYCLES-{kind}"
+    except KeyError:
+        pass
+    eng = {e.identifier for e in type(r).bl_rna.properties["engine"].enum_items}
+    r.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in eng else "BLENDER_EEVEE"
+    return r.engine
+
+
+def full3d_render(a, b, cam, shot):
+    """Finished 3D reference of one shot: video plus five ordered stills, from the shot's own camera."""
+    r = scene.render
+    keep = (r.engine, r.filepath, r.image_settings.media_type, r.image_settings.file_format, r.ffmpeg.format,
+            r.ffmpeg.codec, scene.frame_start, scene.frame_end, scene.camera, scene.frame_current)
+    out = {"engine": "", "video": None, "stills": []}
+    try:
+        out["engine"] = use_gpu()
+        scene.camera = cam
+        d = layout / "ref3d"
+        d.mkdir(parents=True, exist_ok=True)
+        r.image_settings.media_type = "IMAGE"
+        r.image_settings.file_format = "PNG"
+        for k, t in enumerate((0.0, 0.25, 0.5, 0.75, 1.0), 1):
+            fr = round(a + (b - a) * t)
+            scene.frame_set(fr)
+            f = d / f"{shot}_ref3d_{k:02d}.png"
+            r.filepath = str(f)
+            bpy.ops.render.render(write_still=True)
+            out["stills"].append({"order": k, "frame": fr, "file": f.relative_to(root).as_posix(), "sha256": sha(f)})
+        scene.frame_start, scene.frame_end = a, b
+        r.image_settings.media_type = "VIDEO"
+        r.image_settings.file_format = "FFMPEG"
+        r.ffmpeg.format, r.ffmpeg.codec = "MPEG4", "H264"
+        f = d / f"{shot}_ref3d.mp4"
+        r.filepath = str(f)
+        bpy.ops.render.render(animation=True)
+        out["video"] = {"file": f.relative_to(root).as_posix(), "sha256": sha(f)}
+    finally:
+        (r.engine, r.filepath, r.image_settings.media_type, r.image_settings.file_format, r.ffmpeg.format,
+         r.ffmpeg.codec, scene.frame_start, scene.frame_end, scene.camera, cur) = keep
+        scene.frame_set(cur)
+    return out
+
+
 def still(frame, cam, name):
     scene.frame_set(frame)
     scene.camera = cam
@@ -213,6 +278,15 @@ for i, m in enumerate(tl):
             f = movie(a, b, cam, f.name, far if kind == "depth" else None)
         if f.is_file():
             rec["guides"][kind] = {"file": f.relative_to(root).as_posix(), "sha256": sha(f)}
+    if full3d:
+        rec["ref3d"] = full3d_render(a, b, cam, m.name)
+    else:
+        old = layout / "ref3d" / f"{m.name}_ref3d.mp4"
+        stills = sorted((layout / "ref3d").glob(f"{m.name}_ref3d_0?.png")) if (layout / "ref3d").is_dir() else []
+        if old.is_file():
+            rec["ref3d"] = {"engine": "earlier run", "video": {"file": old.relative_to(root).as_posix(), "sha256": sha(old)},
+                            "stills": [{"order": int(p.stem[-2:]), "frame": None, "file": p.relative_to(root).as_posix(),
+                                        "sha256": sha(p)} for p in stills]}
     shots.append(rec)
 
 r = scene.render
@@ -224,4 +298,5 @@ data = {"schema": 1, "location": blend.stem, "blend": blend.relative_to(root).as
         "shots": shots}
 out = layout / (blend.stem + ".export.json")
 out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-print("EXPORTED", out, len(shots), "shots", "rendered" if render else "no render", "guides" if guides else "no guides")
+print("EXPORTED", out, len(shots), "shots", "rendered" if render else "no render", "guides" if guides else "no guides",
+      "full 3D" if full3d else "no full 3D")

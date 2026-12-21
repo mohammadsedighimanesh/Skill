@@ -8,6 +8,7 @@ length, and who is where in which costume holding what. Take from it what the ch
   start picture only ........ frames[0]                       (image-to-video models)
   start and end picture ..... frames[0] and frames[-1]        (first/last-frame models)
   several reference pictures  frames + the locked sheets      (multi-reference models)
+  reference video ........... ref3d.video, the finished 3D render of the shot (owner's rule: always given)
   control video ............. guides.depth or guides.preview  (depth / pose / video-to-video control)
 A model that takes less is given less; nothing new is made here and nothing is invented for a model.
 """
@@ -47,7 +48,7 @@ def main():
                       "matrix_start": rec["matrix_start"], "matrix_end": rec["matrix_end"]},
            "frames": [{"frame": int(r["frame"]), "clip": r["clip"], "beat": r["beat"], "file": r["file"], "sha256": r["sha256"]}
                       for r in table(root / "06_image" / "motion_frames.csv") if r["shot"] == shot],
-           "blender_renders": rec["renders"], "guides": rec["guides"],
+           "blender_renders": rec["renders"], "guides": rec["guides"], "ref3d": rec.get("ref3d", {}),
            "clips": [r for r in table(root / "05_previs" / "motion_plan.csv") if r["shot"] == shot],
            "states": [r for r in table(root / "05_previs" / "shot_states.csv") if r["shot"] == shot]}
     out = root / "shots" / shot / "model_kit.json"
