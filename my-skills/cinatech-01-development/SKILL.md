@@ -46,9 +46,17 @@ Start at the first sub-step whose input is missing: with a finished screenplay, 
 | 3 | Scenes | `script-scene-writer` | Not a short drama (then use `short-drama-write` instead) | `01_development/script_vNN.fountain` |
 | 4 | Dialogue | `sw-dialogue` | Film has speech; `N/A` for a dialogue-free film (record the reason) | Same script file, new version; `LINE-nnn` IDs |
 | 5 | Scene analysis | `direct-scene-breakdown` | Always | Beats and state changes per scene |
+| 5b | Purpose and movement audit: every scene has a job; every person, group, animal and carried object has an origin, a task, a path and an end state | internal method, `references/purpose-and-movement.md` | Always, also for a finished screenplay the owner brings; again after any script change | `01_development/movement_ledger_vNN.csv`, findings with proposed text |
 | 6 | Shot list | `shotlist-and-visual-breakdown` | Always | `01_development/shotlist_vNN.csv` |
 | 7 | Rights ledger rows and master spec draft | internal method | Always | Rights evidence, `master_spec.md` draft |
 | 8 | Gate A and lock request | `filmguard` | Always | Gate A result, owner lock |
+
+Internal method for step 5b (owner rule, 2026-12-24: nothing in the film is left without a reason, a destination or a task; checked from the first reading of the script). Read `references/purpose-and-movement.md` and follow it:
+
+1. Write one line per scene: what is different at its end and what it hands to the next scene. A scene with no such line is reported to the owner as a candidate to cut or merge.
+2. Fill the movement ledger: one row per mover per scene (person, crowd or group, animal, carried or moving object) with where it comes from, why it is there, its path and stops (each stop with a visible cause) and its end state or exit. A mover present in one scene is accounted for in the next.
+3. List every hole (left standing with no task, unaccounted for between scenes, moving with no origin or destination, contradictory geography or sun direction, script against shot note) with the smallest fix. A destination or task the text does not give is the owner's decision; offer one recommended option, never write it in as decided. No spoken line is added or changed in this pass.
+4. A second agent makes its own pass without seeing your findings; merge the two lists, show the owner the proposed text in place, apply after the answer.
 
 Internal method for step 6 (rules the shot list must satisfy, whatever the skill says):
 
@@ -92,6 +100,7 @@ Film type, destination, total budget or tools already in `state/project_state.js
 
 - `01_development/script_vNN.fountain`
 - `01_development/shotlist_vNN.csv` (fixed ID per shot, duration in frames, `cut` or `continuous` boundary, start and end state)
+- `01_development/movement_ledger_vNN.csv` (one row per mover per scene: origin, purpose, path and stops, end state) and the findings of the purpose and movement audit
 - `state/rights.csv` opening rows (entered by the coordinator from the evidence in `01_development/rights/`)
 - `01_development/master_spec.md` (draft; locked later in `cinatech-02-route` : feasibility)
 
@@ -105,6 +114,7 @@ Through the coordinator, using `state_check.py write`; never edit `state/` files
 
 FilmGuard Gate A (screenplay):
 
+- Every scene has a one-line job, and every person, group, animal and carried object in it has an origin, a task, a path and an end state in the movement ledger; no hole is left without a fix in the text or an owner decision recorded as left open (`references/purpose-and-movement.md`).
 - Every shot has a start state and an end state.
 - No unexplained relocation of a character, prop or light between shots.
 - Every shot has a fixed unique ID, a duration in frames and a `cut` / `continuous` boundary.
