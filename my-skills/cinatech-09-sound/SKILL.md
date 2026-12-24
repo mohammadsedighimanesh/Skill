@@ -65,7 +65,7 @@ Read the locked `edit.json` and watch `picture_lock_vNN.mp4`. For every needed s
 
 1. Place each locked voice take at the frames of its `LINE` in the edit (from the shot's `lines` and the edit item's `rec_in_f`).
 2. Use the take by id and sha256, not by file name. Do not change the wording or the performance; a text change goes back to `cinatech-04-voice`.
-3. Add short fades at clip edges, remove clicks, level lines against each other. No time stretching after picture lock: if a line does not fit, report it.
+3. Add short fades at clip edges, remove clicks, level lines against each other. No time stretching after picture lock: if a line does not fit, report it. One exception: a line on visible lips arrives already fitted to the model's mouth by `../shot-reconstruction/scripts/voice_fit.py` (new file, own sha256, accepted by the owner's ear); place that file and do not stretch it again.
 4. Where a mouth is visible, check sync at the first and last word; a visible mismatch is reported to `cinatech-08-post` entry `finish` (lip step), not fixed here by moving the picture.
 
 ### Internal method 2: mix and two-pass loudness

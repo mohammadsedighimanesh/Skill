@@ -21,7 +21,7 @@ Run once on 2026-12-24, one 12 s shot (E001 B018), Resolve Studio 21.2.1.7, Wind
 - Pick the aspect ratio from the picture: 2.39:1 cut a head or the sack, 2.00:1 kept both.
 
 ## Sound
-- Approved dialogue goes in at its approved times, model audio is removed, then check offset by cross-correlation (`sync.py`). Loudness by ebur128; balance by the owner's ear.
+- Approved dialogue goes in at its approved times (or fitted to visible lips, see T08 below), model audio is removed, then check offset by cross-correlation (`sync.py`). Loudness by ebur128; balance by the owner's ear.
 
 ## Extra person or object
 - `clean.py` patches a small area from neighbouring clean frames shifted by the measured camera drift. Look at every fourth frame in the final render.
@@ -31,7 +31,14 @@ Run once on 2026-12-24, one 12 s shot (E001 B018), Resolve Studio 21.2.1.7, Wind
 - A new take needs new sound timing: read heel contacts, sack landing and the cut frame from numbered contact sheets; never reuse the old frame numbers.
 - A one-frame smudge right after the cut was fixed by blending only the static background from the next frame, with a soft mask that stops before the hair.
 - For a slow push on a close shot set the Transform `Pivot` to the top edge, otherwise the hair is cut.
-- An approved line is not moved to fit a take. If a new take does not fit it, the take fails or the owner decides; check each line's offset separately.
+- An approved line is not moved as a block to fit a take. If the mouth is seen and the model says the same words, fit the voice to the lips with `voice_fit.py` (next section); otherwise the take fails or the owner decides. Check each line's offset separately.
+
+## Our voice on the model's lips (T08, 2026-12-24, accepted by the owner)
+- The owner refused a version whose mouths were repainted with LatentSync and accepted the untouched picture with the approved voice speed-fitted to it. Method: shot-reconstruction `references/video-guide.md`, step 15; tool `scripts/voice_fit.py`.
+- In Resolve: untouched take on V1 (ProRes copy, BT.709), `OUT_voice.wav` on the dialogue track, steps, sack, air and score on their own tracks. The score ducking must be rebuilt from the fitted voice, not from the old times.
+- Media pool items are found by file name: a changed stem needs a new file name (`_v2`, `_v3`) and a new timeline, or the old sound is used again.
+- Right after `ImportMedia` a clip's `Frames` property can still be empty: wait and read again (T08).
+- Final offsets are measured against the fitted voice file, not against the approved file.
 
 ## Ideas from outside, read 2026-12-24, NOT tested here
 From the captions of two channels (Artlist, Dankieft) and one Blender channel (theblenderender). Presenters' claims: nobody here saw or heard their results. Each idea was criticised before it was written here and stands in the reworded form that survived. Try one at a time and move a line up into the sections above only after a run of ours proves it. None of them may move an approved dialogue line, a cut or a locked frame count.

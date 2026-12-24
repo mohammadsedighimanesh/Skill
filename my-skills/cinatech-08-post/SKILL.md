@@ -89,7 +89,7 @@ The order is fixed; each step runs only if the film needs it.
 
 0. Before picture lock: test retime, cut handles and lip-repair feasibility. After lock, time must not change.
 1. Time changes and any effect that changes a face. They must settle before lip sync.
-2. Lip sync, only on used ranges. Local LatentSync (needs a front-facing, uncovered face; quality on Persian speech is UNVERIFIED) or `sync_so` in Higgsfield (cloud, paid, decisions 3 and 4). After any later change to a face, lip and identity are reviewed again.
+2. Lip sync, only on used ranges. First choice when the model says the same words as the approved line: leave the picture alone and fit the approved voice to the model's lips (`../shot-reconstruction/scripts/voice_fit.py`, method in its `references/video-guide.md` step 15; accepted by the owner on B018 T08, 2026-12-24). Do it before sound lock and hand the fitted file to `cinatech-09-sound`. Only if the words differ or the mouth is wrong: local LatentSync (needs a large, front-facing, uncovered face; on T08 it damaged small bearded and turning mouths and the owner refused it) or `sync_so` in Higgsfield (cloud, paid, decisions 3 and 4). After any later change to a face, lip and identity are reviewed again.
 3. VFX and background compositing. May run in parallel with 2 if it does not touch a face.
 4. Frame-rate conform. A separate decision. Interpolation only if needed, with the invented frames checked.
 5. Upscaling. A separate decision. Before final colour, so grain and sharpness are uniform. Only on used ranges plus handles. Tool as approved in `finish_profile`.
@@ -202,6 +202,7 @@ Mostly local and free. Cloud lip repair, VFX and upscaling need decisions 3 and 
 
 ## برداشت‌های ساخته‌شده با راهنمای حرکت (به‌روز ۲۰۲۶-۱۲-۲۴)
 - برداشتی که کُندتر از راهنماست در `take_qc.py` رد می‌شود و ساخت دوباره «بله»ی جدای مالک می‌خواهد؛ زمانش این‌جا کش نمی‌آید، مگر در نمای بی لب (L0) و با «بله»ی مالک.
+- لب درستِ مدل دوباره نقاشی نمی‌شود؛ صدای تأییدشده با آن تنظیم می‌شود (قدم ۱۵ راهنما، `voice_fit.py`).
 - اصلاح از ارزان به گران: وصلهٔ محلی (`../cinatech-tool-resolve/scripts/examples_B018/clean.py`)، ویرایش یک تکه با خود مدل، ساخت دوبارهٔ همان یک نما، ساخت دوبارهٔ کل. نمای جدا ساخته‌شده فقط وقتی وارد تدوین می‌شود که فریم‌های دو طرف هر اتصال برای چهره، لباس، آسمان، جهت نور و رنگ کنار هم دیده شده باشد.
 - برداشت‌های مدل‌های مختلف کدگذاری یکسان ندارند؛ تنظیم ورودی رنگ برای هر منبع از برچسب خود فایل (`ffprobe`) گذاشته شود.
 - حس دوربین روی دست فقط این‌جا و روی برداشتِ قبول‌شده امتحان می‌شود، پس از مرحلهٔ لب و پیش از دانه؛ در راهنمای Blender ساخته نمی‌شود.
