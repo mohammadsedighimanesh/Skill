@@ -40,6 +40,20 @@ Run once on 2026-12-24, one 12 s shot (E001 B018), Resolve Studio 21.2.1.7, Wind
 - Right after `ImportMedia` a clip's `Frames` property can still be empty: wait and read again (T08).
 - Final offsets are measured against the fitted voice file, not against the approved file.
 
+## Look sheet from T08 (outside idea, LABS `8DVWyRjdcXA` 2:50, reworded; NOT tested on a second shot)
+The outside creator measures other people's films and feeds the numbers to the model. Here the numbers come from our own accepted take and are used only to check and to match shots in Resolve. Tool: `shot-reconstruction/scripts/look_numbers.py` (median per shot, 8-bit scale, U/V 128 = neutral). T08, same crop 1920:960:0:60 for both files:
+
+| B018 T08 | YLOW | YAVG | YHIGH | SATAVG | UAVG | VAVG |
+|---|---|---|---|---|---|---|
+| raw take, shot 1 (wide, 1-214) | 57 | 113.5 | 167 | 11.2 | 123.7 | 133.5 |
+| raw take, shot 2 (king close, 215-288) | 57 | 115.7 | 205 | 8.8 | 125.3 | 131.7 |
+| graded cinematic_v3, shot 1 | 52 | 117.1 | 177 | 12.0 | 122.2 | 134.9 |
+| graded cinematic_v3, shot 2 | 56 | 126.7 | 213 | 7.8 | 124.6 | 131.9 |
+
+- Compare raw with raw and graded with graded, only for the same place, daylight and similar shot size: the two accepted shots of T08 already differ by 10 in YAVG and 36 in YHIGH, so a number alone never fails a take. A cave or night scene needs its own accepted sheet.
+- Crop the black bars away first, or YLOW reads 16.
+- No pass limit exists yet; write one only after two or three accepted shots. The owner's eye decides.
+
 ## Ideas from outside, read 2026-12-24, NOT tested here
 From the captions of two channels (Artlist, Dankieft) and one Blender channel (theblenderender). Presenters' claims: nobody here saw or heard their results. Each idea was criticised before it was written here and stands in the reworded form that survived. Try one at a time and move a line up into the sections above only after a run of ours proves it. None of them may move an approved dialogue line, a cut or a locked frame count.
 
