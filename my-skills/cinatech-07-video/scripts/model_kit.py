@@ -23,6 +23,44 @@ def table(p):
         return list(csv.DictReader(f))
 
 
+def continuity_review(root, shot):
+    """Read-only editorial context. Never pass adjacent images or notes to a provider automatically."""
+    d = root / "05_previs"
+    states = table(d / "shot_states.csv")
+    plans = table(d / "camera_plan.csv")
+    frames = table(root / "06_image" / "motion_frames.csv")
+    order = {}
+    for r in states:
+        order.setdefault(r["shot"], float(r["order"]))
+    sequence = sorted(order, key=order.get)
+    i = sequence.index(shot)
+    def edge(j, moment):
+        if not 0 <= j < len(sequence):
+            return None
+        key = sequence[j]
+        rows = [r for r in states if r["shot"] == key and r["moment"].lower() == moment]
+        candidates = [r for r in frames if r["shot"] == key]
+        if not rows or not candidates:
+            raise ValueError(f"{key}: missing locked frame or state for {moment}")
+        # Clip-local frame numbers may restart. Preserve each clip boundary for review.
+        groups = {}
+        for r in candidates:
+            groups.setdefault(r["clip"], []).append(r)
+        pick = min if moment == "start" else max
+        return {"shot": key, "moment": moment, "entities": rows,
+                "camera_plan": [r for r in plans if r["shot"] == key],
+                "clip_edges": [{k: r[k] for k in ("clip", "frame", "file", "sha256")}
+                               for group in groups.values() for r in [pick(group, key=lambda x: int(x["frame"]))]]}
+    review = {"local_review_only": True, "previous_end": edge(i-1, "end"),
+              "current_start": edge(i, "start"), "current_end": edge(i, "end"),
+              "next_start": edge(i+1, "start")}
+    tool_file = d / "shot_tools.csv"
+    if tool_file.is_file() and json.loads((d / "blender_mode.json").read_text(encoding="utf-8-sig"))["mode"] == "full3d":
+        review["tools"] = [r for r in table(tool_file) if r["shot"] == shot]
+    return review
+
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) != 3:
@@ -52,6 +90,11 @@ def main():
            "blender_renders": rec["renders"], "guides": rec["guides"], "ref3d": rec.get("ref3d", {}),
            "clips": [r for r in table(root / "05_previs" / "motion_plan.csv") if r["shot"] == shot],
            "states": [r for r in table(root / "05_previs" / "shot_states.csv") if r["shot"] == shot]}
+    try:
+        kit["continuity_review"] = continuity_review(root, shot)
+    except (OSError, KeyError, ValueError) as exc:
+        print("BLOCKED: incomplete continuity context", exc)
+        return 1
     out = root / "shots" / shot / "model_kit.json"
     out.write_text(json.dumps(kit, ensure_ascii=False, indent=1), encoding="utf-8")
     print("KIT", out, "|", len(kit["frames"]), "locked pictures |", ", ".join(kit["guides"]), "|", kit["camera"]["shot_size"][0], "|", kit["camera"]["move"]["label"])

@@ -3,6 +3,11 @@ name: cinatech-07-video
 description: "سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # ویدیو: تولید، بازبینی و انتخاب برداشت — cinatech-07-video
 
 برای ریگ شخصیت، انتقال حرکت، Kimodo یا راهنمای متحرک Blender، [روال ریگ و آزمون حرکت](../shot-reconstruction/references/kimodo-rig.md) را اجرا کن. وضعیت پل، موتور، متن‌خوان، کنترل اسکلت و رندر را جدا ثبت کن. آزمون فنی مجوز تولید قسمت نیست.
@@ -42,7 +47,7 @@ Add ✓ after the previous stage only if state records its acceptance. The numbe
 |---|---|---|
 | Clip plan: model, mode, interface, resolution, `target_frames`, `capability_ref`, budget | `cinatech-02-route` entry `final` (or a temporary scope from `pilot`) | BLOCKED. Send back to `cinatech-02-route`. Do not pick a model yourself. |
 | Every input the chosen mode needs (start frame, end frame, references) with review result PASS and a recorded sha256 | `cinatech-06-image`, `cinatech-03-assets` | BLOCKED. Send back to the providing hub. |
-| Motion reference video, when the plan asks for one | `cinatech-05-previs` entry `match` | BLOCKED until it exists, or `cinatech-02-route` changes the plan. |
+| Motion reference video, when the plan asks for one (with the motion-guide method: the Blender guide of every shot) | `cinatech-05-previs` entry `match` | BLOCKED until it exists, or `cinatech-02-route` changes the plan. |
 | In continuous motion: the previous clip has a take that is PASS and selected, and its `last_used_frame` is recorded | this hub, previous turn of the loop | Do not order this clip. Finish the previous clip first. |
 | Locked voice take, when the model is driven by audio | `cinatech-04-voice` | BLOCKED. |
 
@@ -114,14 +119,14 @@ Local models: the local route is the launchers listed in `G:\AI_Tools\MODELS.md`
 
 ## Ask the owner
 
-- Decision 3 and decision 4 for each request, with the estimate shown.
+- Decision 3 and decision 4 for each request, with the model, the resolution and the live estimate shown.
 - Which PASS take is selected, or that none is.
 - After an UNKNOWN request that reconciliation could not find: whether to send again.
 - Permission for a second attempt after a quality FAIL.
 
 ## Never ask
 
-Anything already in state: the model, mode, interface, resolution, duration, budget cap, the inputs, the join plan, the timeline fps.
+Anything already in state: the model, mode, interface, resolution, duration, budget cap, the inputs, the join plan, the timeline fps. Exception (2026-12-24): the model and the resolution of each paid take are said to the owner again at the yes.
 
 ## Outputs
 
@@ -177,7 +182,7 @@ A shot that the route plan fills with a still image, a title card or existing fo
 
 ## Cost and context
 
-Most expensive hub. A low-resolution draft is allowed only if the model has a "finalise" path from that draft. Keep one clip in context at a time; read only the skill of the current step.
+Most expensive hub. No low-resolution draft is made (owner's decision, 2026-12-24): the Blender guide is the draft. Keep one clip in context at a time; read only the skill of the current step.
 
 ## اول تمام تصاویر حرکت قسمت، سپس ویدیو
 برای هر قسمت، راهنمای ../shot-reconstruction/references/motion.md را پیش از کار بخوان و بخش متناظر با مرحله را اجرا کن. این قاعده در تعارض با استثنای پایلوت یا سفارش صرفاً ابتدا و انتها برای همان قسمت اولویت دارد. شیت‌های کاراکتر و دکور، وضعیت تمام وسایل، مسیر و زمان کنش‌ها، عکس‌های میانی گویای هر حرکت و مرز کلیپ‌ها را برای کل قسمت کامل کن. تا بازبینی مستقل، تأیید صریح مالک روی برگهٔ تصویری Word کل قسمت، قفل قبلی و موفقیت ../shot-reconstruction/scripts/motion_gate.py هیچ کلیپ تولیدی نساز. در مرحلهٔ ویدیو تمام لحظه‌های مصوب و پیوستگی بین کلیپ‌ها را کنترل کن. VACE اختیاری است.
@@ -189,5 +194,16 @@ Most expensive hub. A low-resolution draft is allowed only if the model has a "f
 
 برای H3 می‌توان به‌جای آن `-Episode EPISODE` را به `h3_video.ps1` داد، فقط اگر نسخهٔ آن رایانه این گزینه را دارد؛ اگر ندارد، همان فرمان H3 را از راه `gated_run.py` اجرا کن. اگر تیک‌های ۰ تا ۶ کامل نباشند فرمان اصلاً شروع نمی‌شود. دور زدن دروازه، حتی برای آزمایش همان قسمت، ممنوع است. ترتیب کار به مدل وابسته نیست: ورودی هر نما را برای هر مدلی از `python -B scripts/model_kit.py EPISODE SHOT_ID` بردار (تصویرهای قفل‌شده، رندرها و ویدیوهای راهنمای Blender، دوربین، طول، وضعیت‌ها) و فقط آنچه مدل می‌پذیرد را بده. در حالت `full3d` ویدیوی مرجع سه‌بعدی نما (`ref3d.video`) همیشه داده می‌شود، به Vivix و هر مدلی که ویدیوی مرجع می‌پذیرد. متن کامل: [قانون پیش‌تولید](../cinatech-tool-state/references/preproduction-law.md).
 
+(به‌روز ۲۰۲۶-۱۲-۲۴) برداشت آزمایشگاهی، یعنی برداشتی که خروجی‌اش وارد قسمت نمی‌شود: در آزمون B018، به دستور مالک (۲۰۲۶-۱۲-۲۳)، از راه `../shot-reconstruction/scripts/package_gate.py` با همهٔ ردیف‌ها PASS، بازبین دوم و «بله»ی جدای مالک برای همان یک برداشت فرستاده شد، نه از راه `gated_run.py`. خروجی آزمایشگاهی در برش قسمت نمی‌نشیند مگر همان نما بعداً از دروازهٔ قسمت بگذرد. `gated_run.py` هنوز هر فرمان Higgsfield را برای قسمت رد می‌کند (بند LOCAL_3D_HOLD)؛ برداشتن آن بند تصمیم مالک است و تا آن موقع ساخت نمای قفل‌شدهٔ قسمت با Higgsfield BLOCKED می‌ماند.
+
 ## کاربرد ابزارها در نمای سه‌بعدی کامل
 در full3d انتخاب VACE را با shot_tools.csv تطبیق بده. planned به معنای اجرای ویدیو نیست. فقط پس از قفل معتبر و انتخاب VACE خروجی واقعی را تولید و جداگانه ثبت کن. [راهنمای شش ابزار و ثبت شواهد](../shot-reconstruction/references/shot-tools.md)
+
+## راکورد در پروژهٔ سیناتک
+[مسیر مشترک Blender و Higgsfield](../blender-higgsfield-film/references/cinatech-review.md) را در مرحلهٔ مربوط بخوان. اولویت با نسخهٔ قفل‌شدهٔ پروژه و دروازهٔ جاری سیناتک است. اتود، سبک نمونه، مدل پیش‌فرض و هزینهٔ آموزشی جای تصمیم مصوب را نمی‌گیرند.
+
+
+## ساخت با راهنمای حرکت
+قدم‌های ۱۱ تا ۱۶ [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md) را اجرا کن: متن با زمان‌های `beats.csv`، دروازهٔ `package_gate.py` و بازبین دوم، قیمت تازه و «بله»ی جدای مالک، یک برداشت، کنترل عددی با `take_qc.py` و `lip_table.py`، پایان‌بندی و ثبت درس تازه. بستهٔ FAIL یا UNVERIFIED فرستاده نمی‌شود و بدون نقشهٔ حرکتِ PASS و دیده‌شده به دست مالک، درخواست پولی فرستاده نشود. مدل تا آمدن مدل تازه: Seedance 2.6 Flash یا Happy Wan (تصمیم مالک، ۲۰۲۶-۱۲-۲۴)؛ Happy Wan Prime استفاده نمی‌شود.
+
+(به‌روز ۲۰۲۶-۱۲-۲۴) پیش‌نویس کم‌وضوح (480p) گرفته نمی‌شود. متن ویدیو در روش راهنمای متحرک طبق قدم ۱۱ همان راهنما نوشته می‌شود و بر اسکیل‌های عمومی پرامپت مقدم است. در متن یک جملهٔ داوریِ محدود می‌آید (راهنما برای دوربین، قاب، برش و جای آدم‌ها؛ عکس‌ها برای ظاهر؛ زمان گفتار و صدا همان که نوشته شده)، آدم‌های هر نما با بازهٔ حضورشان، و وقت روز یک بار و مثبت؛ هدف چشم هر گوینده و شنونده قاعدهٔ بیرونی است و فقط وقتی می‌آید که قاعدهٔ بیرونیِ همان برداشت باشد. دروازه دوازده ردیف دارد و ردیف سیزدهم («فقط یک تغییر») وقتی `compare` هست، از جمله بی‌صدا بودن راهنما، واژه‌های وقت روز، یک کار برای هر مرجع و ساخته‌شدن عکس‌ها از همین نسخهٔ راهنما. پس از بارگذاری و پیش از ساخت، ترتیب و نقش رسانه‌ها از پاسخ خود سرویس خوانده شود. پیش از هر تلاش دوباره نردبان اصلاح طی شود: وصلهٔ محلی، ویرایش یک تکه، ساخت دوبارهٔ همان یک نما، و آخر ساخت دوبارهٔ کل؛ هر کدام با «بله»ی جدا. در هر برداشت پولی فقط یکی از قاعده‌های «بیرونی، آزموده‌نشده» امتحان شود. این حد برای قاعده‌ای است که متن، عکس یا راهنمای فرستاده‌شده را عوض می‌کند؛ کنترل و ثبت همیشه انجام می‌شود.

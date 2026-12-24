@@ -1,0 +1,56 @@
+[
+ {
+  "id": "Siamak",
+  "fa": "سیامک",
+  "object": "T_Siamak",
+  "role": "person",
+  "look": "T_head_Siamak",
+  "shown": "Siamak volume"
+ },
+ {
+  "id": "Elder",
+  "fa": "پیرمرد",
+  "object": "T_Elder",
+  "role": "person",
+  "look": "T_head_Elder",
+  "shown": "Elder volume"
+ },
+ {
+  "id": "Carrier",
+  "fa": "مسافر با کوله",
+  "object": "T_Carrier",
+  "role": "person",
+  "look": "T_head_Carrier",
+  "shown": "Carrier volume"
+ },
+ {
+  "id": "Woman",
+  "fa": "مسافر دوم",
+  "object": "T_Woman",
+  "role": "person",
+  "look": "T_head_Woman",
+  "shown": "Woman volume"
+ },
+ {
+  "id": "King",
+  "fa": "کیومرث",
+  "object": "T_King",
+  "role": "person",
+  "look": "T_head_King"
+ },
+ {
+  "id": "Boy",
+  "fa": "کودک",
+  "object": "T_Boy",
+  "role": "person",
+  "look": "T_head_Boy"
+ },
+ {
+  "id": "Sack",
+  "fa": "کیسه",
+  "object": "Sack",
+  "role": "prop",
+  "heavy": true,
+  "carrier": "Siamak"
+ }
+]

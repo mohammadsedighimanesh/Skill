@@ -58,6 +58,8 @@ Internal method for step 6 (rules the shot list must satisfy, whatever the skill
 4. Give every shot a start state and an end state (who is where, holding what, in what pose and light). No unexplained relocation between consecutive shots.
 5. Give every spoken sentence an ID `LINE-nnn` and reference it from the shot that carries it.
 6. Note per shot whether a mouth is visible in close-up, whether there is a group or crowd, and whether camera or body motion is complex. `cinatech-02-route` needs these three; do not choose a model here.
+7. For every visible person, passers-by included, and every moving prop, write in the shot row: where it comes from, where it goes and why, when it stops or turns, what it looks at, what it holds. A destination must agree with the text and the map of the place. If the text does not say, ask the owner; do not invent it. `cinatech-05-previs` builds the motion map from these lines (`../shot-reconstruction/references/video-guide.md`).
+8. Put in a shot only the people the locked text places there; never add extras for atmosphere, because each of them needs a route in previs. Mark any shot that needs all three at once: a precise camera move, a precise hand action and a readable speaking face. At storyboard, before the lock, show the owner two choices for such a shot: accept the risk, or add a short insert. After the lock the shot list, the frame counts and the line times change only by the owner's decision (`../shot-reconstruction/references/video-guide.md`, steps 1 and 2; the first sentence is our own lesson from B018, the marking of heavy shots is an outside idea, not tested here yet).
 
 Internal method for step 7 (templates, not skills):
 

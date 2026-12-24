@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسکیل سیناتک، آن‌طور که امروز هست</title>
+<style>
+:root{
+  --stone:#E7EBEE; --panel:#F7F9FA; --ink:#18222F; --mute:#566372; --line:#C5CED6;
+  --lapis:#20407A; --firoozeh:#17877F; --zafaran:#C4902A; --ronas:#A5342C; --fresh:#DDEEEC;
+  --display:"B Titr","B Yekan","Segoe UI",Tahoma,sans-serif;
+  --body:"B Yekan","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:18px;scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--body);line-height:1.95}
+.wrap{max-width:66rem;margin:0 auto;padding-inline:1.4rem}
+.en{font-family:"Segoe UI",Tahoma,sans-serif;font-size:.9em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+code{font-family:"Segoe UI",Tahoma,sans-serif;font-size:.86em;direction:ltr;unicode-bidi:isolate;background:#DCE2E7;padding:.05em .4em;border-radius:3px;white-space:nowrap}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.5;margin:0}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);color:var(--lapis);text-wrap:balance}
+h2{font-size:1.75rem;color:var(--lapis);margin-bottom:.5rem}
+h3{font-size:1.25rem}
+p{margin:.5rem 0;max-width:44rem}
+a{color:var(--lapis)}
+:focus-visible{outline:3px solid var(--zafaran);outline-offset:3px}
+section{padding-block:2.6rem;border-top:1px solid var(--line)}
+
+/* سربرگ و خط تولید */
+.hero{padding-block:3.2rem 2.2rem}
+.hero .lead{font-size:1.12rem;margin-top:1rem}
+.railbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-top:1.8rem;padding:1.4rem 1rem 1rem;overflow-x:auto}
+.rail{display:grid;grid-template-columns:repeat(12,minmax(4.6rem,1fr));min-width:57rem;position:relative}
+.rail::before{content:"";position:absolute;top:1.15rem;right:4.2%;left:4.2%;height:3px;background:var(--lapis)}
+.st{position:relative;text-align:center;text-decoration:none;color:var(--ink);padding:0 .25rem .2rem;border-radius:4px}
+.st b{display:block;width:2.4rem;height:2.4rem;margin:0 auto .45rem;border-radius:50%;background:var(--panel);border:3px solid var(--lapis);color:var(--lapis);font-family:var(--display);font-size:1.1rem;line-height:2.15rem}
+.st.upd b{background:var(--firoozeh);border-color:var(--firoozeh);color:#fff}
+.st:hover b{box-shadow:0 0 0 4px rgba(32,64,122,.18)}
+.st span{display:block;font-size:.84rem;line-height:1.5}
+.st small{display:block;font-size:.74rem;color:var(--mute);line-height:1.45;margin-top:.35rem}
+.st small::before{content:"";display:inline-block;width:.48rem;height:.48rem;background:var(--zafaran);transform:rotate(45deg);margin-left:.35rem}
+.heart{grid-column:6/9;margin-top:.9rem;border-top:4px solid var(--zafaran);padding:.35rem .4rem 0;text-align:center;font-size:.86rem;line-height:1.6}
+.heart strong{font-family:var(--display);font-weight:700}
+.keys{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;font-size:.86rem;color:var(--mute);margin:1rem 0 0;padding:0;list-style:none}
+.keys i{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;margin-left:.4rem;vertical-align:-.15rem;border:3px solid var(--lapis)}
+.keys i.u{background:var(--firoozeh);border-color:var(--firoozeh)}
+.keys i.d{border:0;border-radius:0;width:.55rem;height:.55rem;background:var(--zafaran);transform:rotate(45deg);vertical-align:.05rem}
+
+/* سه واقعیت و پنج تصمیم */
+.three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.2rem;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.three div{padding:1rem 1.1rem 1.1rem;border-left:1px solid var(--line)}
+.three div:last-child{border-left:0}
+.three h3{border-bottom:4px solid var(--c);padding-bottom:.3rem;margin-bottom:.5rem}
+.three p{font-size:.95rem;margin:.2rem 0}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0 0;padding:0;list-style:none;counter-reset:d}
+.five li{counter-increment:d;background:var(--ink);color:#fff;border-radius:6px;padding:.6rem .8rem;font-size:.92rem;line-height:1.6}
+.five li::before{content:counter(d,persian);display:block;font-family:var(--display);color:#E3C377;font-size:1.05rem}
+
+/* دوازده مرحله */
+.bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:.6rem}
+button{font:inherit;font-size:.9rem;background:var(--lapis);color:#fff;border:0;border-radius:4px;padding:.3rem 1.1rem;cursor:pointer}
+button:hover{background:#17305c}
+button[aria-pressed="true"]{background:var(--firoozeh)}
+.stages{list-style:none;margin:1.6rem 0 0;padding:0;border-right:3px solid var(--lapis)}
+.stages>li{position:relative;padding:.2rem 2.6rem 1.8rem 0;scroll-margin-top:1rem}
+.stages .n{position:absolute;right:-1.3rem;top:0;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--lapis);color:#fff;font-family:var(--display);font-size:1.15rem;line-height:2.6rem;text-align:center}
+.stages h3{padding-top:.25rem}
+.stages h3 code{font-size:.66em;margin-right:.5rem;font-weight:400}
+.job{margin:.25rem 0 .7rem}
+.cells{display:grid;grid-template-columns:1fr 1fr 1.7fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.cells>div{padding:.7rem .95rem .8rem;border-left:1px solid var(--line);font-size:.93rem;line-height:1.8}
+.cells>div:last-child{border-left:0;background:var(--fresh)}
+.cells h4{font-family:var(--body);font-size:.8rem;color:var(--mute);font-weight:400;margin:0 0 .15rem}
+.cells ul{margin:0;padding-right:1.05rem}
+.cells li{margin:.1rem 0}
+.same{color:var(--mute)}
+.onlynew .job,.onlynew .cells>div:not(:last-child){display:none}
+.onlynew .cells{grid-template-columns:1fr}
+.tag{font-size:.8rem;color:#8a6412;white-space:nowrap}
+
+/* جدول‌ها */
+.four{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1.2rem;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.four div{padding:1rem 1.1rem 1.1rem;border-left:1px solid var(--line)}
+.four div:last-child{border-left:0}
+.four h3{border-bottom:4px solid var(--c);padding-bottom:.3rem;margin-bottom:.5rem}
+.four p{font-size:.95rem;margin:.2rem 0}
+.tablebox{overflow-x:auto;margin-top:1rem}
+table{border-collapse:collapse;width:100%;min-width:48rem;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:right;vertical-align:top;line-height:1.75}
+th{background:var(--ink);color:#fff;font-weight:400}
+td:first-child{font-family:var(--display);font-size:.95rem;width:19%}
+.was{color:var(--mute)}
+.now{background:var(--fresh)}
+.plain{padding-right:1.2rem;max-width:46rem}
+.plain li{margin:.3rem 0}
+.sum{font-size:1.08rem;border-right:4px solid var(--zafaran);padding-right:.9rem;margin-top:1rem}
+.next{list-style:none;counter-reset:nx;margin:1.2rem 0 0;padding:0;max-width:46rem}
+.next li{counter-increment:nx;position:relative;padding:.35rem 2.4rem .35rem 0;border-bottom:1px solid var(--line)}
+.next li::before{content:counter(nx,persian);position:absolute;right:0;top:.45rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--lapis);color:#fff;font-family:var(--display);font-size:.9rem;line-height:1.8rem;text-align:center}
+.next li.own::before{border-radius:2px;background:var(--zafaran);transform:rotate(45deg);content:"";width:1.1rem;height:1.1rem;right:.3rem;top:.8rem}
+.next li.own{background:#F1E3C2}
+footer{padding-block:2rem 3rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mute)}
+footer li{word-break:break-all}
+
+@media (max-width:820px){
+  html{font-size:16.5px}
+  .three,.cells{grid-template-columns:1fr}
+  .three div,.cells>div{border-left:0;border-bottom:1px solid var(--line)}
+  .three div:last-child,.cells>div:last-child{border-bottom:0}
+  .four{grid-template-columns:1fr 1fr} .four div:nth-child(2){border-left:0} .four div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .five{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}.railbox{overflow:visible}button{display:none}.stages>li{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <h1>اسکیل سیناتک، آن‌طور که امروز هست</h1>
+  <p class="lead">دوازده مرحله از ایده تا خروجی. در ۲۰۲۶-۱۲-۲۴ یازده مرحله از دوازده و دو ابزار کمکی با آنچه از هفت برداشت <span class="en">B018</span>، آموزش‌های رسمی، سه کانال و نقد ۱۴ پیشنهاد به دست آمد هماهنگ شدند. این صفحه می‌گوید هر مرحله چه می‌کند، مالک کجا تأیید می‌کند و چه چیزی تازه است.</p>
+
+  <div class="railbox">
+    <nav class="rail" aria-label="دوازده مرحلهٔ سیناتک">
+      <a class="st upd" href="#s0"><b>۰</b><span>شروع و ادامه</span></a>
+      <a class="st upd" href="#s1"><b>۱</b><span>فیلمنامه و فهرست نما</span><small>قفل متن</small></a>
+      <a class="st upd" href="#s2"><b>۲</b><span>مدل و بودجه</span><small>برنامه و سقف خرج</small></a>
+      <a class="st upd" href="#s3"><b>۳</b><span>شخصیت، لباس، مکان</span><small>قفل دارایی</small></a>
+      <a class="st upd" href="#s4"><b>۴</b><span>گفتار</span><small>قفل هر جمله</small></a>
+      <a class="st upd" href="#s5"><b>۵</b><span>چیدمان و راهنمای <span class="en">Blender</span></span><small>تأیید راهنما</small></a>
+      <a class="st upd" href="#s6"><b>۶</b><span>قاب‌های همهٔ نماها</span><small>قفل تصویری قسمت</small></a>
+      <a class="st upd" href="#s7"><b>۷</b><span>ساخت ویدیو</span><small>«بله» برای هر برداشت</small></a>
+      <a class="st upd" href="#s8"><b>۸</b><span>تدوین، رنگ، مستر</span><small>قفل تصویر</small></a>
+      <a class="st upd" href="#s9"><b>۹</b><span>افکت، موسیقی، میکس</span><small>قفل صدا</small></a>
+      <a class="st upd" href="#s10"><b>۱۰</b><span>کنترل کیفیت</span><small>تأیید مستر</small></a>
+      <a class="st" href="#s11"><b>۱۱</b><span>تیتراژ و خروجی‌ها</span><small>تأیید خروجی‌ها</small></a>
+      <div class="heart"><strong>قلب اسکیل:</strong> همه‌چیز در <span class="en">Blender</span> معلوم می‌شود، عکس‌ها از همان راهنما ساخته می‌شوند، ویدیو فقط پس از دروازه</div>
+    </nav>
+    <ul class="keys">
+      <li><i class="u"></i>در این به‌روزرسانی عوض شد</li>
+      <li><i></i>بی‌تغییر</li>
+      <li><i class="d"></i>جایی که مالک تأیید می‌کند</li>
+      <li>روی هر شماره بزنید تا همان مرحله باز شود</li>
+    </ul>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>اسکیل در سه جمله</h2>
+  <div class="three">
+    <div style="--c:var(--lapis)"><h3>دوازده مرحله</h3><p>هر مرحله یک اسکیل جدا دارد و یک خروجی قفل‌شدنی می‌دهد. مرحلهٔ بعد فقط روی خروجی قفل‌شدهٔ قبلی کار می‌کند.</p></div>
+    <div style="--c:var(--firoozeh)"><h3>یک روش برای ساخت نما</h3><p>متن کامل روش فقط یک جاست: <code>shot-reconstruction/references/video-guide.md</code>، شانزده قدم. هر مرحله فقط سهم خودش را از آن اجرا می‌کند.</p></div>
+    <div style="--c:var(--zafaran)"><h3>عدد پیش از نظر</h3><p>پیش از ارسال، پس از برداشت و پیش از تأیید، ابزار خودکار می‌سنجد و یک بازبینِ دوم می‌بیند. تا قبول نشده، کسی نمی‌نویسد «کنترل شد».</p></div>
+  </div>
+  <p style="margin-top:1.4rem">مالک پنج تصمیم جدا دارد و هیچ‌کدام جای دیگری را نمی‌گیرد. «ادامه بده» اجازهٔ خرج یا انتشار نیست.</p>
+  <ol class="five">
+    <li>قبولی فنی</li>
+    <li>انتخاب هنری</li>
+    <li>اجازهٔ ارسال به سرویس بیرونی</li>
+    <li>اجازهٔ خرج</li>
+    <li>اجازهٔ انتشار</li>
+  </ol>
+</section>
+
+<section class="wrap" id="stages">
+  <h2>دوازده مرحله، یکی‌یکی</h2>
+  <div class="bar">
+    <p style="margin:0">ستون سبز هر مرحله همان چیزی است که در این به‌روزرسانی به اسکیل آن مرحله اضافه شد.</p>
+    <button type="button" id="only" aria-pressed="false">فقط تازه‌ها را نشان بده</button>
+  </div>
+
+  <ol class="stages" id="list">
+    <li id="s0"><b class="n">۰</b>
+      <h3>شروع و ادامهٔ پروژه <code>cinatech-00-studio</code></h3>
+      <p class="job">وضعیت پروژه را می‌خواند، قفل هماهنگ‌کننده را می‌گیرد، هش فایل‌ها را می‌سنجد و می‌گوید مرحلهٔ بعد کدام است.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>جدول دوازده مرحله با وضعیت هر کدام، و فهرست کارهای باز.</div>
+        <div><h4>مالک تأیید می‌کند</h4>چیزی این‌جا تأیید نمی‌شود؛ فقط تصمیم‌های مانده نشان داده می‌شود.</div>
+        <div><h4>تازه</h4><ul>
+          <li>بخش «روش ساخت نما در یک نگاه»: سهم هر مرحله از شانزده قدم.</li>
+          <li>صاحب هر چیز، در یک جمله.</li>
+          <li>تصمیم‌هایی که هیچ مرحله‌ای دوباره باز نمی‌کند: <span class="en">Flash</span> یا <span class="en">Happy Wan</span>، <span class="en">Prime</span> نه، پیش‌نویس <span class="en">480p</span> نه، «بله»ی جدا برای هر برداشت.</li>
+          <li>قاعدهٔ ایدهٔ بیرونی: اول نقد، بعد برچسب «بیرونی، آزموده‌نشده»، در هر برداشت پولی فقط یکی.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s1"><b class="n">۱</b>
+      <h3>فیلمنامه و فهرست نما <code>cinatech-01-development</code></h3>
+      <p class="job">ایده یا متن را به فیلمنامهٔ قفل‌شده و فهرست نمای زمان‌دار می‌رساند.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>فیلمنامه؛ فهرست نما با شناسهٔ ثابت، طول به فریم، حالت آغاز و پایان، و مسیر هر آدم و هر وسیلهٔ متحرک.</div>
+        <div><h4>مالک تأیید می‌کند</h4>قفل متن و فهرست نما (دروازهٔ <span class="en">A</span>).</div>
+        <div><h4>تازه</h4><ul>
+          <li>در هر نما فقط آدم‌هایی که متن قفل‌شده گذاشته است؛ سیاهی‌لشکر برای «حال‌وهوا» اضافه نمی‌شود، چون هر کدام مسیر می‌خواهد.</li>
+          <li>نمای سنگین علامت می‌خورد: نمایی که هم دوربین دقیق، هم کار دقیق دست و هم صورت گویا می‌خواهد. پیش از قفل، مالک بین دو راه انتخاب می‌کند: پذیرفتن خطر، یا یک نمای کوتاه میانی. <span class="tag">بیرونی، آزموده‌نشده</span></li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s2"><b class="n">۲</b>
+      <h3>انتخاب مدل و بودجه <code>cinatech-02-route</code></h3>
+      <p class="job">با مدرک تصمیم می‌گیرد هر نما با کدام مدل، از کدام راه و با چه حالتی ساخته شود.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>جدول توانایی مدل‌ها با تاریخ خواندن، برنامهٔ هر نما، بودجه، و مشخصات مستر.</div>
+        <div><h4>مالک تأیید می‌کند</h4>مسیرهای نامزد، سقف آزمون، برنامه و بودجهٔ نهایی.</div>
+        <div><h4>تازه</h4><ul>
+          <li>ساخت با <span class="en">Seedance 2.6 Flash</span> یا <span class="en">Happy Wan</span>. <span class="en">Happy Wan Prime</span> کنار رفت.</li>
+          <li>پیش‌نویس <span class="en">480p</span> گرفته نمی‌شود؛ راهنمای <span class="en">Blender</span> خودش پیش‌نویس است.</li>
+          <li>حدهای هر مدل با تاریخ در <code>models.json</code>؛ رکورد کهنه‌تر از ۳۰ روز قبول نیست. قیمت همیشه زنده پرسیده می‌شود.</li>
+          <li>خوانده‌شده در همین روز: <span class="en">Happy Wan</span> عکس آغاز را همراه مرجع‌های دیگر نمی‌پذیرد؛ کمترین طول <span class="en">Happy Wan</span> دو ثانیه و <span class="en">Flash</span> چهار ثانیه است.</li>
+          <li>جدول هفت برداشت <span class="en">B018</span> رتبه‌بندی مدل‌ها نیست، چون هیچ دو برداشتی فقط در مدل فرق نداشتند.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s3"><b class="n">۳</b>
+      <h3>شخصیت، لباس و مکان <code>cinatech-03-assets</code></h3>
+      <p class="job">مرجع‌های تصویری فیلم را، مستقل از هر مدل، می‌سازد و قفل می‌کند.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>کتاب نگاه، برگهٔ شخصیت و لباس، مرجع مکان و وسیله، جدول رنگ.</div>
+        <div><h4>مالک تأیید می‌کند</h4>قفل دارایی‌ها.</div>
+        <div><h4>تازه</h4><ul>
+          <li>برگهٔ هر شخصیت: صورت بزرگ از نزدیک، و تمام‌قدی که صورتش بریده یا محو شده. مکان یک عکسِ خالی است، بی آدم.</li>
+          <li>هر مرجع فقط یک کار دارد. دوربین، قاب، زمان و جای آدم‌ها مال هیچ عکسی نیست.</li>
+          <li>رنگ لباس با رنگ مکان سنجیده می‌شود تا آدم در پس‌زمینه گم نشود. <span class="tag">بیرونی، آزموده‌نشده</span></li>
+          <li>عکسی که صحنه را با آدم نشان می‌دهد دارایی نیست؛ در مرحلهٔ ۶ از فریم راهنما ساخته می‌شود.</li>
+          <li>برای اصلاح به اصل برمی‌گردیم: عکسِ ویرایش‌شده دوباره ویرایش نمی‌شود. <span class="tag">بیرونی، آزموده‌نشده</span></li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s4"><b class="n">۴</b>
+      <h3>گفتار <code>cinatech-04-voice</code></h3>
+      <p class="job">برای هر جمله یک اجرای صوتی قفل‌شدنی با زمان دقیق می‌سازد.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>فایل هر گفتار، جدول گفتارها با طول به فریم، برگهٔ تلفظ.</div>
+        <div><h4>مالک تأیید می‌کند</h4>شنیدن و قفل هر جمله.</div>
+        <div><h4>تازه</h4><ul>
+          <li>هر گفتار یک دستهٔ لب می‌گیرد: <span class="en">L0</span> گوینده دیده نمی‌شود؛ <span class="en">L1</span> دهان کوچک است و هم‌زمانی قول داده نمی‌شود؛ <span class="en">L2</span> دهان خواناست و لب در مرحلهٔ جدا با همین صدا ساخته می‌شود.</li>
+          <li>فایل تأییدشده از آغاز روی تایم‌لاین <span class="en">Blender</span> می‌نشیند و زمان‌های متنِ مدل از خود فایل اندازه گرفته می‌شود.</li>
+          <li>بازهٔ عبارت‌های هر گوینده به نقشهٔ حرکت می‌رود.</li>
+          <li>گفتار قفل‌شده برای جاافتادن برش، افکت یا موسیقی جابه‌جا نمی‌شود.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s5"><b class="n">۵</b>
+      <h3>استوری‌برد و چیدمان <span class="en">Blender</span> <code>cinatech-05-previs</code></h3>
+      <p class="job">هر نما پیش از خرج در <span class="en">Blender</span> ساخته می‌شود: صحنه، دوربین، حرکت همهٔ آدم‌ها و وسایل، و ویدیوی راهنما. قدم‌های ۱ تا ۹ روش.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>استوری‌برد، انیماتیک، فایل <span class="en">Blender</span>، ویدیوی راهنما، نقشهٔ حرکت و برگهٔ زمان (<code>beats.csv</code>).</div>
+        <div><h4>مالک تأیید می‌کند</h4>انیماتیک و «چه کسی کجاست»؛ و راهنمای هر نما پیش از ساخت عکس.</div>
+        <div><h4>تازه</h4><ul>
+          <li>بازهٔ حرف‌زدن هر گوینده در <code>tracks.json</code> نوشته می‌شود و نقشهٔ حرکت هشدار می‌دهد اگر کسی هنگام حرف از پشت سر گوینده رد شود.</li>
+          <li>لرزش دوربین روی دست در راهنما ساخته نمی‌شود.</li>
+          <li>راهنمایی که فرستاده می‌شود صدا ندارد؛ نسخهٔ باصدا فقط برای دیدن مالک است.</li>
+          <li>پیش از تأیید، در اندازهٔ تحویل دیده می‌شود که هر لحظهٔ نام‌دار خوانده می‌شود.</li>
+          <li>رنگ‌کردن تنهٔ آدمک‌ها و ساده‌ترکردن سرها هنوز آزمونِ باز است.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s6"><b class="n">۶</b>
+      <h3>قاب‌های همهٔ نماها و قفل تصویری <code>cinatech-06-image</code></h3>
+      <p class="job">همهٔ قاب‌های قسمت پیش از هر ویدیو ساخته و سنجیده می‌شود. قدم ۱۰ روش.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>قاب آغاز و پایان هر نما با گزارش قبولی، برگهٔ سفارش عکس، پوشهٔ تحویل به <span class="en">Codex</span>.</div>
+        <div><h4>مالک تأیید می‌کند</h4>قفل تصویری کل قسمت.</div>
+        <div><h4>تازه</h4><ul>
+          <li>هر عکسی که صحنه یا آدم دارد از یک فریم شماره‌دارِ همان نسخه از راهنما ساخته می‌شود که فرستاده خواهد شد. شمارهٔ فریم و اثر انگشت راهنما کنار عکس ثبت می‌شود.</li>
+          <li>اگر راهنما بعد از آن عوض شد، آن عکس‌ها کهنه‌اند و دروازه ردشان می‌کند.</li>
+          <li>بازبین جای هر آدم را در عکس کنار عدد نقشهٔ حرکت می‌نویسد؛ بیش از ۸ درصد پهنای قاب فاصله، رد است.</li>
+          <li>برای جابه‌جاکردن آدم‌ها عکس از نو از فریم راهنما ساخته می‌شود، نه با ویرایش عکس قبلی.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s7"><b class="n">۷</b>
+      <h3>ساخت ویدیو <code>cinatech-07-video</code></h3>
+      <p class="job">حلقهٔ هر کلیپ: متن، دروازه، درخواست پولی با اجازه، کنترل برداشت، انتخاب مالک. قدم‌های ۱۱ تا ۱۶ روش.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>برداشت خام (هرگز دست‌کاری نمی‌شود)، مدرک کنترل، متن، و آخرین فریم برداشت منتخب.</div>
+        <div><h4>مالک تأیید می‌کند</h4>اجازهٔ ارسال و خرج برای هر برداشت، جدا؛ و انتخاب برداشت (دروازهٔ <span class="en">C</span>).</div>
+        <div><h4>تازه</h4><ul>
+          <li>جملهٔ «پیش‌نویس کم‌وضوح مجاز است» برداشته شد.</li>
+          <li>در متن: یک جملهٔ داوری محدود (راهنما برای دوربین، قاب، برش و جای آدم‌ها؛ عکس‌ها برای ظاهر)، بازهٔ حضور هر آدم، هدف چشم گوینده و شنونده، و وقت روز فقط یک بار.</li>
+          <li>دروازهٔ بسته حالا دوازده ردیف دارد، و ردیف سیزدهم وقتی بسته با بستهٔ قبلی مقایسه می‌شود.</li>
+          <li>تثبیت ۲۴ دسامبر: دروازه بستهٔ 480p را رد می‌کند و «دادن فایل صدا به مدل» را به‌جای مرحلهٔ لب نمی‌پذیرد.</li>
+          <li>پس از بارگذاری و پیش از ساخت، ترتیب و نقش فایل‌ها از پاسخ خود سرویس خوانده می‌شود.</li>
+          <li>نردبان اصلاح پیش از هر تلاش دوباره: وصلهٔ محلی، ویرایش یک تکه، ساخت دوبارهٔ همان یک نما، و آخر ساخت دوبارهٔ کل؛ هر پله با «بله»ی جدا.</li>
+          <li>در هر برداشت پولی فقط یکی از قاعده‌های «بیرونی» امتحان می‌شود.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s8"><b class="n">۸</b>
+      <h3>تدوین، رنگ و مستر <code>cinatech-08-post</code></h3>
+      <p class="job">برش تا قفل تصویر؛ پایان تصویر (لب، جلوه، رنگ، زیرنویس)؛ و مستر نامزد با اثر انگشت.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>فهرست تدوین (<code>edit.json</code>)، قفل تصویر، تصویر نهایی، مستر نامزد.</div>
+        <div><h4>مالک تأیید می‌کند</h4>قفل تصویر (دروازهٔ <span class="en">D</span>) و رنگ.</div>
+        <div><h4>تازه</h4><ul>
+          <li>برداشتی که کُندتر از راهنماست دوباره ساخته می‌شود؛ زمانش در تدوین کش نمی‌آید، مگر در نمای بی لب و با «بله»ی مالک.</li>
+          <li>نمای جدا ساخته‌شده فقط وقتی وارد می‌شود که دو طرف هر اتصال برای چهره، لباس، آسمان، نور و رنگ کنار هم دیده شده باشد.</li>
+          <li>تنظیم رنگ ورودی برای هر منبع از برچسب خود فایل، چون برداشت مدل‌ها کدگذاری یکسان ندارند.</li>
+          <li>حس دوربین روی دست فقط این‌جا، روی برداشتِ قبول‌شده، به‌عنوان آزمون رایگان.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s9"><b class="n">۹</b>
+      <h3>افکت، موسیقی و میکس <code>cinatech-09-sound</code></h3>
+      <p class="job">فهرست نیاز صدا، اول افکت آماده، موسیقی، و میکس تا بلندی هدف.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>میکس، لایه‌های جدا (گفتار، موسیقی، افکت)، برگهٔ موسیقی و مجوزها، اندازهٔ بلندی.</div>
+        <div><h4>مالک تأیید می‌کند</h4>قفل صدا.</div>
+        <div><h4>تازه</h4><ul>
+          <li>اشاره به ایده‌های بیرونیِ صدا در <code>finish-lessons.md</code>: چند لایه صدا فقط برای لحظه‌های کلیدی که مالک علامت زده؛ افکت می‌تواند پیش از برش آغاز شود ولی هرگز داخل یک جمله نمی‌افتد؛ گفتار در وسط می‌ماند؛ موسیقی و روایت هرگز از مدل ویدیو گرفته نمی‌شود. <span class="tag">بیرونی، آزموده‌نشده</span></li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s10"><b class="n">۱۰</b>
+      <h3>کنترل کیفیت <code>cinatech-10-qc</code></h3>
+      <p class="job">فقط می‌بیند، اندازه می‌گیرد و گزارش می‌دهد. هیچ فایلی را خودش اصلاح نمی‌کند.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>گزارش کنترل کیفیت و مستر تأییدشده با اثر انگشت.</div>
+        <div><h4>مالک تأیید می‌کند</h4>دیدن کامل مستر و تأیید همان فایل.</div>
+        <div><h4>تازه</h4><ul>
+          <li>هر برداشتی که در مستر است باید مدرک عددی خودش را داشته باشد (<code>take_qc.py</code>). نبودِ مدرک یعنی «تأییدنشده»، و صاحب آن مرحلهٔ ۷ است.</li>
+          <li>فریم تکراری در نمای متحرک رد است، حتی اگر چشم نبیند.</li>
+        </ul></div>
+      </div>
+    </li>
+
+    <li id="s11"><b class="n">۱۱</b>
+      <h3>تیتراژ، خروجی‌ها و پاک‌سازی <code>cinatech-11-export</code></h3>
+      <p class="job">تیتراژ آغاز و پایان، فهرست ثابت خروجی‌ها، و پاک‌سازی نسخه‌های تأییدنشده پس از «بله»ی مالک.</p>
+      <div class="cells">
+        <div><h4>تحویل می‌دهد</h4>فیلم با و بی واترمارک، نسخه‌های سایت و اینستاگرام، تیزرها، کاورها و فرم‌های <span class="en">Word</span>.</div>
+        <div><h4>مالک تأیید می‌کند</h4>خروجی‌ها و فهرست حذف. انتشار با دست خود مالک است.</div>
+        <div><h4>تازه</h4><span class="same">بی‌تغییر. هیچ‌کدام از یافته‌ها به این مرحله مربوط نبود.</span></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>قلب اسکیل: هر چیز یک صاحب دارد</h2>
+  <p>بزرگ‌ترین درس هفت برداشت این بود: وقتی دو ورودی دربارهٔ یک چیز حرف بزنند، مدل یکی را به دلخواه برمی‌دارد. پس هر چیز فقط یک صاحب دارد و بقیه دربارهٔ آن ساکت‌اند.</p>
+  <div class="four">
+    <div style="--c:var(--lapis)"><h3>ویدیوی راهنما</h3><p>دوربین، قاب، زمان، جای آدم‌ها و برش.</p></div>
+    <div style="--c:var(--firoozeh)"><h3>عکس‌ها</h3><p>ظاهر: چهره، لباس، وسیله، مکان، نور و رنگ.</p></div>
+    <div style="--c:var(--zafaran)"><h3>متن</h3><p>بازی، حال، و زمان گفتار.</p></div>
+    <div style="--c:var(--ronas)"><h3>تدوین</h3><p>خودِ صدای تأییدشده. مدل صدا را قفل نمی‌کند.</p></div>
+  </div>
+  <div class="tablebox">
+    <table>
+      <tr><th>مرحله</th><th>قدم‌های روش</th><th>نتیجه</th></tr>
+      <tr><td>۵ چیدمان <span class="en">Blender</span></td><td>۱ قرارداد نما، ۲ داستان نما، ۳ مرجع‌ها، ۴ انتخاب ابزار، ۵ صحنه و دوربین، ۶ صدا روی تایم‌لاین و دستهٔ لب، ۷ حرکت، ۸ نوع آدمک، ۹ نقشهٔ حرکت و برگهٔ زمان</td><td>راهنمای بی‌صدا و برگهٔ زمان؛ نقشهٔ حرکتِ بی «رد»</td></tr>
+      <tr><td>۶ قاب‌ها</td><td>۱۰ عکس‌ها</td><td>عکس‌هایی که از فریم همان راهنما آمده‌اند</td></tr>
+      <tr><td>۷ ساخت ویدیو</td><td>۱۱ متن ویدیو، ۱۲ دروازهٔ بسته و اجازه، ۱۳ ساخت، ۱۴ کنترل برداشت، ۱۵ صدا و پایان‌بندی (با مرحله‌های ۸ و ۹)، ۱۶ درس تازه</td><td>یک برداشت با هر «بله»، با مدرک عددی</td></tr>
+    </table>
+  </div>
+  <p>جزئیات این شانزده قدم با نمودار زمانی <span class="en">B018</span> در صفحهٔ جدا آمده است: <a href="file:///G:/Movie/گزارش‌ها/2026-12-24_1447_راهنمای_روش_ساخت_نما.html">راهنمای روش ساخت نما</a>.</p>
+</section>
+
+<section class="wrap">
+  <h2>چه چیزی عوض شد</h2>
+  <div class="tablebox">
+    <table>
+      <tr><th>موضوع</th><th>پیش‌تر</th><th>الان</th></tr>
+      <tr><td>پیش‌نویس کم‌وضوح</td><td class="was">مجاز بود، اگر مدل راه نهایی‌سازی از همان پیش‌نویس داشت.</td><td class="now">گرفته نمی‌شود. راهنمای <span class="en">Blender</span> پیش‌نویس است.</td></tr>
+      <tr><td>مدل</td><td class="was"><span class="en">Flash</span>، <span class="en">Happy Wan</span> و <span class="en">Happy Wan Prime</span>.</td><td class="now"><span class="en">Flash</span> یا <span class="en">Happy Wan</span>.</td></tr>
+      <tr><td>اختلاف متن و عکس و راهنما</td><td class="was">«عکس برنده است».</td><td class="now">هر چیز یک صاحب؛ یک جملهٔ داوریِ محدود در متن.</td></tr>
+      <tr><td>عکس‌های صحنه</td><td class="was">یک بار ساخته می‌شدند و در بسته می‌ماندند.</td><td class="now">به شمارهٔ فریم و اثر انگشت راهنما بسته‌اند؛ راهنما عوض شود، کهنه‌اند.</td></tr>
+      <tr><td>آنچه از عکس‌ها یادداشت می‌شود</td><td class="was">پنج چیز: وقت روز، آسمان، جهت نور، شمار آدم‌ها، شمار و جای وسایل.</td><td class="now">شش چیز: جای هر آدم هم اضافه شد.</td></tr>
+      <tr><td>حرف‌زدن و حرکت دیگران</td><td class="was">سنجیده نمی‌شد.</td><td class="now">نقشهٔ حرکت برای رد شدن از پشت سر گوینده هشدار می‌دهد.</td></tr>
+      <tr><td>صدای راهنما</td><td class="was">سنجیده نمی‌شد.</td><td class="now">راهنمای ارسالی باید بی‌صدا باشد و دروازه می‌سنجد.</td></tr>
+      <tr><td>دروازهٔ پیش از ارسال</td><td class="was">یازده ردیف.</td><td class="now">دوازده ردیف (سیزده با مقایسه) و پنج کنترل تازه.</td></tr>
+      <tr><td>ایراد در برداشت</td><td class="was">هر ایراد یعنی یک برداشت کامل تازه.</td><td class="now">نردبان اصلاح، از ارزان به گران.</td></tr>
+      <tr><td>نمای سنگین</td><td class="was">فقط سه نشانه برای انتخاب مدل.</td><td class="now">علامت «سنگین» و دو راه پیش روی مالک، پیش از قفل متن.</td></tr>
+      <tr><td>کنترل کیفیت نهایی</td><td class="was">مدرک عددی هر برداشت خواسته نمی‌شد.</td><td class="now">بی مدرک، برداشت «تأییدنشده» است.</td></tr>
+      <tr><td>ایدهٔ بیرونی</td><td class="was">قاعده‌ای نداشت.</td><td class="now">نقد، جواب به نقد، برچسب، و در هر برداشت فقط یکی.</td></tr>
+    </table>
+  </div>
+  <p class="sum">از ۱۴ پیشنهادی که از سه کانال آمد، هیچ‌کدام بی تغییر وارد نشد: ۱۲ با تغییر وارد شد و ۲ رد شد. پیش‌نویس <span class="en">480p</span> را هم مالک نخواست.</p>
+</section>
+
+<section class="wrap">
+  <h2>نگهبان‌های خودکار</h2>
+  <div class="tablebox">
+    <table>
+      <tr><th>نگهبان</th><th>کجا</th><th>چه می‌سنجد</th></tr>
+      <tr><td><code>motion_map.py</code></td><td>مرحلهٔ ۵</td><td>مسیر هر آدم و وسیله در کل نما: از جمله پرش، سرعت ناممکن، چرخش تند، نزدیکی بیش از حد و رد شدن از پشت یکدیگر. تازه: هشدار رد شدن از پشت سر گوینده هنگام حرف.</td></tr>
+      <tr><td><code>tool_choice.py</code></td><td>مرحلهٔ ۵</td><td>برای هر افزونهٔ <span class="en">Blender</span> در هر نما یک تصمیم ثبت‌شده: استفاده شد، لازم نیست، یا آماده نیست.</td></tr>
+      <tr><td>کنترل راکورد قاب</td><td>مرحلهٔ ۶</td><td>هر عکس کنار مرجع دکور و مرجع ژست: قبول، رد یا تأییدنشده. عکسِ رد به ویدیو نمی‌رود.</td></tr>
+      <tr><td><code>package_gate.py</code></td><td>مرحلهٔ ۷، پیش از ارسال</td><td>دوازده ردیف، سیزده با مقایسه: فایل‌ها و بی‌صدا بودن راهنما، برچسب‌ها، حد مدل، زمان‌ها با <span class="en">Blender</span>، نقشهٔ حرکت، آدم‌ها و برش‌ها، برنامهٔ لب، متن با عکس و واژه‌های وقت روز، یک کار برای هر مرجع، عکس‌ها از همین نسخهٔ راهنما، قفل، فقط یک تغییر، بازبین دوم.</td></tr>
+      <tr><td>بازبین دوم</td><td>مرحلهٔ ۷، پیش از ارسال</td><td>کسی که بسته را نساخته، عکس‌ها را کنار راهنما می‌بیند. ردِ او یعنی بسته نمی‌رود، حتی اگر همهٔ عددها قبول باشند.</td></tr>
+      <tr><td><code>take_qc.py</code></td><td>مرحلهٔ ۷، پس از برداشت</td><td>نرخ و شمار فریم، اندازه، صدا، جای هر برش تا یک فریم، برش ناخواسته، فریم تکراری.</td></tr>
+      <tr><td><code>lip_table.py</code></td><td>مرحله‌های ۴ و ۷</td><td>جای هر عبارت در فایل صدای تأییدشده؛ و پس از برداشت، آغاز و پایان حرکت دهان در برابر صدا تا دو فریم، فقط برای دهان خوانا.</td></tr>
+      <tr><td><span class="en">FilmGuard</span></td><td>همهٔ مرحله‌ها</td><td>چهار دروازه: <span class="en">A</span> متن، <span class="en">B</span> استوری‌برد و قاب، <span class="en">C</span> هر برداشت، <span class="en">D</span> مونتاژ. تلاش دوبارهٔ پولیِ خودکار ممنوع.</td></tr>
+      <tr><td><code>episode_audit.py</code></td><td>آغاز هر کار</td><td>جدول تیک‌دار قسمت از روی مدرک ثبت‌شده؛ خروجی تأییدنشده تیک ندارد.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>آنچه هنوز آزموده نشده</h2>
+  <ul class="plain">
+    <li>متن تازهٔ مرحله‌ها هنوز روی هیچ برداشت واقعی اجرا نشده است. ساخت دوبارهٔ ۱۲ ثانیه اولین آزمون آن است.</li>
+    <li>همهٔ قاعده‌هایی که برچسب «بیرونی» دارند آزموده‌نشده‌اند، و در هر برداشت پولی فقط یکی‌شان امتحان می‌شود.</li>
+    <li>بستهٔ <span class="en">v36</span> هنوز رد است: عکس‌های <span class="en">Image1</span> و <span class="en">Image2</span> مسافرها را جایی نشان می‌دهند که با راهنمای <span class="en">v10</span> نمی‌خواند، و قاب نمای دوم دو صاحب دارد.</li>
+    <li>راهنمای <span class="en">v10</span> دو هشدار تازه دارد: دو مسافر هنگام حرف شاه از پشت سر او رد می‌شوند. آدمک‌هایش هم ساده نیستند: برجستگی چهره دارند.</li>
+    <li>هم‌زمانی لب با صدای تأییدشدهٔ فارسی در مرحلهٔ جدا (<span class="en">LatentSync</span>) هنوز آزموده نشده است.</li>
+    <li>سرِ نُه اسکیل هنوز بند قدیمی «همه‌چیز سه‌بعدی و محلی، <span class="en">Higgsfield</span> کنار» هست و زیرش دستور ۲۰۲۶-۱۲-۲۳ که ساخت با <span class="en">Higgsfield</span> را برای آزمایش باز می‌کند. هر دو درست‌اند ولی کنار هم گیج‌کننده‌اند؛ یکی‌کردنشان تصمیم مالک است.</li>
+    <li>اسکیل‌ها هنوز در گیت ثبت نشده‌اند؛ پشتیبان پیش از هر تغییر در پوشهٔ کارگاه هست.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>قدم بعد: همان ۱۲ ثانیه با اسکیل تازه</h2>
+  <ol class="next">
+    <li>راهنمای <span class="en">v11</span> در <span class="en">Blender</span>، محلی و رایگان، با نام تازه: مسافرها هنگام حرف شاه پشت سر او نباشند؛ بازهٔ حرف‌ها نوشته شود؛ نقشهٔ حرکت بی «رد» و بی هشدار حرف.</li>
+    <li class="own">مالک راهنمای <span class="en">v11</span> را می‌بیند و تأیید می‌کند.</li>
+    <li>عکس‌های <span class="en">Image1</span> و <span class="en">Image2</span> از فریم شماره‌دار <span class="en">v11</span> از نو ساخته می‌شوند (<span class="en">Codex</span> می‌سازد) و هر کدام کنترل راکورد می‌شود.</li>
+    <li class="own">مالک می‌گوید قاب نمای دوم کدام باشد: قاب راهنما، یا قاب عکس <span class="en">Image4</span>. هر کدام انتخاب شود، دیگری با آن یکی می‌شود.</li>
+    <li>کار هر مرجع، شمارهٔ فریم و شش واقعیت در بسته نوشته می‌شود و متن تازه از برگهٔ زمان <span class="en">v11</span> درمی‌آید.</li>
+    <li>بازبین دوم می‌بیند و دروازه اجرا می‌شود. تا همه قبول نشده، بسته آماده نیست.</li>
+    <li class="own">یک برداشت، فقط با «بله»ی جدا که مدل، وضوح و قیمت زنده را نام ببرد. قیمت ۲۰۲۶-۱۲-۲۴ برای ۱۲ ثانیه: <span class="en">Happy Wan</span> در <span class="en">1080p</span> برابر ۴۸ و در <span class="en">720p</span> برابر ۲۴ اعتبار؛ <span class="en">Flash</span> در <span class="en">1080p</span> برابر ۳۶ و در <span class="en">720p</span> برابر ۱۸ اعتبار.</li>
+  </ol>
+</section>
+
+<footer class="wrap">
+  <p>وضعیت ۲۰۲۶-۱۲-۲۴. هیچ چیز فرستاده نشد و هیچ اعتباری خرج نشد.</p>
+  <ul>
+    <li>روش کامل: <span class="en">~\.claude\skills\shot-reconstruction\references\video-guide.md</span></li>
+    <li>اسکیل‌های مرحله‌ها: <span class="en">~\.claude\skills\cinatech-00-studio</span> تا <span class="en">cinatech-11-export</span></li>
+    <li>پشتیبان و فهرست تغییرها: <span class="en">G:\Movie\E001_tools_lab_1540\v37_skill_update2</span> و <span class="en">v38_skill_update3</span></li>
+  </ul>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('only'),l=document.getElementById('list');
+  b.addEventListener('click',function(){
+    var on=l.classList.toggle('onlynew');
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=on?'همه را نشان بده':'فقط تازه‌ها را نشان بده';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+SCENE: Live-action historical film, real actors, on a dry mountain terrace in low evening sun. Siamak, a strong young man, carries a heavy hide sack up to his waiting father, the king, sets it down and tells him the way is open. 12 seconds, 24 fps, real speed, no slow motion. Natural sound only, no music.
+
+REFERENCES
+@video1 is a grey blocking preview: it owns the camera path, the framing, the cut time, and where each person and the sack is at every moment. Its figures are simple stand-ins without limbs. Turn each one into a complete real person with natural arms, hands, legs and feet; walking and hand movement come from the text below. Light standing figure = Siamak. Grey figure with white hair = the elder. Two dark figures = two travelers, one with a round pack. Seated large figure = the king. Seated small figure = the boy, the dark ball in his lap is his small pouch. Large jar shape = the soft hide sack.
+@image1: the place, the light and the clothes at the start.
+@image2: the same place as the king and the boy come into view.
+@image3: Siamak's hands and the sack as it reaches the ground.
+@image4: the king, owns his face and clothes, and the framing of shot 2.
+@image5: owns Siamak's face. @image6: owns the elder. @image7: owns the boy's face.
+
+FORMAT: exactly TWO shots, one hard cut at 9.0s and nowhere else.
+
+SHOT 1 (0-9s)
+CAMERA: 35mm, chest height, travels right beside Siamak at his pace, slows down with him and comes to rest at 4.4s, then stays almost still.
+ACTION
+0-3.7s: Siamak is already mid-stride, the sack on his far shoulder. He walks like a strong man at the end of a long climb: unhurried, heel first, weight rolling onto the toes, knees bending, loose free arm, the sack settling a moment after each step. The elder follows with shorter, tired steps. The two travelers walk farther back at their own pace.
+3.7-4.5s: Siamak's last two steps get shorter and he stops, both feet planted. The king is seated at frame-right, the boy cross-legged on the ground in front of him.
+4.5-6.2s: with both hands Siamak takes the sack from his shoulder, brings it round in front of him, bends hips and knees and lowers it, arms pulled straight by the weight. The elder reaches the left side and stands still. The two travelers pass behind the big rock and walk on in the background toward the right. Behind the rock beside the king there are only bushes and the empty valley.
+6.2-7.2s: the sack sits on the ground and slumps softly. One hand leaves it, then the other. Siamak starts to rise and lifts his face toward his father.
+7.2-9s: he stands up while he answers, his face three-quarter to the camera, the mouth clearly visible, his eyes open and looking at his father at frame-right. The king looks up at him.
+
+SHOT 2 (9-12s)
+CAMERA: 65mm close shot, locked off.
+ACTION: the king alone, the valley soft behind him. He listens to his son's voice from off screen, lips closed, looking up to frame-left. One blink, a slow breath, and at 10.4s one small nod of relief.
+
+DIALOGUE: exactly TWO lines in Persian, word for word, each said once by its owner at its time. Mouths rest closed before, between and after the lines.
+3.9-6.7s the king, a calm, low, older man's voice: "سیامک، چی شد؟ راه باز شد؟"
+7.3-11.1s Siamak, a warm young man's voice, a little out of breath: "آره بابا، راه باز شد. مردم دارن میان بالا." From 9s he is heard off screen.
+0-3.9s: nobody speaks, all lips are closed.
+
+AUDIO: soft steps on stone, light mountain wind, a quiet thud when the sack lands at 6.2s, the two lines close and clear. No music.
+
+LIGHT AND LOOK: one source, the low warm sun from frame-right; long shadows fall to frame-left; the same light in both shots. Natural skin with pores, sweat and dust, real weight, planted feet stay where they land, natural motion blur.
+
+LOCKS: exactly six people in shot 1: Siamak, the elder, two travelers, the king, the boy. Only the king in shot 2. Exactly one large sack: on Siamak's shoulder until 4.5s, in both his hands until 6.2s, then on the ground. Every hand has five fingers. The same faces, clothes, rocks and mountains from the first frame to the last. Clean picture without text.

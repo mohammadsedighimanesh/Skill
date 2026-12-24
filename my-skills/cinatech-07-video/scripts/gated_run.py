@@ -16,6 +16,10 @@ def main():
     if len(a) < 2 or (a[1] != "--check" and (a[1] != "--" or len(a) < 3)):
         print(__doc__)
         return 2
+    # LOCAL_3D_HOLD: explicit provider commands only. No change to --check or local model runs.
+    if a[1] == "--" and any("higgsfield" in Path(arg).name.casefold() for arg in a[2:]):
+        print("BLOCKED: Higgsfield is paused for CinaTech. Prepare a local Blender model kit.")
+        return 1
     rc = subprocess.run([sys.executable, "-B", str(AUDIT), a[0], "--before-video"]).returncode
     if rc:
         print(f"\nBLOCKED: the episode is not locked (exit {rc}). No video is generated.")

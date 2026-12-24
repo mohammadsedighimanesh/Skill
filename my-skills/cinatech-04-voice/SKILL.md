@@ -154,3 +154,11 @@ One decision never implies another. A consent to synthesize is not a consent to 
 - Steps 1, 2, 5, 6 cost nothing. Each generation is paid: show an estimate first and follow `~/.claude/skills/cinatech-tool-state/references/paid-requests.md`.
 - The reconciliation method for ElevenLabs requests is UNVERIFIED; treat a lost response as UNKNOWN, never resend on your own.
 - Work line by line; load one line's row, not the whole script. Owner reports are Word only, in `گزارش‌ها`.
+
+## گفتار در روش راهنمای حرکت (به‌روز ۲۰۲۶-۱۲-۲۴)
+قدم ۶ [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md):
+- فایل تأییدشدهٔ هر گفتار از همان آغاز روی تایم‌لاین Blender می‌نشیند و جای هر عبارت از خود فایل اندازه گرفته می‌شود (`../shot-reconstruction/scripts/lip_table.py voice`). زمان‌های متنِ مدل از همین اندازه‌ها رونویسی می‌شود.
+- هر گفتار یک دستهٔ لب دارد: L0 (گوینده بیرون قاب، پشت به دوربین یا خیلی دور)، L1 (دهان کوچک است و هم‌زمانی قول داده نمی‌شود)، L2 (دهان خوانا: فقط یک گوینده در هر ساخت، و بعد مرحلهٔ جدای لب با همین صدای تأییدشده).
+- دادن فایل صدا به مدل لب را قفل نمی‌کند؛ مدل جمله را دوباره می‌سازد و زمانش را عوض می‌کند.
+- بازهٔ عبارت‌های هر گوینده به `tracks.json` می‌رود (`speech`) تا نقشهٔ حرکت بگوید کسی هنگام حرف از پشت سر او رد می‌شود یا نه.
+- گفتار قفل‌شده برای جاافتادن برش، افکت یا موسیقی جابه‌جا نمی‌شود. اگر برش وسط یک جمله افتاد و نمای بعد گوینده را نشان نمی‌دهد (برش به شنونده، مثل B018)، بخشِ بعد از برش L0 است؛ اگر برش به نمای خود گوینده است، آن بخش دستهٔ همان نما را می‌گیرد.

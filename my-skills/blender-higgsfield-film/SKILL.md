@@ -3,6 +3,11 @@ name: blender-higgsfield-film
 description: End-to-end method for making an AI film shot by shot with a matched Blender 3D previz plus a start-frame image, then generating each clip on Higgsfield (Happy Wan references mode, Seedance, Kling…). Use for any film/series/short where video is generated from image + motion reference, when the owner says "با بلندر و هیگزفیلد بساز", "Blender previz", "Happy Wan", "فیلم با هیگزفیلد", or asks how to plan, check and generate shots so nothing jumps between shots. Orchestrates blender-matched-previz, frame-continuity-review and filmguard.
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # Blender + Higgsfield film pipeline
 
 Lessons from a full episode (216 shots). Order matters: **story → shot list → Blender layout → start frames that match Blender → frame-by-frame check → video one shot at a time → assembly check.** Never skip a gate. Activate `filmguard` for the whole run and `frame-continuity-review` for every image.
@@ -31,7 +36,7 @@ For **every** shot, in film order: start frame vs location ref, vs character ref
 
 ## Stage 5 — Video generation on Higgsfield (one shot at a time, paid)
 Details and parameters: `references/higgsfield-video.md`.
-- Default: **Happy Wan references mode** — `image_references` = approved start frame, `video_references` = Blender mp4 → motion and blocking follow Blender, look follows the image. 720p. Cost ≈ 2 credits/second (check with the estimate tool every time).
+- For CinaTech only as the policy block at the top says (owner decision 2026-12-24: Seedance 2.6 Flash or Happy Wan, a separate yes for every take): **Happy Wan references mode** — `image_references` = approved start frame, `video_references` = Blender mp4 → motion and blocking follow Blender, look follows the image. 720p. Cost ≈ 2 credits/second (check with the estimate tool every time).
 - Before each generation: quote cost, get a clear yes. No automatic retry; each retry needs a new yes.
 - After each clip: extract frames (start, 25%, 50%, 75%, end) and review; for continuous action, the next shot's start must match this clip's real last frame.
 - Dialogue close-ups: generate voice first (e.g. ElevenLabs), then lip sync only for mouths seen up close.
@@ -45,3 +50,6 @@ Cut in film order, check every join, colour-grade known jumps (light jump betwee
 - Status file per shot (`00_وضعیت.md`) with lines for: Blender, continuity, video, voice.
 - Verify outputs by actually looking (contact sheets with 10% grid). Agent reports are not proof.
 - Parallel agents: give each its own scratch subfolder.
+
+## راکورد در پروژهٔ سیناتک
+[مسیر مشترک Blender و Higgsfield](references/cinatech-review.md) را در مرحلهٔ مربوط بخوان. اولویت با نسخهٔ قفل‌شدهٔ پروژه و دروازهٔ جاری سیناتک است. اتود، سبک نمونه، مدل پیش‌فرض و هزینهٔ آموزشی جای تصمیم مصوب را نمی‌گیرند.

@@ -1,0 +1,144 @@
+{
+ "_note": "Example only: the 12 s lab package as it was sent for T07 (2026-12-24), written in the form package_gate.py reads. With the motion map of guide v9 read over all 288 frames it FAILS: times without a beat in Blender, two travelers switched off in shot 2, evening sun in the text against a blue daytime sky in the pictures. Copy the form, not the content. This record is older than three fields the gate now asks for: \"owns\" on every reference, \"guide_frame\" with \"guide_sha256\" on every image, and a sixth fact \"where people stand\" (see the docstring of package_gate.py); without them those rows are UNVERIFIED.",
+ "shot": "B018 lab 12 s, as sent for T07",
+ "maker": "Claude",
+ "fps": 24,
+ "frames": 288,
+ "model": "seedance_2_6",
+ "mode": "omni_reference",
+ "resolution": "1080p",
+ "lock": {
+  "source": "E001_P117/short.csv",
+  "rows": "B018, two rows",
+  "frames": 151,
+  "same_as_lock": false,
+  "note": "both locked lines are off the lips; next shot is B019"
+ },
+ "motion": "map/motion.json",
+ "beats": "map/beats.csv",
+ "shots": [
+  {
+   "from_f": 1,
+   "people": [
+    "Siamak",
+    "Elder",
+    "Carrier",
+    "Woman",
+    "King",
+    "Boy"
+   ]
+  },
+  {
+   "from_f": 217,
+   "people": [
+    "King"
+   ]
+  }
+ ],
+ "files": [
+  {
+   "role": "prompt",
+   "file": "PROMPT_v13.txt",
+   "sha256": "518c6bd34e656526fcc4e30792bf7eee28f86df27981703b929361769d50bb26"
+  },
+  {
+   "tag": "@Image1",
+   "role": "image",
+   "file": "Image1_start.png",
+   "sha256": "57dadd921cad02854864a3052e9b1b0f07cfa33509dda17213237a30f4c8700a"
+  },
+  {
+   "tag": "@Image2",
+   "role": "image",
+   "file": "Image2_arrival.png",
+   "sha256": "d69ed90441c1d2c74cfb0a451a2fdc93b591e0d9a1f3b588f5a0f8939e7323e2"
+  },
+  {
+   "tag": "@Image3",
+   "role": "image",
+   "file": "Image3_sack_hands.png",
+   "sha256": "22d5358bd97c656f93fe79368ad3f19141703674fbb46d6feea2c2f3fa5ea2c8"
+  },
+  {
+   "tag": "@Image4",
+   "role": "image",
+   "file": "Image4_king.png",
+   "sha256": "b2374040959d2ab98f4e90f31799b415acec3c057fa2993dbf7534db78ff284b"
+  },
+  {
+   "tag": "@Image5",
+   "role": "image",
+   "file": "Image5_siamak_face.png",
+   "sha256": "51f6f7fdc16303d545b0c9c954a2629714771ea9d54d913712361d128635abef"
+  },
+  {
+   "tag": "@Image6",
+   "role": "image",
+   "file": "Image6_elder.png",
+   "sha256": "e6fed4766f818cead48d76a5beae3ca85ee13ee30d19f6230417f60c77bb93eb"
+  },
+  {
+   "tag": "@Image7",
+   "role": "image",
+   "file": "Image7_boy.png",
+   "sha256": "542afb07825906f6c35f843dee483035541ed3dc34acf659aba41e96bd147aa4"
+  },
+  {
+   "tag": "@Video1",
+   "role": "video",
+   "file": "Video1_guide.mp4",
+   "sha256": "f388aeb4b5fec20fd01220631325c988902706b0b72a0dbbfd9bca787445741f"
+  },
+  {
+   "tag": "@Audio1",
+   "role": "audio",
+   "file": "Audio1_dialogue.wav",
+   "sha256": "2b9a37c460afb57af137724733f77bab5a355b1172f81d844404cdeea871ca43"
+  }
+ ],
+ "lines": [
+  {
+   "id": "king",
+   "speaker": "King",
+   "lip": "L1"
+  },
+  {
+   "id": "siamak",
+   "speaker": "Siamak",
+   "lip": "L1"
+  }
+ ],
+ "lip_pass": "model audio reference",
+ "facts": [
+  {
+   "fact": "time of day",
+   "prompt": "low evening sun, warm, long shadows",
+   "references": "daytime, blue sky, neutral light",
+   "same": false
+  },
+  {
+   "fact": "sky",
+   "prompt": "not named",
+   "references": "blue with thin cloud",
+   "same": true
+  },
+  {
+   "fact": "light direction",
+   "prompt": "from frame-right",
+   "references": "from frame-right",
+   "same": true
+  },
+  {
+   "fact": "people per shot",
+   "prompt": "6 in shot 1, only the king in shot 2",
+   "references": "Image4: the king alone",
+   "same": true
+  },
+  {
+   "fact": "props",
+   "prompt": "one large sack, one round pack",
+   "references": "one sack, one pack",
+   "same": true
+  }
+ ]
+}

@@ -2,9 +2,11 @@
 
 ## Happy Wan (references mode) — default for Blender-driven shots
 - Inputs: `image_references` = start frame (PNG, approved PASS); `video_references` = Blender previz mp4 (same duration, 24 fps, 1280x720).
-- Resolution 720p only (owner rule; higher costs more and was not needed).
-- Do NOT pass audio references in References mode.
-- Cost ≈ 2 credits per second → 5 s ≈ 10, 8 s ≈ 16, 9 s ≈ 18. Always call the cost-estimate tool and quote it before generating.
+- Resolution: the owner chooses it at the yes for each take; a 720p first take for a new method or model is an option, not a default, and no 480p draft is made (720p and 1080p takes were made on 2026-12-23 and 24). The limits of each model are kept, with the date they were read, in `../../shot-reconstruction/scripts/models.json`; read the live record again when that date is older than 30 days.
+- Audio references: the model accepts them (up to 10, 2 to 45 s each, live record of 2026-12-24), but we never tested them on Happy Wan, and no model kept the timing of an approved voice in a wide shot with two speakers. Lip plan per line: `../../shot-reconstruction/references/video-guide.md`, step 6.
+- `start_image` cannot be combined with reference media on `happy_wan`.
+- Owner decision, 2026-12-24: until new models arrive, build with Seedance 2.6 Flash or Happy Wan; Happy Wan Prime is not used.
+- Cost on 2026-12-24 with guide video and images: about 2 credits per second at 720p and 4 at 1080p. Prices change: always call the cost-estimate tool with the real inputs and quote it before generating.
 - Prompt (English): describe the look, the action beat by beat with timing, camera ("camera follows the reference video motion exactly"), and negatives (no extra people, no new props, keep costume, keep set objects, no morphing, no camera shake).
 - Upload media → confirm → generate → wait for job → download to the shot folder as `04_ویدئو_v1.mp4`.
 - Lip sync: Happy Wan Edit (Lip Edit) only for mouths seen up close; voice made first.

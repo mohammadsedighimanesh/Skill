@@ -3,6 +3,11 @@ name: cinatech-02-route
 description: "سیناتک، مرحلهٔ ۲ از ۱۱: انتخاب مدل و بودجه. CinaTech route hub. Decides, with evidence, which model, interface and mode builds each shot. Three entries - feasibility (after the shot list; locks master_spec, proposes finish_profile candidates), pilot (optional paid test of at most 3 clips after the animatic), final (per-shot plan and budget). Preceded by cinatech-01-development and cinatech-05-previs board; followed by cinatech-03-assets, cinatech-04-voice, cinatech-05-previs, then cinatech-06-image. Triggers: مسیر ساخت، امکان‌سنجی، انتخاب مدل، آزمون اولیه، پایلوت، برنامهٔ هر نما، بودجهٔ تولید."
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # مسیر — cinatech-02-route
 
 ## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
@@ -85,7 +90,7 @@ Export fit: the existing `cinatech-11-export` currently accepts only a 16:9 mast
 **P1-P3. Pilot.**
 
 1. Scope: a "pilot scope" listing the clips and the cap, approved by the owner. First round at most 3 clips: two connected clips (only if the film has continuous motion) and one clip for the film's hardest feature (close-up Persian line, group frame, or complex motion).
-2. Cap: the lesser of 5% of the variable media-production budget or the owner's absolute cap. Pilot-only preparation, references and failed attempts all count inside the cap. Multi-model film: split the cap, one clip per model for the feature it was chosen for. Low budget: draft locally or at lowest resolution, one paid clip only for what cannot be judged locally. Long project or series: 5% for episode one; later episodes reuse evidence.
+2. Cap: the lesser of 5% of the variable media-production budget or the owner's absolute cap. Pilot-only preparation, references and failed attempts all count inside the cap. Multi-model film: split the cap, one clip per model for the feature it was chosen for. Low budget: draft locally (no low-resolution paid draft, owner decision 2026-12-24), one paid clip only for what cannot be judged locally. Long project or series: 5% for episode one; later episodes reuse evidence.
 3. Temporary scope: `cinatech-06-image`, `cinatech-05-previs` : match (only if the route needs a reference video), `cinatech-07-video`, and for lip-sync the lip section of `cinatech-08-post` : finish are entered for these clips only. Every clip still needs its own decision 3 and decision 4, Gate B and Gate C. Follow `~/.claude/skills/cinatech-tool-state/references/paid-requests.md` and show an estimate first.
 4. Measure: real width, height, fps, bit depth and colour tags of each sample file with `ffprobe` (read from the file, not assumed); accepted count out of generated count; cost per usable second; join result; lip quality; adherence to the reference video. No upscale or Resolve test here.
 5. Stop when: the cap is reached, one clip gets two quality rejections, or the main feature of the route is rejected.
@@ -98,7 +103,7 @@ Export fit: the existing `cinatech-11-export` currently accepts only a 16:9 mast
 |---|---|---|
 | Fixed room, locked camera | Start and end frame on the plate, frame-driven model | Project rule (short clip, both frames), not a model limit |
 | Complex camera or body motion | Start frame + Blender reference video | Model must accept both together; test before relying on it |
-| Dialogue, mouth visible | Our voice + lip correction, or the model's own audio | Decided by the Persian-line pilot |
+| Dialogue, mouth visible | Our approved voice + lip correction | The model's own audio only by the owner's decision |
 | Simple short shot | Start frame only | Cheapest route |
 | Continuation of the same motion | Real last frame of the selected take, or the model's extend | Compare both in the pilot |
 | Confidential data or zero budget | Local model per `MODELS.md` | Check licence limits of the local model before publishing |
@@ -161,3 +166,11 @@ After `feasibility`: `cinatech-03-assets`, `cinatech-04-voice`, `cinatech-05-pre
 ## Cost and context
 
 `feasibility` and `final` cost nothing. `pilot` spends and needs permission per request. Open one or two skills per step; read model guides only for candidate models.
+
+## مدل و قیمت در روش راهنمای حرکت (به‌روز ۲۰۲۶-۱۲-۲۴)
+- تصمیم مالک: ساخت با Seedance 2.6 Flash یا Happy Wan. Happy Wan Prime استفاده نمی‌شود. پیش‌نویس 480p گرفته نمی‌شود؛ راهنمای Blender خودش پیش‌نویس است.
+- حدهای هر مدل (حالت‌ها، وضوح، طول، شمار مرجع‌ها) با تاریخ خواندن در `../shot-reconstruction/scripts/models.json` ثبت است و `package_gate.py` رکورد کهنه‌تر از ۳۰ روز را قبول نمی‌کند. پیش از هر خرج از سند زندهٔ مدل دوباره خوانده شود (قدم F3 همین هاب).
+- خوانده‌شده در ۲۰۲۶-۱۲-۲۴: Happy Wan عکس آغاز را همراه مرجع‌های دیگر نمی‌پذیرد و Flash آن را فقط در `omni_reference` می‌گیرد. کمترین طول Happy Wan ۲ ثانیه و Flash ۴ ثانیه است.
+- قیمت همیشه زنده و با همان ورودی‌های واقعی پرسیده می‌شود؛ عدد جدول‌های قدیمی مبنا نیست.
+- جدول برداشت‌های B018 رتبه‌بندی مدل‌ها نیست، چون هیچ دو برداشتی فقط در مدل فرق نداشتند. «نمای بازِ پرحرکت با Happy Wan و گفت‌وگو با Seedance 2.6 Flash» فقط نامزد یک آزمون است.
+- هر قاعدهٔ «بیرونی، آزموده‌نشده» یک متغیر است: در هر برداشت پولی فقط یکی. روش کامل: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).

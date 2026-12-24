@@ -59,7 +59,7 @@ Order matters: need, rights and source come before any search; a ready sound is 
 
 ### Step 1 detail: the sound need list
 
-Read the locked `edit.json` and watch `picture_lock_vNN.mp4`. For every needed sound write one row: id, `edit_id` or frame range (`rec_in_f`, `rec_out_f`, half-open), description, type (dialogue, effect, foley, ambience, music), intended source (ready-made, generated, recorded, from the generative video's own audio), and the rights status. `sfxwright` supplies the effect plan and the rights record.
+Read the locked `edit.json` and watch `picture_lock_vNN.mp4`. For every needed sound write one row: id, `edit_id` or frame range (`rec_in_f`, `rec_out_f`, half-open), description, type (dialogue, effect, foley, ambience, music), intended source (ready-made, generated, recorded, from the generative video's own audio), and the rights status. `sfxwright` supplies the effect plan and the rights record. Untested ideas from outside channels on layering, effects that start before a cut and panning are in `../cinatech-tool-resolve/references/finish-lessons.md`, section "Ideas from outside"; they never move a locked dialogue line and never start inside a spoken phrase.
 
 ### Internal method 1: dialogue edit
 

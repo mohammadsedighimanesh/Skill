@@ -3,6 +3,11 @@ name: cinatech-05-previs
 description: "سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender. CinaTech hub (previsualization). Designs every shot before money is spent - 3D layout and cameras in Blender, storyboard, animatic, and camera matching to an approved start frame. Three entries - layout (after cinatech-02-route feasibility, conditional), board (after cinatech-03-assets and cinatech-04-voice), match (after a PASS start frame from cinatech-06-image, conditional). Followed by cinatech-02-route (pilot or final), or cinatech-07-video after match. Triggers - پیش‌نمایش، چیدمان، استوری‌برد، انیماتیک، تطبیق دوربین، پریویز، اتاق ثابت، بلندر."
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # پیش‌نمایش — cinatech-05-previs
 
 برای ریگ شخصیت، انتقال حرکت، Kimodo یا راهنمای متحرک Blender، [روال ریگ و آزمون حرکت](../shot-reconstruction/references/kimodo-rig.md) را اجرا کن. وضعیت پل، موتور، متن‌خوان، کنترل اسکلت و رندر را جدا ثبت کن. آزمون فنی مجوز تولید قسمت نیست.
@@ -23,7 +28,7 @@ This hub says "where everyone stands in this shot and where the camera is". It o
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender** | قبلی: ۴ گفتار | بعدی: ۶ قاب‌های هر کلیپ
+> **سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender** | قبلی: ۴ گفتار | بعدی: ۶ قاب‌های همهٔ نماها و قفل تصویری
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -186,7 +191,7 @@ After `board`: `cinatech-02-route`, entry `pilot` (optional) or `final`. After `
 4. `python -B scripts/previs_gate.py EPISODE all` باید PASS شود (صحنه، دوربین، وضعیت، حرکت، رندر و استوری‌برد، انیماتیک).
 5. پس از «بله»ی مالک، شناسهٔ `previs_gate.py EPISODE inspect` در `05_previs/previs_approval.json` ثبت می‌شود. عامل به‌جای مالک تأیید نمی‌نویسد.
 
-6. **سه‌بعدی کامل، به انتخاب مالک:** پیش از شروع بپرس «سه‌بعدی کامل یا چیدمان ساده؟» و در `05_previs/blender_mode.json` ثبت کن (`full3d` یا `layout`). برای Vivix و مدل‌هایی که ویدیوی مرجع می‌گیرند `full3d` پیشنهاد کن، برای بعضی کارتون‌ها `layout`. در `full3d` صحنه و شخصیت‌ها کامل و با متریال و نور ساخته می‌شوند و با `--full3d` روی کارت گرافیک رندر می‌شوند: ویدیوی مرجع هر نما و پنج عکس به ترتیب. جزئیات در بخش «سه‌بعدی کامل» قانون پیش‌تولید. راهنمای کار در Blender: [اسکیل‌های مرجع Blender](references/blender-skills/README.md).
+6. **سه‌بعدی کامل، به انتخاب مالک:** حالت هر قسمت را مالک انتخاب می‌کند؛ آن را در `05_previs/blender_mode.json` ثبت کن (`full3d` یا `layout`). (به‌روز ۲۰۲۶-۱۲-۲۴) اگر مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد (Seedance 2.6 Flash، Happy Wan)، `layout` با راهنمای ساده پیشنهاد کن تا ظاهر سه‌بعدی به ویدیو نرسد؛ اگر مدل ظاهر را از خود رندر می‌گیرد (مثل Vivix)، `full3d`؛ برای بعضی کارتون‌ها `layout`. در `full3d` صحنه و شخصیت‌ها کامل و با متریال و نور ساخته می‌شوند و با `--full3d` روی کارت گرافیک رندر می‌شوند: ویدیوی مرجع هر نما و پنج عکس به ترتیب. جزئیات در بخش «سه‌بعدی کامل» قانون پیش‌تولید. راهنمای کار در Blender: [اسکیل‌های مرجع Blender](references/blender-skills/README.md).
 
 7. **نقشهٔ دوربین:** پیش از ساختن دوربین‌ها `05_previs/camera_plan.csv` از روی دکوپاژ نوشته می‌شود: اندازهٔ نما، زاویه (و کجی)، حرکت دوربین، خط ۱۸۰ درجه و عبور عمدی از آن. دوربین‌های Blender همان را اجرا می‌کنند و `previs_gate.py EPISODE cameras` آن‌ها را با نقشه می‌سنجد. خط کنش در Blender دو Empty به نام `AXIS.<نام>.A` و `.B` است. جزئیات و مقدارهای مجاز: بخش «نقشهٔ دوربین هر نما» در قانون پیش‌تولید.
 
@@ -194,3 +199,12 @@ After `board`: `cinatech-02-route`, entry `pilot` (optional) or `final`. After `
 
 ## کاربرد ابزارها در نمای سه‌بعدی کامل
 در full3d پیش از کار، scripts/previs_gate.py EPISODE tool-plan را اجرا کن. هر شش سطر هر نما را تکمیل کن. کنترل scenes و تأیید 05.07 این دفتر را نیز می‌سنجند. [راهنمای شش ابزار و ثبت شواهد](../shot-reconstruction/references/shot-tools.md)
+
+## راکورد در پروژهٔ سیناتک
+[مسیر مشترک Blender و Higgsfield](../blender-higgsfield-film/references/cinatech-review.md) را در مرحلهٔ مربوط بخوان. اولویت با نسخهٔ قفل‌شدهٔ پروژه و دروازهٔ جاری سیناتک است. اتود، سبک نمونه، مدل پیش‌فرض و هزینهٔ آموزشی جای تصمیم مصوب را نمی‌گیرند.
+
+
+## راهنمای حرکت و نقشهٔ حرکت هر نما
+(به‌روز ۲۰۲۶-۱۲-۲۴) این راهنمای متحرک برای هر نما ساخته می‌شود و پیش از عکس‌های همان نما می‌آید، چون عکس‌ها از فریم شماره‌دار آن ساخته می‌شوند. ورودی `match` و واژهٔ «conditional» در جدول‌های بالا فقط دربارهٔ مسیر قدیمی‌اند (اول قاب آغاز، بعد ویدیوی مرجع حرکت) و در مسیر راهنمای متحرک به کار نمی‌روند. قدم‌های ۱ تا ۹ [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md) را برای هر نما اجرا کن: قرارداد نما، مقصد همهٔ افراد و وسایل، دفتر انتخاب افزونه‌ها با `tool_choice.py`، صحنه و دوربین، صدای تأییدشده روی تایم‌لاین و دستهٔ لب هر گفتار، حرکت، نوع آدمک، و `motion_map.py` روی کل ویدیو با همهٔ برش‌ها به‌همراه `beats.csv`. نقشهٔ متحرک از بالا، جدول زمان و راهنمای متحرک بخشی از کتاب کارگردانی است و پیش از تأیید 05.07 به مالک نشان داده می‌شود. نقشهٔ دارای FAIL تحویل نمی‌شود.
+
+(به‌روز ۲۰۲۶-۱۲-۲۴) از همان راهنما: فقط آدم‌هایی در قاب باشند که متن قفل‌شده در آن نما گذاشته است. برای هر گوینده بازهٔ عبارت‌هایش در `tracks.json` نوشته شود (`speech`)؛ هشدار «talk» (کسی هنگام حرف از پشت سر گوینده رد می‌شود) یا با تغییر مسیر برطرف می‌شود یا با دلیل ثبت می‌شود. لرزش دوربین روی دست در راهنما ساخته نمی‌شود. فایل راهنمایی که فرستاده می‌شود صدا ندارد؛ نسخهٔ باصدا فقط برای بازبینی مالک است. پیش از تأیید، در اندازهٔ تحویل دیده شود که هر لحظهٔ نام‌دار خوانده می‌شود. رنگ‌کردن تنهٔ آدمک‌ها و ساده‌ترکردن سرها هنوز آزموده نشده و هر کدام یک آزمون جداست.

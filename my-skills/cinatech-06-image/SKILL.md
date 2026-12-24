@@ -3,6 +3,11 @@ name: cinatech-06-image
 description: "سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های همهٔ نماهای قسمت و قفل تصویری. CinaTech hub (image). Makes ALL consumable frames of the whole episode first - start, end, bridge for every shot, whatever video model animates it - plus locked-set clean plates and promotional stills, checks identity spec, colours (ΔE2000), objects, Blender match and the end/start pair of neighbouring shots, then gets one episode image lock from the owner before any video is made; through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open once per episode after cinatech-02-route (final) and the approved shot-state table of cinatech-05-previs (a pilot permit may still make up to 3 clips first); followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، قفل تصویری، پیوستگی نما به نما، پرش، رنگ لباس، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # تصویر — cinatech-06-image
 
 ## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
@@ -175,7 +180,7 @@ One decision never implies another. A PASS frame is not permission to generate i
 
 ## Next hub
 
-After the episode image lock: `cinatech-05-previs` entry `match` (only for a complex camera or body move), otherwise `cinatech-07-video`, clip by clip. Cover and still requests come back here from `cinatech-11-export`.
+After the episode image lock: `cinatech-05-previs` entry `match` (only for a complex camera or body move on the older start-frame-first route; with the motion-guide method the guide of every shot already exists before the stills), otherwise `cinatech-07-video`, clip by clip. Cover and still requests come back here from `cinatech-11-export`.
 
 ## Cost and context
 
@@ -192,3 +197,12 @@ After the episode image lock: `cinatech-05-previs` entry `match` (only for a com
     python -B scripts/image_gate.py EPISODE
 
 اندازه و نسبت تصویر، دوربین، وجود جعبهٔ رنگ برای هر تصویر و هر شخصیت یا وسیلهٔ داخل قاب، و فاصلهٔ رنگ با `palette.csv` سنجیده می‌شود. چهره، انگشت‌ها و اندام را بازبینِ غیر از سازنده می‌بیند (تیک 06.03 با `--reviewer`). برگهٔ 06.04 باید فایل Word واقعی باشد.
+
+## راکورد در پروژهٔ سیناتک
+[مسیر مشترک Blender و Higgsfield](../blender-higgsfield-film/references/cinatech-review.md) را در مرحلهٔ مربوط بخوان. اولویت با نسخهٔ قفل‌شدهٔ پروژه و دروازهٔ جاری سیناتک است. اتود، سبک نمونه، مدل پیش‌فرض و هزینهٔ آموزشی جای تصمیم مصوب را نمی‌گیرند.
+
+
+## عکس برای راهنمای حرکت
+قدم ۱۰ [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md) را اجرا کن. همهٔ عکس‌های یک نما یک وقت روز و یک آسمان داشته باشند و عکس هر نما همان آدم‌هایی را نشان بدهد که راهنما در آن نما نشان می‌دهد. عکس از روی فریم همان راهنما ساخته شود و کسی را که باید در حرکت باشد ایستاده نشان ندهد؛ اگر نشان می‌دهد، آن بخش بریده شود. سفارش عکس پس از تأیید نقشهٔ حرکت به دست مالک است.
+
+(به‌روز ۲۰۲۶-۱۲-۲۴) هر عکسی که صحنه یا آدم دارد از یک فریم شماره‌دارِ همان نسخه از راهنما ساخته می‌شود که فرستاده خواهد شد، و شمارهٔ فریم و هش راهنما در `package.json` می‌آید (`guide_frame`، `guide_sha256`). اگر راهنما بعد از آن عوض شد، این عکس‌ها کهنه‌اند و دروازه ردشان می‌کند. بازبین جای هر آدم را در عکس کنار عدد `motion.json` همان فریم می‌نویسد؛ بیش از ۰٫۰۸ پهنای قاب فاصله رد است (عدد پیشنهادی، همان `GAP` در `motion_map.py`). هر عکس فقط یک کار دارد (`owns`) و هیچ عکسی صاحب دوربین، قاب یا جای آدم‌ها نیست. برای جابه‌جاکردن آدم‌ها عکس از نو از فریم راهنما ساخته می‌شود، نه با ویرایش دوبارهٔ عکس قبلی (بیرونی، آزموده‌نشده).

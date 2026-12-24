@@ -1,0 +1,34 @@
+SCENE
+Live-action historical film, real actors, a dry mountain terrace in low evening sun. Siamak carries a heavy hide sack up to his waiting father, the king, sets it down and tells him the way is open. 12 seconds, two shots, one hard cut at 9.0 s.
+
+REFERENCES
+@Video1 is the grey blocking preview. It gives the camera path, the framing, the cut time, and where each person and the sack is at every moment. Its figures are simple stand-ins. Turn each one into a complete real person with natural arms, hands, legs and feet; all walking and hand movement comes from the text below.
+Stand-ins: light standing figure = Siamak. Grey figure with white hair = the elder. Two dark figures = two travelers, one with a round pack. Seated large figure = the king. Seated small figure = the boy, the dark ball in his lap is his small pouch. Large jar shape = the soft hide sack.
+@Image1 = place, light and clothes at the start.
+@Image2 = the same place as the king and the boy come into view.
+@Image3 = Siamak's hands and the sack as it reaches the ground.
+@Image4 = the king: face, clothes, and the framing of shot 2.
+@Image5 = Siamak's face. @Image6 = the elder. @Image7 = the boy's face.
+@Audio1 = the finished Persian dialogue. Use it unchanged and sync the lips to it.
+
+SHOT 1, 0.0 to 9.0 s. 35mm, chest height. The camera travels right beside Siamak, slows down with him and comes to rest at 4.4 s, then only breathes gently.
+0.0 to 3.7 s: Siamak is already mid-stride, the sack on his far shoulder. He walks like a strong man at the end of a long climb: unhurried, real-time, heel first, weight rolling onto the toes, loose free arm, the sack settling a moment after each step. The elder follows with shorter, tired steps. The two travelers walk farther back at their own pace.
+3.7 to 4.5 s: Siamak's last two steps get shorter and he stops, both feet planted. From 3.9 s the king, seated at frame-right, asks his question.
+4.5 to 6.2 s: with both hands Siamak takes the sack from his shoulder, brings it round in front of him, bends hips and knees and lowers it, arms pulled straight by the weight, eyes on the sack. The elder reaches the left side and stands still. The two travelers pass behind the big rock and walk on in the background toward the right. The rock beside the king has only empty bushes and valley behind it.
+6.2 to 7.2 s: the sack sits on the ground and slumps softly. One hand leaves it, then the other. Siamak starts to rise and lifts his face toward his father.
+7.2 to 9.0 s: he stands up while he answers. His face stays three-quarter to the camera with the mouth clearly visible, his eyes on his father at frame-right. The king looks up at him.
+
+HARD CUT at 9.0 s.
+SHOT 2, 9.0 to 12.0 s. 65mm close shot, still camera, the king alone, valley soft behind him. He listens to his son's voice from off screen, lips closed, looking up to frame-left. One blink, a slow breath, and at 10.4 s one small nod of relief.
+
+DIALOGUE, Persian, each line once, at exactly the times in @Audio1
+0.0 to 3.9 s: nobody speaks, all lips are closed, only steps and wind.
+The king, 3.9 to 6.7 s, calm and low: «سیامک، چی شد؟ راه باز شد؟»
+Siamak, 7.3 to 11.1 s, warm, a little out of breath: «آره بابا، راه باز شد. مردم دارن میان بالا.» From 9.0 s he is heard off screen.
+Only the speaker's lips move. Under the voices: soft steps on stone, light wind, a quiet thud at 6.2 s. Background music: none.
+
+LIGHT AND LOOK
+One source, the low warm sun from frame-right; long shadows fall to frame-left; same light in both shots. Natural skin with pores, sweat and dust, real weight, planted feet stay where they land, natural motion blur, 24 fps, 16:9.
+
+KEEP THE SAME
+Exactly six people in shot 1: Siamak, the elder, two travelers, the king, the boy. Only the king in shot 2. One large sack. Same faces, clothes, rocks and mountains from the first frame to the last. Clean picture without text.

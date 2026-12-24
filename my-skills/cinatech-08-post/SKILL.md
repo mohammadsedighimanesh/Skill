@@ -3,6 +3,11 @@ name: cinatech-08-post
 description: "سیناتک، مرحلهٔ ۸ از ۱۱: تدوین، رنگ و مستر. CinaTech hub, post-production with three entries - edit (cut to picture lock, edit.json contract), finish (lip sync, VFX, upscaling, colour, Persian titles, on path A FFmpeg or path B DaVinci Resolve via cinatech-tool-resolve) and master (final picture plus locked mix, sha256, Gate D). Open after cinatech-07-video; cinatech-09-sound runs beside finish; cinatech-10-qc follows master. Triggers - تدوین، قفل تصویر، پس‌تولید، اصلاح رنگ، بزرگ‌نمایی، زیرنویس، مستر"
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # پس‌تولید: تدوین، پایان تصویر و مستر نامزد — cinatech-08-post
 
 ## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
@@ -194,3 +199,10 @@ After `edit`: `cinatech-09-sound` and entry `finish`. After `master`: `cinatech-
 ## Cost and context
 
 Mostly local and free. Cloud lip repair, VFX and upscaling need decisions 3 and 4 and the paid-request procedure (`~/.claude/skills/cinatech-tool-state/references/paid-requests.md`). Open one entry per session and one path only.
+
+## برداشت‌های ساخته‌شده با راهنمای حرکت (به‌روز ۲۰۲۶-۱۲-۲۴)
+- برداشتی که کُندتر از راهنماست در `take_qc.py` رد می‌شود و ساخت دوباره «بله»ی جدای مالک می‌خواهد؛ زمانش این‌جا کش نمی‌آید، مگر در نمای بی لب (L0) و با «بله»ی مالک.
+- اصلاح از ارزان به گران: وصلهٔ محلی (`../cinatech-tool-resolve/scripts/examples_B018/clean.py`)، ویرایش یک تکه با خود مدل، ساخت دوبارهٔ همان یک نما، ساخت دوبارهٔ کل. نمای جدا ساخته‌شده فقط وقتی وارد تدوین می‌شود که فریم‌های دو طرف هر اتصال برای چهره، لباس، آسمان، جهت نور و رنگ کنار هم دیده شده باشد.
+- برداشت‌های مدل‌های مختلف کدگذاری یکسان ندارند؛ تنظیم ورودی رنگ برای هر منبع از برچسب خود فایل (`ffprobe`) گذاشته شود.
+- حس دوربین روی دست فقط این‌جا و روی برداشتِ قبول‌شده امتحان می‌شود، پس از مرحلهٔ لب و پیش از دانه؛ در راهنمای Blender ساخته نمی‌شود.
+- آنچه در Resolve اجرا شده و ایده‌های بیرونیِ آزموده‌نشدهٔ صدا و رنگ: [finish-lessons.md](../cinatech-tool-resolve/references/finish-lessons.md). روش کامل: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md)، قدم‌های ۱۳ تا ۱۵.

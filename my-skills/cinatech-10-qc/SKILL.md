@@ -3,6 +3,11 @@ name: cinatech-10-qc
 description: "سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت. CinaTech hub, quality control. Verifies the candidate master (full FilmGuard Gate D review, AI-artifact pass, technical specs measured with ffprobe, viewing tests, upscaled-range checks) and closes the rights, consent and AI-disclosure file. Never fixes a file itself. Open it after cinatech-08-post (entry master) has produced a candidate master with a sha256, and again after every correction; cinatech-11-export follows. Triggers - کنترل کیفیت، تأیید مستر، بازبینی نهایی، کیوسی، بستن حقوق، افشای هوش مصنوعی، QC"
 ---
 
+## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
+(به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
+راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
+
+
 # کنترل کیفیت — cinatech-10-qc
 
 ## کنترل اجباری قسمت از ابتدا و ادامهٔ کار
@@ -17,7 +22,7 @@ Purpose: decide, with evidence, whether one specific candidate master file (iden
 
 Begin the first reply of this hub, and every report, with this one line in Persian, filling in the entry name when the hub has entries:
 
-> **سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت** | قبلی: ۹ افکت، موسیقی و میکس | بعدی: ۱۱ نسخه‌های خروجی
+> **سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت** | قبلی: ۹ افکت، موسیقی و میکس | بعدی: ۱۱ تیتراژ، خروجی‌ها و پاک‌سازی
 
 Add ✓ after the previous stage only if state records its acceptance. The number is the order of first use; if the real next hub differs (see "Next hub" below), write the real one.
 
@@ -168,3 +173,9 @@ Gate: FilmGuard Gate D on the candidate master, complete, not sampled.
 ## Cost and context
 
 No cost, nothing leaves the machine. Read the state summary, `edit.json`, `master_spec.md`, `rights.csv` and the `shot.json` of shots with findings only; do not load every `shot.json`.
+
+## راکورد در پروژهٔ سیناتک
+[مسیر مشترک Blender و Higgsfield](../blender-higgsfield-film/references/cinatech-review.md) را در مرحلهٔ مربوط بخوان. اولویت با نسخهٔ قفل‌شدهٔ پروژه و دروازهٔ جاری سیناتک است. اتود، سبک نمونه، مدل پیش‌فرض و هزینهٔ آموزشی جای تصمیم مصوب را نمی‌گیرند.
+
+## برداشت‌های ساخته‌شده با راهنمای حرکت (به‌روز ۲۰۲۶-۱۲-۲۴)
+هر برداشتی که در مستر است باید پیش از تدوین کنترل عددی خودش را داشته باشد (`../shot-reconstruction/scripts/take_qc.py`: نرخ و شمار فریم، جای هر برش تا یک فریم، برش ناخواسته، فریم تکراری). فریم تکراری در نمای متحرک FAIL است حتی اگر چشم نبیند. نبودِ این مدرک برای یک برداشت یعنی UNVERIFIED، صاحب: `cinatech-07-video`.

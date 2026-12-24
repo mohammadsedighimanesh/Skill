@@ -1,0 +1,10 @@
+{
+ "_note": "Limits read from the live Higgsfield record (models_explore, action get) on the date in 'checked'. A record older than 30 days is UNVERIFIED: read the live record again, correct this file and its date before a package is sent. Prices are not kept here: ask for a live quote every time. Owner decision 2026-12-24: only the two models below are used and Happy Wan Prime is not; another model needs a new decision of the owner, then its live record read and added here.",
+ "_not_used": {"resolutions": ["480p"], "why": "owner decision 2026-12-24, no 480p draft (the service still offers it)"},
+ "seedance_2_6_flash": {"checked": "2026-12-24", "modes": ["t2v", "omni_reference", "video_edit", "video_extension"], "seconds": [4, 30], "resolutions": ["720p", "1080p"],
+  "image": 10, "video": 5, "audio": 5, "start_image_with_refs": true, "generate_audio": true,
+  "notes": "start_image and end_image only in omni_reference; bitrate_mode standard or high; video_edit is billed by the length of the source"},
+ "happy_wan": {"checked": "2026-12-24", "modes": ["generate", "video_edit", "video_extend"], "seconds": [2, 45], "resolutions": ["480p", "720p", "1080p"],
+  "image": 50, "video": 10, "audio": 10, "start_image_with_refs": false, "generate_audio": true,
+  "notes": "start_image or end_image cannot be combined with reference media; video references 45 s in all; each audio reference 2 to 45 s"}
+}
