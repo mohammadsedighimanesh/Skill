@@ -20,6 +20,7 @@ Status: DRAFT | LOCKED
 - Layout (قلم، اندازه، فاصلهٔ سطر، حاشیه): see layout.md; saved in book/layout.json
 - Proposed number of chapters (تعداد فصل پیشنهادی کاربر):
 - Mandatory parts of every chapter (اجزای اجباری فصل): default chapter introduction + body + chapter summary; optional: learning goals, worked examples, exercises, key terms, further reading
+- Boxes (کادرهای کتاب): the 6-10 kinds used in this book, from box-design.md; default for textbooks: learn, def, note, formula, example, step, error
 - Citation policy (سیاست ارجاع): in-text + list | end list only     # default: in-text + list
 - Citation style (سبک استناد): APA7 | MLA9 | IEEE | Chicago (17th)  # default: APA7
 - Fixed keywords and terms (کلیدواژه‌ها و اصطلاحات ثابت):

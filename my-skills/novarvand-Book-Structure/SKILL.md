@@ -1,6 +1,6 @@
 ---
 name: novarvand-Book-Structure
-description: "نوآروند، کتاب، گام ۲: فصل‌بندی دقیق و نگارش کتاب. Takes the title, page count, trim size, language, font and layout, turns pages into a word budget, sets the number of chapters, writes the complete outline (every chapter with all sections, subsections, pages, words, figures, tables, exercises), locks it with the writing rules, then writes the book chapter by chapter and builds the Word file in the book's page size, fonts and styles. No fabricated data or references. Triggers: نوآروند ساختار کتاب، فصل‌بندی کتاب، سرفصل کتاب، ساختار کتاب، نوشتن کتاب علمی، کتاب درسی، تألیف کتاب، صفحه‌آرایی کتاب، وزیری؛ book structure, book outline, chapters, textbook, write a book chapter, trim size. Not for choosing the title (novarvand-Book-TopicSearch), books from a thesis (novarvand-Book-Thesiss) or novels (book-studio)."
+description: "نوآروند، کتاب، گام ۲: فصل‌بندی دقیق و نگارش کتاب. Takes the title, page count, trim size, language, font and layout, turns pages into a word budget, sets the number of chapters, writes the complete outline (every chapter with all sections, subsections, pages, words, figures, tables, exercises), locks it with the writing rules, then writes the book chapter by chapter and builds the Word file in the book's page size, fonts and styles, with the owner's coloured boxes and icons. No fabricated data or references. Triggers: نوآروند ساختار کتاب، فصل‌بندی کتاب، سرفصل کتاب، ساختار کتاب، نوشتن کتاب علمی، کتاب درسی، تألیف کتاب، صفحه‌آرایی کتاب، الگوی رنگ و کادر کتاب، وزیری؛ book structure, book outline, chapters, textbook, write a book chapter, trim size. Not for choosing the title (novarvand-Book-TopicSearch), books from a thesis (novarvand-Book-Thesiss) or novels (book-studio)."
 ---
 
 # Novarvand - Book - Structure
@@ -32,7 +32,7 @@ If `book/` already exists, resume: report in Persian the current stage, the chap
 
 ### Step 1. Spec and layout
 1. Ask only the **missing** fields from `references/spec-fields.md` in one short Persian list with options and defaults. Always settle: title, audience, **page count and trim size**, **Persian or English**, **fonts and sizes**, citation style, mandatory parts of each chapter, exercises or not.
-2. Read `references/layout.md`, propose the layout for that trim size, and let the owner change each item.
+2. Read `references/layout.md`, propose the layout for that trim size, and let the owner change each item. The look is the owner's colour and box design (`references/box-design.md`): choose the 6-10 boxes this book needs and write them in the spec; do not ask for approval of the colours.
 3. Turn pages into words: `python scripts/page_budget.py --pages 200 --trim vaziri --chapters 8`. Show the result; it is an estimate until a sample chapter is laid out.
 4. Write `book/00_spec.md` and `book/layout.json`.
 
@@ -69,7 +69,7 @@ After writing:
 If the user edits or rewrites a chapter, re-read it and regenerate `continuity.md`.
 
 ### Step 5. Finish
-After all chapters are approved, fill `book/final_checks.md`: merged bibliography, lists of figures, tables and appendices, remaining `[Citation needed]`, cross-chapter consistency, total length. Then build the book: `python scripts/book_docx.py --chapters book/chapters --layout book/layout.json --out book/<title>.docx` (page size, mirrored margins, fonts, heading styles, page numbers, contents field). Open the result, look at several pages, compare the real page count with the target, and report both.
+After all chapters are approved, fill `book/final_checks.md`: merged bibliography, lists of figures, tables and appendices, remaining `[Citation needed]`, cross-chapter consistency, total length. Then build the book: `python scripts/book_docx.py --chapters book/chapters --layout book/layout.json --out book/<title>.docx` (page size, mirrored margins, fonts, heading styles, page numbers, contents field, boxes, guide page of the colours). Then run the PDF and torn-line check of `references/box-design.md`, "Alignment". Open the result, look at several pages, compare the real page count with the target, and report both.
 
 ## Core rules (from the user's prompts)
 - **No fabrication.** Every fact, definition, number and example must be real and scientifically grounded. No invented data, statistics, trends, quotations or references. Only real sources with DOI, stable URL or ISBN. Where support is missing, write `[Citation needed]` and list it.
@@ -89,6 +89,7 @@ After all chapters are approved, fill `book/final_checks.md`: merged bibliograph
 ## References
 - `references/spec-fields.md`: variables, options, defaults, allowed sources.
 - `references/layout.md`: trim sizes, words per page, fonts, styles, Persian and English typography.
+- `references/box-design.md`: colours, icons, box markup, alignment, torn lines; `assets/box-template.docx` is the same as a Word file for the owner.
 - `references/outline-template.md`: stage 2 outline format and change log.
 - `references/continuity-template.md`: continuity note fields.
 - `references/writing-rules.md`: concept structure, tone, tense, citation, banned phrases, figures.

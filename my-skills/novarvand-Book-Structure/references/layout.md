@@ -17,7 +17,8 @@ Printers trim a little differently (رقعی 14×21, وزیری 17×24): confirm
 ## Persian defaults
 - Body: B Nazanin or B Lotus 13-14 (vaziri 13.5); Latin text inside: Times New Roman.
 - Chapter title: B Titr 20; section: B Titr 14; subsection: bold 13.5; caption 11; footnote 10.
-- Line spacing 1.15-1.3; first-line indent 0.5 cm, none after a heading; justified; right to left.
+- Line spacing 1.15-1.3; first-line indent 0.5 cm, none after a heading; right to left. Only running Persian text is justified; code, formulas and English are left to right and not justified (`box-design.md`, "Alignment").
+- The owner's AI book series uses B Mitra for all Persian text, headings included.
 - Persian digits in text; half-space (نیم‌فاصله) in می‌شود، کتاب‌ها؛ Persian ک and ی; quotation marks « ».
 - Foreign name or term: Persian in the text, original in a footnote or glossary at first use.
 - Tables right to left; formulas left to right.
@@ -40,4 +41,4 @@ Body: Times New Roman, Garamond or Cambria 11 (6x9) or 11.5 (7x10); headings in 
  "body_size": 13.5, "h1": 20, "h2": 14, "h3": 13.5, "line_spacing": 1.2,
  "margins_cm": {"inside": 2.2, "outside": 1.8, "top": 2.0, "bottom": 2.0}}
 ```
-Every key is optional; missing keys take the default of the language.
+`"boxes": false` turns the coloured design off, `"guide": false` only its guide page (`box-design.md`). Every key is optional; missing keys take the default of the language.

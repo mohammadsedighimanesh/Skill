@@ -15,6 +15,7 @@
 | 9 | Real word count within about ±10% of the chapter's share? (state the count) | | |
 | 10 | Mandatory chapter parts present (intro, body, summary)? | | |
 | 11 | Assumptions, open items and `[Citation needed]` markers recorded? | | |
+| 12 | Boxes: right kind, only kinds from the spec, not crowded; `iran` and `world` with date and source? | | |
 
 ## B. book/final_checks.md (after all chapters are approved)
 
@@ -41,4 +42,5 @@ Date:
 
 ## 6. Export
 - Format (Word/LaTeX), file path, open issues.
+- Design: guide page lists the boxes used, torn-line check empty, code and formulas left to right.
 ```

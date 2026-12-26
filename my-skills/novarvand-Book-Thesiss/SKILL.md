@@ -31,7 +31,7 @@ Offer 3 book titles in place of the thesis title: no "the study of the effect of
 ## Step 4 - Write everything
 Write chapter by chapter into `book/chapters/NN_<name>.md` with the writing rules, continuity file and checks of `novarvand-Book-Structure`. If the owner asked for the whole job at once, continue through all chapters without stopping, checking after each, and stop only for a missing value or a contradiction. Report progress truthfully; a long book may take several sessions, and `book/continuity.md` holds the state.
 
-Rewrite, do not paste. Each chapter opens with a question or situation of the reader, explains, shows the evidence, gives an example and ends with key points.
+Rewrite, do not paste. Each chapter opens with a question or situation of the reader, explains, shows the evidence, gives an example and ends with key points. Mark boxes in the owner's fixed colour design (`references/box-design.md` of `novarvand-Book-Structure`): `def` for definitions, `insight` for the meaning of a result, `error` for common misreadings, `world` or `iran` for sourced cases. A number of the thesis stays the same inside a box; an invented example is always `example`, never mixed with thesis data.
 
 ## Step 5 - Check
 Paths are relative to this skill's folder; give full paths for the thesis and the book.
@@ -42,7 +42,7 @@ python ../novarvand-Article-Thesiss/scripts/check_numbers.py --residue --target 
 ```
 Numbers from `added` sources will be listed: confirm each with its source. A matched number only proves that the value exists in the thesis; compare the results tables by eye too.
 
-Then build the Word file with `scripts/book_docx.py` of `novarvand-Book-Structure`, look at pages, and compare real and target page count. Finish with `book/final_checks.md`.
+Then build the Word file with `scripts/book_docx.py` of `novarvand-Book-Structure`, run its PDF and torn-line check (`box-design.md`, "Alignment"), look at pages, and compare real and target page count. Finish with `book/final_checks.md`.
 
 ## Step 6 - Front matter and rights
 - Preface: why this book, for whom, how to read it. One sentence saying that it grew out of the author's thesis (university, year) is honest and usual; leave it out only if the publisher says so.

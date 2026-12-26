@@ -21,6 +21,9 @@ Each chapter builds on the previous one and prepares the next. End each main sec
 - In both: real sources only; `[Citation needed]` where support is missing.
 - Patterns: APA7 (Surname, 2023) / (نام‌خانوادگی و همکاران، ۱۴۰۲); MLA9 (Surname 12); IEEE [1] in order of first citation; Chicago 17th author-date (Surname 2023, 12). DOI as full URL.
 
+## Boxes
+Mark them in the chapter file as `> [!def]`, `> [!note]`, `> [!example]` ... (`box-design.md`). A box holds one item that already has that role; the argument itself stays in the text. `iran` and `world` boxes carry a date and a real source.
+
 ## Figures and tables
 - Only when needed: complex relations, numeric data, processes, multi-way comparisons.
 - Only from real data or real sources. Each: number by chapter (Figure 3.2), title, in-text reference, source/adaptation note.

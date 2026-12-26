@@ -35,3 +35,8 @@
 ## 2026-12-12: novarvand-Book-Structure (formerly scientific-book-writer)
 - Page budget, layout rules, outline down to every subsection, Word builder.
 - Title search moved to novarvand-Book-TopicSearch.
+
+## 2026-12-26: colour, icon and box design
+- The owner's guide «راهنمای رنگ‌ها و کادرهای کتاب» (11 boxes) plus 10 for technical books: `references/box-design.md`, `scripts/book_boxes.py`, `assets/box-icons`, `assets/box-template.docx` (made by `scripts/make_box_template.py`).
+- `book_docx.py`: `> [!kind]` boxes, code listings, inline code, caption bars, guide page; on by default, `"boxes": false` turns it off.
+- Alignment: only running Persian text is justified; `check_gaps.py` finds torn lines in the PDF, `to_pdf.ps1` makes the PDF.

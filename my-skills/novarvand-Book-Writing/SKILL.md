@@ -1,6 +1,6 @@
 ---
 name: novarvand-Book-Writing
-description: "نوآروند، کتاب، گام ۳: نگارش علمی و انسانی کتاب با منبع واقعی. Asks first: Persian or English, kind of book and reader, citation style and policy, whose voice (the owner's writing or good books of the field); then writes or rewrites each chapter in clear specialist prose with examples that teach, without stock AI wording and without repeating ideas between chapters. Every borrowed statement is tied to an exact passage and page of a real source; DOI and ISBN are checked. Triggers: نوآروند نگارش کتاب، نگارش کتاب، نوشتن فصل کتاب، بازنویسی فصل، ویرایش کتاب علمی، لحن کتاب، انسانی نوشتن کتاب، رفع تکرار کتاب، منابع کتاب؛ book writing, write chapter, rewrite chapter, textbook prose, humanize book text, book references. Not for chaptering (novarvand-Book-Structure), articles (novarvand-Article-Writing) or novels (book-studio)."
+description: "نوآروند، کتاب، گام ۳: نگارش علمی و انسانی کتاب با منبع واقعی. Asks first: Persian or English, kind of book and reader, citation style and policy, whose voice (the owner's writing or good books of the field); then writes or rewrites each chapter in clear specialist prose with examples that teach, without stock AI wording and without repeating ideas between chapters. Every borrowed statement is tied to an exact passage and page of a real source; DOI and ISBN are checked. Triggers: نوآروند نگارش کتاب، نگارش کتاب، نوشتن فصل کتاب، بازنویسی فصل، ویرایش کتاب علمی، لحن کتاب، انسانی نوشتن کتاب، رفع تکرار کتاب، منابع کتاب، کادر و رنگ کتاب؛ book writing, write chapter, rewrite chapter, textbook prose, humanize book text, book references. Not for chaptering (novarvand-Book-Structure), articles (novarvand-Article-Writing) or novels (book-studio)."
 ---
 
 # Novarvand - Book - Writing
@@ -37,7 +37,8 @@ What a book needs and a paper does not:
 - **Explain in layers:** the idea in plain words, then the precise term, then the formula or model, then where it fails.
 - **Different shapes for chapters.** The outline parts are fixed, the first sentence and the way in are not. Do not open or close every chapter the same way.
 - **No second explanation.** `continuity.md` lists what was explained, examples used and phrases already used. Refer back by chapter number.
-- **Earned emphasis.** Boxes and lists only for steps, comparisons and warnings.
+- **Earned emphasis.** Boxes follow the owner's fixed colour design: read `references/box-design.md` of `novarvand-Book-Structure` and mark them as `> [!def]`, `> [!note]`, `> [!example]`, `> [!step]`, `> [!error]` ... Use only the kinds listed in the spec, one or two on a page, and only for text that already has that role. `iran` and `world` need a date and a real source; invented examples are always `example` («مثال فرضی»). Lists only for steps and comparisons.
+- **A finished Word book** that only needs the look: same file, section "A book that is already finished in Word". Words stay as they are.
 
 ## Step 5 - Check
 Run the three scripts from `novarvand-Article-Writing/scripts` (read that skill's Step 5 for what each result means):
