@@ -46,3 +46,11 @@ class TestInputs(unittest.TestCase):
             self.assertEqual(len(rows),3)
             for row in rows:
                 self.assertAlmostEqual(row[3],2,delta=.3)
+
+    def test_pace_normalization(self):
+        pace = module("cinatech-05-previs/scripts/camera_pace.py").pace
+        r = [(2,0,20,2),(3,0,20,3)]
+        self.assertEqual(pace(r,960,48)["peak"],12)
+        self.assertEqual(pace(r,1920,24)["peak_frame"],3)
+        with self.assertRaises(ValueError):
+            pace([(2,0,0,None)],1920,24)
