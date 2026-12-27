@@ -3,6 +3,10 @@ name: cinatech-06-image
 description: "سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های همهٔ نماهای قسمت و قفل تصویری. CinaTech hub (image). Makes ALL consumable frames of the whole episode first - start, end, bridge for every shot, whatever video model animates it - plus locked-set clean plates and promotional stills, checks identity spec, colours (ΔE2000), objects, Blender match and the end/start pair of neighbouring shots, then gets one episode image lock from the owner before any video is made; through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open once per episode after cinatech-02-route (final) and the approved shot-state table of cinatech-05-previs (a pilot permit may still make up to 3 clips first); followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، قفل تصویری، پیوستگی نما به نما، پرش، رنگ لباس، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
 ---
 
+## ادامهٔ پروژه و کنترل حرکت دوربین
+از روی فهرست موردنیاز هر نما، نقش‌های آغاز، پایان، میانی، پل، محیط، لباس و شخصیت را با قفل معتبر و دستور مدل تطبیق بده. scripts/reuse_review.py ROOT EXPECTED.csv NEW.csv فایل‌های دارای ستون file و در صورت وجود sha256 و size را بدون تغییر اصل با Pillow بررسی می‌کند. نبود ردیف را جداگانه با برنامهٔ نما تطبیق بده. فهرست موجودی به‌تنهایی کامل بودن را اثبات نمی‌کند.
+برای هر ردیف سالم، هویت، دست، پوشش و بار، خط نگاه، هندسه، وضوح، نور، جهت حرکت و دو سمت برش را ببین. در صورت تأیید همان فایل را استفاده کن. برای فایل گمشده ابتدا نسخهٔ معتبر جایگزین را در دارایی‌ها جستجو کن. هش متفاوت یا وضعیت نامعلوم نیازمند بازبینی است. فقط نقص تأییدشده یا فقدان واقعی را به تولید بفرست. در پروژهٔ تازه همهٔ تصاویر لازم با جزئیات طبیعی مطابق سبک مصوب پیش از ویدیو آماده و قفل شوند. تغییر قفل تابع درخواست تغییر است.
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 برای هر سکانس فقط یک اشاره‌گر فعال، تطبیق دو قاب با هش و بررسی برش مجاور. از نتیجهٔ مراحل ۳ و ۵ استفاده کن. [دستور کار](../shot-reconstruction/references/madame-routing.md)
 

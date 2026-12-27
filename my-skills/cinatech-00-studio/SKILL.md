@@ -3,6 +3,9 @@ name: cinatech-00-studio
 description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
 ---
 
+## ادامهٔ پروژه و کنترل حرکت دوربین
+در شروع یا ازسرگیری، مرحله و قفل فعال را بازیابی کن. پیش از هر سفارش تصویر، ممیزی بازاستفادهٔ cinatech-06-image را برای نمای جاری، مرز قبلی و بعدی و نماهای آمادهٔ بعدی اجرا کن. از اول پروژه شیت‌ها و همهٔ قاب‌های لازم را با ظاهر طبیعی و سبک مصوب بساز. در ادامهٔ پروژه فقط کمبودهای مستند را به صف ساخت بفرست. گزارش آزمایشی جایگزین تأیید قسمت نمی‌شود.
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 برای مرجع تا ویدیو از مسیر مشترک استفاده کن. اسکیل‌های تکمیلی بدون تغییر سبک و فقط در صورت نیاز. تحلیل دوربین محلی است و Gemini نیاز نیست. [دستور کار](../shot-reconstruction/references/madame-routing.md)
 

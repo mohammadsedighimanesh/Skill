@@ -3,6 +3,10 @@ name: cinatech-05-previs
 description: "سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender. CinaTech hub (previsualization). Designs every shot before money is spent - 3D layout and cameras in Blender, storyboard, animatic, and camera matching to an approved start frame. Three entries - layout (after cinatech-02-route feasibility, conditional), board (after cinatech-03-assets and cinatech-04-voice), match (after a PASS start frame from cinatech-06-image, conditional). Followed by cinatech-02-route (pilot or final), or cinatech-07-video after match. Triggers - پیش‌نمایش، چیدمان، استوری‌برد، انیماتیک، تطبیق دوربین، پریویز، اتاق ثابت، بلندر."
 ---
 
+## ادامهٔ پروژه و کنترل حرکت دوربین
+در حرکت صعودی، سرعت روی تصویر را علاوه بر سرعت جهان اندازه بگیر. مسیر سه‌بعدی و لنز و دو سر قفل‌شده را نگه دار. اوج تند را با توزیع دوبارهٔ زمان روی همان مسیر کم کن، شروع و ترمز را تدریجی کن و قبل از رسیدن به سوژه سرعت را کاهش بده. زمان ریگ، صدا و قدم‌ها را با دوربین نکش. ریتم، طول گام، تماس و انتقال وزن هر باربر مستقل باشد. فاصلهٔ بارها، برگشت دست‌خالی، گذر از پیچ و هم‌پوشانی را کنترل کن. سنگ، خط کوه و هندسهٔ دور را با دو عمق مجزا و مرجع ثابت بسنج.
+راهنمای واضح بدون محوشدگی مصنوعی را در Blender و در صورت استفاده Three.js با ماتریس و زمان مشترک بگیر. scripts/camera_pace.py VIDEO NEW.csv با OpenCV و NumPy روی هر دو نسخهٔ هم‌اندازه اجرا شود. اوج و صدک ۹۵ جابه‌جایی، وضوح لبه و قاب‌های بحرانی را کنار هم ببین. حرکت بازیگر و بافت روی شاخص اثر دارند. نتیجهٔ عددی به‌تنهایی مجوز تولید نیست.
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 دوربین و حرکت در Blender. برای کنترل تماس --contacts و برای پیش‌نمایش اختیاری از three_cache.py و three_preview.cjs استفاده کن. Path-Controlled Camera روی کپی. باززمان‌بندی قفل تازه نمی‌سازد. [دستور کار](../shot-reconstruction/references/madame-routing.md)
 

@@ -3,6 +3,9 @@ name: cinatech-07-video
 description: "سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
 ---
 
+## ادامهٔ پروژه و کنترل حرکت دوربین
+پیش از ارسال، نسخهٔ بازبینی‌شدهٔ حرکت با شتاب نرم، مرجع ثابت محیط، نقش تک‌تک تصاویر و راکورد عابران را ثبت کن. سرعت ثابتِ نمایشی و دنبال‌کردن دقیق راهنما، بدون تغییر ناگهانی سرعت، محوشدگی شدید، پرش فوکوس یا تغییر خط کوه را در متن بخواه. اگر نام یا تعداد ورودی مدل محدود است، حذف یا ادغام مرجع نیازمند تصمیم ثبت‌شده است. پس از تولید همان کنترل حرکت، وضوح و دو عمق و مرز برش را روی خود خروجی تکرار کن.
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 برای هر سفارش پولی حتی آزمایش، schema=2، بازبین دوم و بلیت یک‌بارمصرف gated_run.py --ticket لازم است. این قاعده بر روندهای قبلی تقدم دارد. هیچ ارسال مستقیمی از MCP یا تکرار سفارش نامعلوم مجاز نیست. خاموشی سرویس را با بلیت لغو نکن. [دستور کار](../shot-reconstruction/references/madame-routing.md)
 

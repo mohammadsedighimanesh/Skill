@@ -3,6 +3,9 @@ name: cinatech-03-assets
 description: "سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و مکان. CinaTech hub (assets). Builds and locks the platform-independent visual references of a film - look, characters, costumes, locations, props - as versioned, hashed assets with a bible, a look book and an image order package. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-04-voice and previs layout; followed by cinatech-05-previs (board). Triggers - دارایی، شیت شخصیت، کتاب نگاه، لوک‌بوک، مودبورد، طراحی شخصیت، مرجع مکان، شیت لباس، قفل دارایی."
 ---
 
+## ادامهٔ پروژه و کنترل حرکت دوربین
+برای هر عابر قابل تشخیص، شناسه، مرجع جدا، سن ظاهری، فرم صورت، مو، اندام، رنگ و جنس لباس، وضعیت بار، بند، دست‌ها و سمت حرکت ثبت کن. ابتدا از تصاویر موجود و برش واضح و مجاز همان فرد استفاده کن. از تکرار صورت و لباس میان افراد جلوگیری کن. همان فرد باید در نماهای بعد ثابت بماند. هویتِ پنهان یا پشت‌به‌دوربین را از روی حدس تأیید نکن. استثنای مالک را فقط برای همان نما ثبت کن.
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 دارایی واحد، نقش هر مرجع و وضعیت بار و لباس را به شناسه متصل کن. مدارک تصویری هر وضعیت و ناحیهٔ فرد روی شیت گروهی را نگهدار. [دستور کار](../shot-reconstruction/references/madame-routing.md)
 
