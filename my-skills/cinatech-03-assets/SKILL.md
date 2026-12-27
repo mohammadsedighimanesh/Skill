@@ -3,6 +3,10 @@ name: cinatech-03-assets
 description: "سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و مکان. CinaTech hub (assets). Builds and locks the platform-independent visual references of a film - look, characters, costumes, locations, props - as versioned, hashed assets with a bible, a look book and an image order package. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-04-voice and previs layout; followed by cinatech-05-previs (board). Triggers - دارایی، شیت شخصیت، کتاب نگاه، لوک‌بوک، مودبورد، طراحی شخصیت، مرجع مکان، شیت لباس، قفل دارایی."
 ---
 
+## قرارداد مشترک راهنمای حرکت و راکورد
+دارایی واحد، نقش هر مرجع و وضعیت بار و لباس را به شناسه متصل کن. مدارک تصویری هر وضعیت و ناحیهٔ فرد روی شیت گروهی را نگهدار. [دستور کار](../shot-reconstruction/references/madame-routing.md)
+
+
 ## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
 (به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
 راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.

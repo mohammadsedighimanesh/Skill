@@ -20,6 +20,7 @@ never calls a network service and never deletes media.
 
 Exit code 0 = fine, 1 = problems found (listed on stdout), 2 = wrong use.
 """
+from pathlib import Path
 import argparse, csv, datetime, hashlib, io, json, os, re, shutil, sys
 
 STATUSES = {"PASS", "FAIL", "UNVERIFIED", "N/A", "BLOCKED", "STALE", "RETIRED"}
@@ -579,6 +580,8 @@ def main():
     s = sp.add_parser("row"); s.add_argument("project"); s.add_argument("table", choices=["rights", "cost"]); s.add_argument("--agent", required=True); s.add_argument("fields", nargs="+")
     s = sp.add_parser("event"); s.add_argument("project"); s.add_argument("--agent", required=True); s.add_argument("--text", required=True)
     s = sp.add_parser("edit-diff"); s.add_argument("a"); s.add_argument("b")
+    s = sp.add_parser("active-lock")
+    for key in ("episode","sequence","alias","take"): s.add_argument(key)
     s = sp.add_parser("hash"); s.add_argument("file")
     s = sp.add_parser("template"); s.add_argument("name", choices=sorted(TEMPLATES))
     a = ap.parse_args()
@@ -611,6 +614,11 @@ def main():
         return 0
     if a.cmd == "edit-diff":
         return cmd_edit_diff(a)
+    if a.cmd=="active-lock":
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"shot-reconstruction/scripts"))
+        from lock_cast import active
+        print(json.dumps(active(a.episode,a.sequence,a.alias,a.take),ensure_ascii=False))
+        return 0
     if a.cmd == "hash":
         print(sha(a.file))
         return 0

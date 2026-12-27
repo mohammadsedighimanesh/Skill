@@ -1,4 +1,5 @@
 """Tests for package_gate. Run: python -B test_package_gate.py"""
+from unittest.mock import patch
 import datetime, hashlib, json, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 from package_gate import gate, times, sha
@@ -46,7 +47,8 @@ class Gate(unittest.TestCase):
     def tearDown(self): self.tmp.cleanup()
     def run_gate(self, **k): return gate(make(self.t / "p", **k), today=DAY)
 
-    def test_clean_package_passes_everything(self):
+    @patch("package_gate.has_sound", return_value=False)
+    def test_clean_package_passes_everything(self, probe):
         self.assertEqual({r["verdict"] for r in self.run_gate()}, {"PASS"})
 
     def test_times_are_read_from_the_text(self):

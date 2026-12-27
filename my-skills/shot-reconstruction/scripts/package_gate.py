@@ -52,16 +52,28 @@ def has_sound(p):
     return bool(r.stdout.strip()) if r and r.returncode == 0 else None
 
 
+TIME = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:(?:s(?:ec(?:onds?)?)?\s*)?(?:to|[-–—])\s*(\d+(?:\.\d+)?)\s*)?s(?:ec(?:onds?)?)?\b",re.I)
 def times(text):
-    """Every time written in the text: 'X to Y s', 'at X s', 'from X s', 'until X s', 'by X s'."""
-    out = [float(x) for pair in re.findall(r"(\d+(?:\.\d+)?) to (\d+(?:\.\d+)?) s\b", text) for x in pair]
-    return sorted(set(out + [float(x) for x in re.findall(r"\b(?:[Aa]t|[Ff]rom|[Uu]ntil|[Bb]y) (\d+(?:\.\d+)?) s\b", text)]))
+    return sorted({float(t) for pair in TIME.findall(text) for t in pair if t})
+
+def check_time(text,pk,beats):
+    rest=TIME.sub(" ", text)
+    if re.search(r"\d\s*[:–—-]\s*\d|\d\s*(?:ms|sec|s\b|frames?\b|ثانیه)|\b(?:at|from|by|until)\s*\d+(?![\d.])",rest,re.I):
+        return False
+    if times(text): return all(not b or float(a)<=float(b) for a,b in TIME.findall(text))
+    order=pk.get("beat_order",[])
+    if not order or len(order)!=len(beats) or any(float(a["start_s"])>float(b["start_s"]) for a,b in zip(beats,beats[1:])): return False
+    pos=0
+    for phrase,beat in zip(order,beats):
+        if not phrase or beat.get("what")!=phrase or text.find(phrase,pos)<0: return False
+        pos=text.index(phrase,pos)+len(phrase)
+    return True
 
 
 def variables(pk, folder):
-    h = lambda role: sorted(sha(folder / f["file"]) for f in pk["files"] if f.get("role") in role and (folder / f["file"]).is_file())
+    h = lambda role: list((f["role"],f.get("tag"),sha(folder / f["file"])) for f in pk["files"] if f.get("role") in role and (folder / f["file"]).is_file())
     return {"model": [pk.get("model"), pk.get("mode")], "resolution": pk.get("resolution"), "prompt": h(["prompt"]), "guide": h(["video"]),
-            "images": h(["image", "start_image"]), "audio": h(["audio"]), "lip_pass": pk.get("lip_pass")}
+            "images": h(["image", "start_image", "end_image"]), "audio": h(["audio"]), "lip_pass": pk.get("lip_pass")}
 
 
 def gate(folder, today=None):
@@ -72,8 +84,10 @@ def gate(folder, today=None):
     ok = lambda good: "PASS" if good else "FAIL"
 
     bad = [f["file"] for f in pk["files"] if not (folder / f["file"]).is_file() or sha(folder / f["file"]) != f.get("sha256")]
-    loud = [f["file"] for f in pk["files"] if f.get("role") == "video" and f["file"] not in bad and has_sound(folder / f["file"])]
-    row("files and hashes", ok(not bad and not loud), "; ".join(x for x in ["missing or changed: " + ", ".join(bad) if bad else "", "the guide video has a sound track, send the silent render: " + ", ".join(loud) if loud else ""] if x) or f'{len(pk["files"])} files')
+    probes={f["file"]:has_sound(folder/f["file"]) for f in pk["files"] if f.get("role")=="video" and f["file"] not in bad}
+    unknown=[name for name,value in probes.items() if value is None]
+    loud=[name for name,value in probes.items() if value]
+    row("files and hashes", "FAIL" if bad or loud else "UNVERIFIED" if unknown else "PASS", "; ".join(x for x in ["unreadable audio stream: "+str(unknown) if unknown else "", "missing or changed: " + ", ".join(bad) if bad else "", "the guide video has a sound track, send the silent render: " + ", ".join(loud) if loud else ""] if x) or f'{len(pk["files"])} files')
     pf = next((folder / f["file"] for f in pk["files"] if f.get("role") == "prompt"), None)
     text = pf.read_text(encoding="utf-8") if pf and pf.is_file() else ""
 
@@ -89,7 +103,13 @@ def gate(folder, today=None):
         if pk.get("resolution") in ms.get("_not_used", {}).get("resolutions", []): why.append(f'{pk.get("resolution")} is not used: ' + ms["_not_used"].get("why", ""))
         if not m["seconds"][0] <= secs <= m["seconds"][1]: why.append(f"{secs:.2f} s is outside {m['seconds']}")
         why += [f"{n(r)} {r} references, limit {m[r]}" for r in ("image", "video", "audio") if n(r) > m[r]]
-        if n("start_image") and not m["start_image_with_refs"] and n("image") + n("video") + n("audio"): why.append("a start image cannot go together with reference media on this model")
+        allowed={"prompt","image","audio","video","start_image","end_image"}
+        if pk["mode"]=="t2v": allowed={"prompt"}
+        if pk["mode"] not in ("generate","omni_reference"): allowed-={"start_image","end_image"}
+        why.extend("invalid role: "+f["file"] for f in pk["files"] if f.get("role") not in allowed)
+        if n("prompt")!=1 or max(n("start_image"),n("end_image"))>1: why.append("role cardinality")
+        if not secs.is_integer(): why.append("duration must be whole seconds, never auto-round a lock")
+        if (n("end_image") or n("start_image")) and not m["start_image_with_refs"] and n("image") + n("video") + n("audio"): why.append("a start image cannot go together with reference media on this model")
         age = (today - datetime.date.fromisoformat(m["checked"])).days
         row("model limits", "FAIL" if why else "UNVERIFIED" if age > OLD else "PASS", "; ".join(why) or f'record of {m["checked"]}' + (f", {age} days old: read the live record again" if age > OLD else ""))
 
@@ -99,6 +119,8 @@ def gate(folder, today=None):
     if not bf.is_file() or not d: row("times from Blender", "UNVERIFIED", "beats.csv or motion.json is missing: run motion_map.py over the whole clip, then package_gate.py beats")
     else:
         with bf.open(encoding="utf-8-sig", newline="") as f: edge = {0.0, round(secs, 3)} | {float(r[k]) for r in csv.DictReader(f) for k in ("start_s", "end_s")}
+        with bf.open(encoding="utf-8-sig",newline="") as f: beats_list=list(csv.DictReader(f))
+        row("time syntax or ordered beats",ok(check_time(text,pk,beats_list)),"check time units and untimed beat order")
         edge |= {(c - d["start"]) / pk["fps"] for c in cuts}
         lost = [t for t in times(text) if min(abs(t - e) for e in edge) > TOL]
         row("times from Blender", ok(not lost), "no beat in Blender for: " + ", ".join(f"{t} s" for t in lost) + ". Put a marker on the timeline or take the time out of the text" if lost else f"{len(times(text))} times")
@@ -135,7 +157,7 @@ def gate(folder, today=None):
     bare = [f["file"] for f in refs if not f.get("owns")]
     row("one job per reference", "FAIL" if why else "UNVERIFIED" if bare else "PASS", "; ".join(why) or ("no job written for: " + ", ".join(bare) if bare else ""))
 
-    guide = next((f.get("sha256") for f in pk["files"] if f.get("role") == "video"), None); stills = [f for f in pk["files"] if f.get("role") in ("image", "start_image")]
+    guide = next((f.get("sha256") for f in pk["files"] if f.get("role") == "video"), None); stills = [f for f in pk["files"] if f.get("role") in ("image", "start_image", "end_image")]
     stale, unsaid = [f["file"] for f in stills if f.get("guide_frame") is not None and f.get("guide_sha256") != guide], [f["file"] for f in stills if "guide_frame" not in f]
     row("stills from this guide", "FAIL" if stale else "UNVERIFIED" if unsaid else "PASS",
         "made from another version of the guide: " + ", ".join(stale) + ". Make them again from a frame of the guide that is sent, or crop the people out" if stale
@@ -156,10 +178,21 @@ def gate(folder, today=None):
     if not rf.is_file(): row("second reviewer", "UNVERIFIED", "review.json is missing: someone who did not make the package looks at it first")
     else:
         r = json.loads(rf.read_text(encoding="utf-8")); why = []
-        if r.get("reviewer") == pk.get("maker"): why.append("the reviewer is the maker")
+        if not r.get("reviewer") or r.get("reviewer") == pk.get("maker"): why.append("the reviewer is the maker")
         if r.get("manifest") != sha(folder / "package.json"): why.append("the package changed after the review")
         if r.get("verdict") != "PASS": why.append(f'reviewer verdict {r.get("verdict")}')
         row("second reviewer", ok(not why), "; ".join(why) or str(r.get("reviewer")))
+    if pk.get("schema")==2:
+        tags=[f.get("tag","").lower() for f in pk["files"] if f.get("tag")]
+        row("unique tags",ok(len(tags)==len(set(tags))),"no duplicate tag")
+        if pk.get("model")=="happy_wan":
+            try:
+                durations=[float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(folder/f["file"])])) for f in pk["files"] if f["role"]=="video"]
+                row("reference duration",ok(bool(durations) and sum(durations)<=45 and abs(durations[0]-secs)<=.5/pk["fps"]),str(durations))
+            except (OSError,subprocess.SubprocessError,ValueError):
+                row("reference duration","UNVERIFIED","cannot probe guide")
+        import lock_cast
+        lock_cast.strict(pk,folder,d,text,row)
     return rows
 
 

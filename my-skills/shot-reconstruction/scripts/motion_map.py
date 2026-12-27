@@ -34,6 +34,9 @@ FA = {"jump": "پرش: {0} متر در یک فریم، فریم {1}", "turn": "�
       "head": "پرش سر: {0} درجه در یک فریم، فریم {1}",
       "fast": "حرکت تند وسیله: {0} متر بر ثانیه، فریم {1}",
       "hidden": "در قاب است ولی از رندر خاموش شده، {0} فریم، از فریم {1}. آدم را خاموش نکن؛ مسیرش را عوض کن تا بیرون قاب باشد",
+      "slide": "لغزش در تکیه، متر {0} فریم {1}",
+      "hand": "فاصله دست یا خوانایی کافی نیست {0} فریم {1}",
+      "no_contact": "شاهد تماس ناکافی {0} فریم {1}",
       "heavy": "بار سنگین تند جابه‌جا شده: {0} متر بر ثانیه نسبت به کسی که آن را می‌برد، فریم {1}",
       "talk": "هنگام حرف‌زدن نفر دوم، نفر اول درست از پشت سر او رد می‌شود: {0} فریم، از فریم {1}",
       "behind": "نفر اول در آخرین فریم پیش از برش درست پشت نفر دوم است و در نمای بعد هم در قاب می‌ماند؛ متن و عکس نمای بعد باید او را هم نشان بدهند: فاصله روی تصویر {0} از پهنای قاب، فریم {1}",
@@ -144,6 +147,20 @@ def review(d):
     if len(people) > 1:
         for s, n in runs([all(sp[k][i] < .05 for k in people) for i in range(len(tr[people[0]]["p"]))]):
             if n / fps > 1.5: add("WARN", "all", "still", round(n / fps, 1), s)
+    for c in d.get("contacts",[]):
+        k,i=c["id"],c["frame"]-first
+        if c.get("confidence",0)<.8 or not 0<=i<len(tr[k]["p"]):
+            add("FAIL",k,"no_contact",0,i)
+        elif c["kind"]=="hand":
+            if not c.get("readable") or c["gap_m"]<c["min_m"]: add("FAIL",k,"hand",c["gap_m"],i)
+        else:
+            foot,ground=c["foot"],c["ground"]
+            if len(foot)!=len(ground) or len(foot)<2 or i+len(foot)>len(tr[k]["p"]):
+                add("FAIL",k,"no_contact",0,i)
+                continue
+            rel=[[a-b for a,b in zip(x,y)] for x,y in zip(foot,ground)]
+            slip=max(math.dist(x,rel[0]) for x in rel)
+            if slip>c["tol_m"]: add("FAIL",k,"slide",round(slip,4),i)
     return res
 
 
