@@ -3,6 +3,11 @@ name: cinatech-10-qc
 description: "سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت. CinaTech hub, quality control. Verifies the candidate master (full FilmGuard Gate D review, AI-artifact pass, technical specs measured with ffprobe, viewing tests, upscaled-range checks) and closes the rights, consent and AI-disclosure file. Never fixes a file itself. Open it after cinatech-08-post (entry master) has produced a candidate master with a sha256, and again after every correction; cinatech-11-export follows. Triggers - کنترل کیفیت، تأیید مستر، بازبینی نهایی، کیوسی، بستن حقوق، افشای هوش مصنوعی، QC"
 ---
 
+## قرارداد حرکت انسانی و دوربین
+برای صحنه‌های بازی زنده، فقط هندسه و مسیر دوربین را از راهنمای سه‌بعدی بگیر. عبارت «دنبال‌کردن دقیق راهنما» فقط به دوربین و فضای ثابت مربوط است. این قاعده بر توصیه‌های قدیمی دربارهٔ ارسال آدمک مقدم است. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+ابتدا با سرعت واقعی، سپس فریم‌به‌فریم چرخش، اتکای پا، مکث بی‌هدف، زمان رها کردن، سرعت پیش از کات و شروع و پایان هر جمله را با مرجع بسنج. نبود برخورد به تنهایی نشانهٔ بازی طبیعی نیست.
+
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 گزارش take_qc و نتایج مراحل ۳، ۵ و ۷ را بخوان. برای نمای متحرک دو عمق و برای هر فرد دو دست، پشت، بند، هویت و قدم را با شاهد بررسی کن. تا رفع نامشخص‌ها قفل نکن. [دستور کار](../shot-reconstruction/references/madame-routing.md)
 

@@ -3,6 +3,11 @@ name: cinatech-00-studio
 description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
 ---
 
+## قرارداد حرکت انسانی و دوربین
+برای صحنه‌های بازی زنده، فقط هندسه و مسیر دوربین را از راهنمای سه‌بعدی بگیر. عبارت «دنبال‌کردن دقیق راهنما» فقط به دوربین و فضای ثابت مربوط است. این قاعده بر توصیه‌های قدیمی دربارهٔ ارسال آدمک مقدم است. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+در تحویل مرحله، مرجع محیط، هویت، بازی و زمان گفتار را جدا ثبت کن. تأیید یک روش، تأیید تمام جزئیات برداشت نیست.
+
+
 ## ادامهٔ پروژه و کنترل حرکت دوربین
 در شروع و ادامه، state/camera_pace_lock.json قسمت را بخوان. هرگاه موجود است مرجع سرعت در تمام نماهای بعدی همان قسمت برقرار است. تأیید سبک حرکت، مجوز پرداخت یا تغییر طول تدوین و تأیید خودکار نماهای دیگر نیست.
 در شروع یا ازسرگیری، مرحله و قفل فعال را بازیابی کن. پیش از هر سفارش تصویر، ممیزی بازاستفادهٔ cinatech-06-image را برای نمای جاری، مرز قبلی و بعدی و نماهای آمادهٔ بعدی اجرا کن. از اول پروژه شیت‌ها و همهٔ قاب‌های لازم را با ظاهر طبیعی و سبک مصوب بساز. در ادامهٔ پروژه فقط کمبودهای مستند را به صف ساخت بفرست. گزارش آزمایشی جایگزین تأیید قسمت نمی‌شود.
