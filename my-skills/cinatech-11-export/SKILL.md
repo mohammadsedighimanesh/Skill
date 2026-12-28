@@ -3,6 +3,8 @@ name: cinatech-11-export
 description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes exactly these outputs in the episode's own 11_export folder: full film without watermark, full film with watermark, small watermarked film for site and YouTube, small watermarked Instagram film, Instagram cover, YouTube/site cover, a vertical Instagram teaser and a horizontal site teaser (same template, each under 10 MB), three Word info forms (Instagram, YouTube, site); finally audits storage and deletes only proven obsolete versions while preserving original sources and approved finals. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
 ---
 
+برای [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) هنگام بازخوانی خروجی، تعداد فریم، دو سر آخرین عبارت و رویدادهای مرزی را با پنجرهٔ تدوین پذیرفته‌شده تطبیق بده.
+
 # CinaTech export (خروجی نهایی سیناتک)
 
 ## کنترل اجباری قسمت از ابتدا و ادامهٔ کار

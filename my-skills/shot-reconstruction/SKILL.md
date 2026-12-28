@@ -3,6 +3,8 @@ name: shot-reconstruction
 description: "بازسازی شات از تک‌عکس، تحلیل قاب و لنز، جای دوربین، پلان نور، چیدمان سه‌بعدی و راکورد در Blender به سبک Shot Unfolded. Use for matching a still, reverse lighting, lens estimation, editable Blender shot breakdowns and episode continuity."
 ---
 
+برای [کارگردانی حرکت زنده](references/live-action.md) پیش‌نمایش ریگ، خروجی دوربین بدون بازیگر و جدول رویدادهای قابل‌سنجش را جدا نگه دار.
+
 ## قرارداد مشترک راهنمای حرکت و راکورد
 کنترل مشترک نسخهٔ ۲ برای قفل فعال، نقش‌ها، تماس زمین، راهنمای Blender و دوربین متحرک را برای تحویل به سیناتک اجرا کن. [دستور کار](references/madame-routing.md)
 
