@@ -3,6 +3,9 @@ name: cinatech-03-assets
 description: "سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و مکان. CinaTech hub (assets). Builds and locks the platform-independent visual references of a film - look, characters, costumes, locations, props - as versioned, hashed assets with a bible, a look book and an image order package. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-04-voice and previs layout; followed by cinatech-05-previs (board). Triggers - دارایی، شیت شخصیت، کتاب نگاه، لوک‌بوک، مودبورد، طراحی شخصیت، مرجع مکان، شیت لباس، قفل دارایی."
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. بندهای ۲، ۷، ۸، ۱۲ و ۱۴ تا ۱۶ را به پروندهٔ نقش، وسیله و مکان وصل کن.
+
+
 طبق [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md)، برای هر وسیله تکیه‌گاه، بند، ناحیهٔ تماس و تغییر مالکیت را مشخص کن. زمین و دکور ثابت را از بدن‌ها و لوازم متحرک جدا نگه دار.
 
 ## ادامهٔ پروژه و کنترل حرکت دوربین
@@ -193,7 +196,7 @@ The hub is never N/A as a whole. Step 8 (registration in the tool) is N/A when t
 
 ## مرجع‌ها در روش راهنمای حرکت (به‌روز ۲۰۲۶-۱۲-۲۴)
 قدم‌های ۳ و ۱۰ [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md):
-- برگهٔ هر شخصیت: صورت بزرگ از نزدیک، و تمام‌قدی که صورتش از گردن بریده یا محو شده، روی خاکستری ساده. مکان یک عکسِ خالی است، بی آدم و بی نوشتهٔ خوانا. (روش رسمی Higgsfield، پیش ما آزموده‌نشده؛ عکس‌های آزمودهٔ ما قاب‌های ساخته‌شده از فریم راهنما با آدم‌ها بودند.)
+- برای شیت تازه بند ۱۵ و برای نمای خالی مکان بند ۱۶ را اجرا کن. برش لباس بدون چهره فقط در صورت نیاز و بدون تغییر مرجع اصلی مجاز است.
 - هر مرجع فقط یک کار دارد و همان کار در `owns` بسته نوشته می‌شود. دوربین، قاب، زمان و جای آدم‌ها مال هیچ عکسی نیست.
 - رنگ لباس و پوست با رنگ مکان سنجیده شود؛ لباسِ هم‌رنگ پس‌زمینه گم می‌شود (بیرونی، آزموده‌نشده).
 - عکسی که صحنه را با آدم نشان می‌دهد دارایی نیست: در `cinatech-06-image` از یک فریم شماره‌دارِ راهنما ساخته می‌شود و با هر تغییر راهنما کهنه می‌شود.

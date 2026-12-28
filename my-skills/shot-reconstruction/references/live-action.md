@@ -1,5 +1,8 @@
 # کارگردانی حرکت در برداشت زنده
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](directing-17.md) را بخوان. در هر بازه نقش، نگاه، علت، رفتار و نتیجه را با هندسهٔ مصوب تطبیق بده.
+
+
 این روش برای نماهای حرکت و تعامل، از پیش‌نمایش تا بازبینی تدوین به کار می‌رود. یک بار در سطح پروژه محل ابزارهای موجود و نسخه‌هایشان را پیدا کن. برای اجرای یک نما چیزی نصب نکن. ابزار غایب را با وضعیت «اجرا نشد» ثبت کن. از روی نام ابزار دربارهٔ اجرای آن یا تأیید کیفیت نتیجه نگیر. مجوز مالک، بازبین مستقل، بلیت و کنترل‌های تولید همچنان برقرارند.
 
 ## ۱. پیش از طراحی
@@ -16,14 +19,14 @@
 
 ## ۳. بستهٔ تولید و متن کارگردانی
 
-۱. بدن‌ها، مسیر حرکتی اشیا، زمان تماس، دوربین و هندسه را در Blender نگه دار. از دوربین همان نما در Three.js یا Blender تنها محیط ثابت را صادر کن. زمان و محل برش‌ها را با HyperFrames یا جدول حرکت تطبیق بده. از نبود آدمک، جانور، بار متحرک، مسیر رسم‌شده و نوشته در تمام راهنمای ارسالی مطمئن شو. شتاب و توقف دوربین را در ابتدا، میانه، زمان تماس و انتها با قفل پروژه بسنج.
+۱. بدن، تماس، دوربین و هندسه را در Blender نگه دار. طبق بندهای ۱ تا ۶ راهنمای خالی یا رنگی تهیه کن. زمان و برش‌ها را با جدول حرکت و قفل تدوین تطبیق بده. گرید، نوشته و بازی کامل ریگ وارد راهنمای مدل نشود.
 
 ۲. عکس‌های مصوب جای افراد، چهره، لباس و نور را تعیین می‌کنند. برای هر عکس نقش مشخص کن. مرجع چهره را به جای قاب شروع جا نزن. نقش واقعی ورودی‌ها را با حالت مدل تطبیق بده. در حالت چندمرجعی ممکن است عکس اول قفل نشود. تنها صدای تأییدشدهٔ همان بازه را در صورت پشتیبانی و مجوز بفرست. در نبود گفتار، گفتار و لب‌خوانی به نما تحمیل نکن.
 
 ۳. در متن، اندازهٔ نما و مدت، جهت و انگیزهٔ ورود، نگاه، گام نهایی، عمل، واکنش، توزیع وزن و آخرین حرکت قابل دیدن را به ترتیب بیاور. ساعت هر رویداد را از جدول حرکت و گفتار همان نما بگیر. تعداد و رفتار هر عابر را مستقل تعیین کن. متن زیر نمونهٔ قابل تغییر است. عبارات داخل کروشه را جایگزین و بندهای نامربوط را حذف کن.
 
 ```text
-One continuous [duration] live-action shot at [fps] fps. Match [composition photo] from frame one. [Portraits] define identity only. The empty location video supplies ONLY camera path and fixed terrain. Keep [cast, props, light, screen direction]. [Camera path, deceleration and endpoint].
+One continuous [duration] live-action shot at [fps] fps. Match [composition photo] from frame one. [Portraits] define identity only. Use the guide for camera and fixed terrain. [If color blocks appear, map each color to its actor and use only positions, facing, contact and cue timing. Omit all guide colors, shapes and markings. Perform naturally.] Keep [cast, props, light, screen direction]. [Camera path, deceleration and endpoint].
 [Approach interval] [Actor] notices [cue] and moves toward [target]. Shorten the last step on the slope and carry the weight into the reach. [Each onlooker acts for a different reason at a distinct moment.]
 [Contact interval] Feet settle apart. Knees yield as the hips hinge. The supporting forearm slips under the weight, cloth takes tension and the former holder opens their fingers. Only then does the load leave its support. Continue into [next visible state].
 [Speech interval] Only [speaker] speaks to the supplied voice. Match syllables, breath and rests. [Listener reaction]. No additional dialogue or cuts.

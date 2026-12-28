@@ -3,6 +3,9 @@ name: shot-reconstruction
 description: "بازسازی شات از تک‌عکس، تحلیل قاب و لنز، جای دوربین، پلان نور، چیدمان سه‌بعدی و راکورد در Blender به سبک Shot Unfolded. Use for matching a still, reverse lighting, lens estimation, editable Blender shot breakdowns and episode continuity."
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](references/directing-17.md) را بخوان. بندهای ۱ تا ۶ و ۱۱ تا ۱۷ را در بازسازی و کنترل راهنما اعمال کن.
+
+
 برای [کارگردانی حرکت زنده](references/live-action.md) پیش‌نمایش ریگ، خروجی دوربین بدون بازیگر و جدول رویدادهای قابل‌سنجش را جدا نگه دار.
 
 ## قرارداد مشترک راهنمای حرکت و راکورد

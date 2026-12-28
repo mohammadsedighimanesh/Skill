@@ -3,10 +3,13 @@ name: cinatech-00-studio
 description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. بندهای ۱ تا ۱۷ را در شروع و تحویل هر پروژه مبنا قرار بده.
+
+
 ## قرارداد حرکت انسانی و دوربین
 
 برای ادامهٔ کار از روش مصوب [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) استفاده کن. ابزارهای فعال، عکس‌های قابل استفاده و آخرین برداشت تأییدشده را بازیابی کن.
-برای صحنه‌های بازی زنده، فقط هندسه و مسیر دوربین را از راهنمای سه‌بعدی بگیر. عبارت «دنبال‌کردن دقیق راهنما» فقط به دوربین و فضای ثابت مربوط است. این قاعده بر توصیه‌های قدیمی دربارهٔ ارسال آدمک مقدم است. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+در راهنمای ساده فقط کادر، هندسه، مسیر و زمان جای‌گیری را دنبال کن. بازی انسان و جانور را از آدمک تقلید نکن. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
 در تحویل مرحله، مرجع محیط، هویت، بازی و زمان گفتار را جدا ثبت کن. تأیید یک روش، تأیید تمام جزئیات برداشت نیست.
 
 
@@ -209,6 +212,6 @@ No cost. Read summaries only (`project_state.json`, `shots.csv`, `HANDOFF.md`), 
 
 تصمیم‌های مالک که هاب‌ها دوباره باز نمی‌کنند: ساخت با Seedance 2.6 Flash یا Happy Wan؛ Happy Wan Prime نه؛ پیش‌نویس 480p نه؛ برای هر ارسال و هر برداشت «بله»ی جدا.
 
-ایده‌ای که از بیرون می‌آید (آموزش، کانال، سازندهٔ دیگر) درس نیست: اول نقد می‌شود، به نقد جواب داده می‌شود، با برچسب «بیرونی، آزموده‌نشده» وارد می‌شود و در هر برداشت پولی فقط یکی از آن‌ها امتحان می‌شود. فهرست آزمون‌های باز در پایان همان راهنماست.
+فقط ایده‌های خارج از روش‌های پذیرفته‌شدهٔ ۱۷گانه تابع روند پیشین هستند. ایده‌ای که از بیرون می‌آید (آموزش، کانال، سازندهٔ دیگر) درس نیست: اول نقد می‌شود، به نقد جواب داده می‌شود، با برچسب «بیرونی، آزموده‌نشده» وارد می‌شود و در هر برداشت پولی فقط یکی از آن‌ها امتحان می‌شود. فهرست آزمون‌های باز در پایان همان راهنماست.
 
 نقشهٔ تصویری کل اسکیل برای مالک: [references/cinatech-guide.html](references/cinatech-guide.html). این صفحه عکسِ وضعیتِ ۲۰۲۶-۱۲-۲۴ است؛ اگر متن اسکیل عوض شد، این صفحه هم به‌روز شود.

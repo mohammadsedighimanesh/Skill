@@ -3,11 +3,14 @@ name: cinatech-05-previs
 description: "سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender. CinaTech hub (previsualization). Designs every shot before money is spent - 3D layout and cameras in Blender, storyboard, animatic, and camera matching to an approved start frame. Three entries - layout (after cinatech-02-route feasibility, conditional), board (after cinatech-03-assets and cinatech-04-voice), match (after a PASS start frame from cinatech-06-image, conditional). Followed by cinatech-02-route (pilot or final), or cinatech-07-video after match. Triggers - پیش‌نمایش، چیدمان، استوری‌برد، انیماتیک، تطبیق دوربین، پریویز، اتاق ثابت، بلندر."
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. بندهای ۱ تا ۶، ۱۱، ۱۲ و ۱۶ را در دوربین، زمان تماس و خوانایی حجم‌ها اجرا کن.
+
+
 ## قرارداد حرکت انسانی و دوربین
 
-در [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md)، گام را با Gait Motion و تماس را با Conceptual Smooth Rigging در صورت دسترسی بررسی کن. راهنمای بازی داخلی و مسیر خالی دوربین را جدا تحویل بده.
-برای صحنه‌های بازی زنده، فقط هندسه و مسیر دوربین را از راهنمای سه‌بعدی بگیر. عبارت «دنبال‌کردن دقیق راهنما» فقط به دوربین و فضای ثابت مربوط است. این قاعده بر توصیه‌های قدیمی دربارهٔ ارسال آدمک مقدم است. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
-دو خروجی جدا نگه دار. در بلندر، چیدمان کامل و تماس‌ها را محلی بررسی کن. در Three.js فقط محیط ثابت و مسیر نرم دوربین را صادر کن. فهرست اشیای صادرشده و نبود آدمک، استخوان، بار متحرک یا سایهٔ آن‌ها را در خود ویدیو کنترل کن.
+در [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md)، گام را با Gait Motion و تماس را با Conceptual Smooth Rigging در صورت دسترسی بررسی کن. راهنمای بازی داخلی و راهنمای سادهٔ مدل را جدا تحویل بده.
+در راهنمای ساده فقط کادر، هندسه، مسیر و زمان جای‌گیری را دنبال کن. بازی انسان و جانور را از آدمک تقلید نکن. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+دو خروجی جدا نگه دار. در Blender چیدمان کامل و تماس‌ها را محلی بررسی کن. برای مدل، بسته به بندهای ۱ تا ۶ راهنمای محیط خالی یا حجم‌های رنگی بساز. فقط حالت خالی باید فاقد نقش و بار متحرک باشد.
 
 
 ## ادامهٔ پروژه و کنترل حرکت دوربین

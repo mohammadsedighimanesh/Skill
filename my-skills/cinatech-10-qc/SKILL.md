@@ -3,10 +3,13 @@ name: cinatech-10-qc
 description: "سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت. CinaTech hub, quality control. Verifies the candidate master (full FilmGuard Gate D review, AI-artifact pass, technical specs measured with ffprobe, viewing tests, upscaled-range checks) and closes the rights, consent and AI-disclosure file. Never fixes a file itself. Open it after cinatech-08-post (entry master) has produced a candidate master with a sha256, and again after every correction; cinatech-11-export follows. Triggers - کنترل کیفیت، تأیید مستر، بازبینی نهایی، کیوسی، بستن حقوق، افشای هوش مصنوعی، QC"
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. بندهای ۴ تا ۶، ۸ و ۱۷ را در تمام فریم‌ها و دو سوی برش با مدرک کنترل کن.
+
+
 ## قرارداد حرکت انسانی و دوربین
 
 طبق [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) فاز اتکا، تأخیر تا گرفتن بار، واکنش مستقل جمعیت، تراکم رویدادها و زمان گفتار را روی خروجی نهایی با شواهد جداگانه بسنج.
-برای صحنه‌های بازی زنده، فقط هندسه و مسیر دوربین را از راهنمای سه‌بعدی بگیر. عبارت «دنبال‌کردن دقیق راهنما» فقط به دوربین و فضای ثابت مربوط است. این قاعده بر توصیه‌های قدیمی دربارهٔ ارسال آدمک مقدم است. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+در راهنمای ساده فقط کادر، هندسه، مسیر و زمان جای‌گیری را دنبال کن. بازی انسان و جانور را از آدمک تقلید نکن. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
 ابتدا با سرعت واقعی، سپس فریم‌به‌فریم چرخش، اتکای پا، مکث بی‌هدف، زمان رها کردن، سرعت پیش از کات و شروع و پایان هر جمله را با مرجع بسنج. نبود برخورد به تنهایی نشانهٔ بازی طبیعی نیست.
 
 

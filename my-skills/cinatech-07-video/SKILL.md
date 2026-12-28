@@ -3,10 +3,13 @@ name: cinatech-07-video
 description: "سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. بندهای ۲، ۳ و ۷ تا ۱۷ را روی ترتیب ورودی‌ها، زمان بازی و جفت قفل و خطای Happy Wan اجرا کن.
+
+
 ## قرارداد حرکت انسانی و دوربین
 
 برای Happy Wan و سایر مدل‌های چندمرجعی، [الگوی کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) را برای هر نما با زمان‌های همان اجرا بنویس. بازی، واکنش افراد، علت و ترتیب تماس‌ها در متن بیاید.
-برای صحنه‌های بازی زنده، فقط هندسه و مسیر دوربین را از راهنمای سه‌بعدی بگیر. عبارت «دنبال‌کردن دقیق راهنما» فقط به دوربین و فضای ثابت مربوط است. این قاعده بر توصیه‌های قدیمی دربارهٔ ارسال آدمک مقدم است. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+در راهنمای ساده فقط کادر، هندسه، مسیر و زمان جای‌گیری را دنبال کن. بازی انسان و جانور را از آدمک تقلید نکن. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
 در متن، انگیزه، انتقال وزن و واکنش را بنویس. فاصله رسیدن تا گرفتن بار را با دیالوگ تنظیم کن. به مدل دستور تقلید بازی از راهنمای هندسه نده. از نخستین فریم هر نما افراد داخل عکس باید دیده شوند.
 
 

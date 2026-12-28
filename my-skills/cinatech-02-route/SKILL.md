@@ -3,6 +3,9 @@ name: cinatech-02-route
 description: "سیناتک، مرحلهٔ ۲ از ۱۱: انتخاب مدل و بودجه. CinaTech route hub. Decides, with evidence, which model, interface and mode builds each shot. Three entries - feasibility (after the shot list; locks master_spec, proposes finish_profile candidates), pilot (optional paid test of at most 3 clips after the animatic), final (per-shot plan and budget). Preceded by cinatech-01-development and cinatech-05-previs board; followed by cinatech-03-assets, cinatech-04-voice, cinatech-05-previs, then cinatech-06-image. Triggers: مسیر ساخت، امکان‌سنجی، انتخاب مدل، آزمون اولیه، پایلوت، برنامهٔ هر نما، بودجهٔ تولید."
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. طبق بندهای ۱، ۳، ۵، ۷ و ۱۷ نوع راهنما و ورودی‌های پشتیبانی‌شده را پیش از برآورد تعیین کن.
+
+
 ## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
 (به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
 راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
