@@ -820,6 +820,7 @@
      "title": "سیناتک: تدوین، پایان‌کاری با DaVinci Resolve، افزایش وضوح، مستر و کنترل کیفیت",
      "skills": [
       "cinatech-08-post",
+      "davinci-cinematic-edit",
       "cinatech-tool-resolve",
       "cinatech-10-qc",
       "cinatech-11-export"
@@ -5994,6 +5995,11 @@
    "fa": "هاب پس‌تولید سیناتک: تدوین تا قفل تصویر با قرارداد edit.json، پایان‌کاری (لب، جلوه، افزایش وضوح، رنگ) از مسیر FFmpeg یا DaVinci Resolve، و ساخت مستر.",
    "source": "my-skills",
    "cinatech": true
+  },
+  "davinci-cinematic-edit": {
+   "domain": "edit",
+   "fa": "DaVinci Cinematic Edit برای تدوین داستانی، تطبیق نما، میکس دیالوگ و بررسی فایل تحویلی",
+   "source": "my-skills"
   },
   "cinatech-tool-resolve": {
    "domain": "edit",
