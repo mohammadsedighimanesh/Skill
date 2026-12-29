@@ -27,6 +27,10 @@ def main():
         return 2
     from PIL import Image
     root = Path(sys.argv[1]).resolve()
+    gate = HERE.parents[1] / "cinatech-05-previs/scripts/previs_gate.py"
+    if subprocess.run([sys.executable, "-B", str(gate), str(root), "approval"]).returncode:
+        print("FAIL: check scene sheets, storyboard and current previs approval")
+        return 1
     probs = []
     try:
         frames = table(root / "06_image" / "motion_frames.csv")

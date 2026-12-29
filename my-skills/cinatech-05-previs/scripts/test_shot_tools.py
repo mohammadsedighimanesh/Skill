@@ -19,6 +19,12 @@ class ShotTools(unittest.TestCase):
         shot = self.root / "shots" / self.n / "shot.json"
         shot.parent.mkdir(parents=True)
         shot.write_text("{}")
+        from PIL import Image
+        (self.d / "board").mkdir()
+        Image.new("RGB", (32, 18)).save(self.d / "board" / (self.n + "_01.png"))
+        (self.root / "03_assets").mkdir()
+        (self.root / "03_assets/scene_sheets.json").write_text(json.dumps(
+            {"sheets": {}, "shots": {self.n: {"characters": [], "empty_reason": "empty room"}}}))
         self.mode = self.d / "blender_mode.json"
         self.mode.write_text('{"mode":"full3d"}')
         for name in ("shot_states.csv", "motion_plan.csv", "camera_plan.csv", "guide.mp4", "asset.png"):
@@ -27,7 +33,7 @@ class ShotTools(unittest.TestCase):
         b.write_bytes(b"fixture only")
         data = dict(blend="05_previs/room.blend", blend_sha256=gate.sha(b), location="room",
                     unit_system="METRIC", scale_length=1, marks=["A"], fps=[24, 1],
-                    resolution=[800, 450], shots=[dict(shot=self.n)])
+                    resolution=[800, 450], shots=[dict(shot=self.n, entities={})])
         (self.d / "layout/room.export.json").write_text(json.dumps(data))
         self.path = self.d / "shot_tools.csv"
         self.rows = [[self.n, t, "na", "", "Static shot with no character"] for t in gate.TOOLS]

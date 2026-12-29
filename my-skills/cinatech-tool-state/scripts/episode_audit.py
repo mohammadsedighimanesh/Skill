@@ -21,10 +21,10 @@ PLAN=[
 TASKS={f'{i:02}.{j:02}':label for i,(_,items) in enumerate(PLAN) for j,label in enumerate(items.split('|'),1)}
 # Rows proved by a program every time the ledger is read. '@' is the episode root.
 PG='cinatech-05-previs/scripts/previs_gate.py'
-AUTO={'05.01':(PG,'@','scenes'),'05.02':(PG,'@','cameras'),'05.03':(PG,'@','states'),'05.04':(PG,'@','motion'),'05.05':(PG,'@','renders'),'05.06':(PG,'@','animatic'),'05.07':(PG,'@','approval'),
+AUTO={'03.01':(PG,'@','sheets'),'05.01':(PG,'@','scenes'),'05.02':(PG,'@','cameras'),'05.03':(PG,'@','states'),'05.04':(PG,'@','motion'),'05.05':(PG,'@','renders'),'05.06':(PG,'@','animatic'),'05.07':(PG,'@','approval'),
  '06.02':('cinatech-06-image/scripts/image_gate.py','@'),'06.05':('shot-reconstruction/scripts/motion_gate.py','@')}
 # Evidence the program adds itself, so a later change of any of them reopens the row.
-EXTRA={'05.03':['05_previs/shot_states.csv'],'05.04':['05_previs/shot_states.csv','05_previs/motion_plan.csv'],
+EXTRA={'03.01':['03_assets/scene_sheets.json'],'05.03':['05_previs/shot_states.csv'],'05.04':['05_previs/shot_states.csv','05_previs/motion_plan.csv'],
  '05.07':['05_previs/previs_approval.json','05_previs/shot_states.csv','05_previs/motion_plan.csv'],
  '06.02':['06_image/motion_frames.csv','03_assets/palette.csv'],
  '06.05':['06_image/motion_approval.json','06_image/motion_frames.csv','06_image/images_manifest.csv','05_previs/motion_plan.csv','05_previs/shot_states.csv']}
@@ -33,6 +33,12 @@ REVIEWED=('03.05','05.07','06.03','06.05')
 def auto_files(root,key):
  out=list(EXTRA.get(key,[]))
  if key.startswith('05.'):out+=[f.relative_to(root).as_posix() for f in sorted((root/'05_previs/layout').glob('*.export.json'))]
+ if key=='03.01' and (root/out[0]).is_file():
+  try:
+   data=json.loads((root/out[0]).read_text(encoding='utf-8-sig'))
+   out+=sorted({data['sheets'][x] for row in data['shots'].values() for x in row['characters']})
+  except (ValueError,KeyError,TypeError,AttributeError):
+   pass  # The sheets check reports the invalid manifest.
  return out
 def sha(f):
  h=hashlib.sha256()
