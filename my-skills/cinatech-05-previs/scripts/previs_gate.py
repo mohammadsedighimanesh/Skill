@@ -1,6 +1,6 @@
 """Director's-book gate for one episode: everything about staging comes from Blender. Plain Python, no Blender.
 
-  python -B previs_gate.py EPISODE scenes|cameras|states|motion|renders|animatic|all
+  python -B previs_gate.py EPISODE sheets|coverage|scenes|cameras|states|motion|renders|animatic|all
   python -B previs_gate.py EPISODE tool-plan    create a pending full3d checklist without overwriting
   python -B previs_gate.py EPISODE draft        writes 05_previs/shot_states_draft.csv from the Blender exports
   python -B previs_gate.py EPISODE inspect      all checks, then prints the token the owner's approval must carry
@@ -289,10 +289,97 @@ def frames_of(f):
     return int(t) if t.isdigit() else -1
 
 
+def coverage(root, boards=True):
+    """Require explicit casting for every locked shot, including empty frames."""
+    from PIL import Image
+    shots = master(root)
+    manifest = root / "03_assets/scene_sheets.json"
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise Bad(f"scene_sheets.json: duplicate key {key}")
+            obj[key] = value
+        return obj
+    data = json.loads(manifest.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    sheets, cast = data["sheets"], data["shots"]
+    if not isinstance(sheets, dict) or not isinstance(cast, dict):
+        raise Bad("scene_sheets.json: expected objects sheets and shots")
+    errors, files = [], {manifest}
+    def picture(path, owner, board=False):
+        path = path.resolve()
+        if root not in path.parents or not path.is_file():
+            errors.append(f"{owner}: missing or external image {path.name}")
+            return
+        if not board and (root / "05_previs/board") in path.parents:
+            errors.append(f"{owner}: cannot use a storyboard panel as a sheet")
+            return
+        if path in files:
+            return
+        try:
+            with Image.open(path) as im:
+                if (board and im.format != "PNG") or min(im.size) < 2:
+                    raise ValueError("expected a real storyboard PNG or character sheet")
+                im.load()
+        except (OSError, ValueError, Image.DecompressionBombError) as exc:
+            errors.append(f"{owner}: unreadable image {path.name}: {exc}")
+            return
+        files.add(path)
+    for folder in (root / "shots").iterdir():
+        if folder.is_dir() and SHOT.fullmatch(folder.name) and folder.name not in shots:
+            errors.append(f"{folder.name}: missing shot.json")
+    for n in sorted(set(cast) - set(shots)):
+        errors.append(f"{n}: unknown shot in scene_sheets.json")
+    visible = {}
+    if boards:
+        for layout in exports(root):
+            for shot in layout["shots"]:
+                visible.setdefault(shot["shot"], set()).update(
+                    e for e, poses in shot["entities"].items()
+                    if any(poses[m]["in_frame"] for m in ("start", "end")))
+    for n, meta in shots.items():
+        if not SHOT.fullmatch(n):
+            raise Bad(f"invalid shot ID: {n}")
+        if boards:
+            frames = sorted((root / "05_previs/board").glob(n + "_?*.png"))
+            if not frames:
+                errors.append(f"{n}: missing storyboard 05_previs/board/{n}_*.png")
+            for frame in frames:
+                picture(frame, n, True)
+        row = cast.get(n)
+        if not isinstance(row, dict):
+            errors.append(f"{n}: missing cast in scene_sheets.json")
+            continue
+        people, props = row.get("characters"), row.get("props", [])
+        if any(not isinstance(ids, list) or
+               any(not isinstance(x, str) or not x.strip() or x != x.strip() for x in ids)
+               or len(set(ids)) != len(ids) for ids in (people, props)):
+            errors.append(f"{n}: expected distinct character and prop IDs")
+            continue
+        if not people and not (isinstance(row.get("empty_reason"), str) and row["empty_reason"].strip()):
+            errors.append(f"{n}: explain why no character appears (empty_reason)")
+        if set(props) & (set(sheets) | set(people)):
+            errors.append(f"{n}: a character cannot be classified as a prop")
+        if "character_ids" in meta and set(meta["character_ids"]) != set(people):
+            errors.append(f"{n}: cast differs from shot.json character_ids")
+        if boards:
+            if n not in visible:
+                errors.append(f"{n}: missing Blender shot")
+            for item in sorted(visible.get(n, set()) - set(people) - set(props)):
+                errors.append(f"{n}: visible Blender entity missing from cast or props: {item}")
+        for person in people:
+            path = sheets.get(person)
+            if not isinstance(path, str) or not path.strip() or Path(path).is_absolute():
+                errors.append(f"{n}: missing relative sheet path for {person}")
+            else:
+                picture(root / path, f"{n} {person}")
+    return errors, sorted(files)
+
+
 def c_renders(root):
     probs = []
     m, ex, idx = by_shot(root, probs)
-    board = root / "05_previs" / "board"
+    probs.extend(coverage(root)[0])
     for n, (d, s) in idx.items():
         for moment in ("start", "end"):
             r = s["renders"].get(moment)
@@ -324,8 +411,6 @@ def c_renders(root):
         if mode != "full3d":
             if not s.get("subject") or not all(s.get("shot_size", ["", ""])):
                 probs.append(f"{n}: no character or object is in frame at the start or the end, so the shot size is unknown")
-            if not (board.is_dir() and any(x.name.startswith(n) and x.stat().st_size for x in board.iterdir())):
-                probs.append(f"{n}: no storyboard frame 05_previs/board/{n}_*.png")
             continue
         r3 = s.get("ref3d") or {}
         v3 = r3.get("video")
@@ -342,8 +427,6 @@ def c_renders(root):
             probs.append(f"{n}: the 3D reference was rendered with Workbench (grey); render it with Cycles or EEVEE")
         if not s.get("subject") or not all(s.get("shot_size", ["", ""])):
             probs.append(f"{n}: no character or object is in frame at the start or the end, so the shot size is unknown")
-        if not (board.is_dir() and any(x.name.startswith(n) and x.stat().st_size for x in board.iterdir())):
-            probs.append(f"{n}: no storyboard frame 05_previs/board/{n}_*.png")
     return probs
 
 
@@ -438,7 +521,13 @@ def token(root):
         if errors:
             raise Bad(errors[0])
         files.extend([root / "05_previs" / "blender_mode.json", *evidence])
-    return hashlib.sha256("".join(sha(f) for f in files).encode()).hexdigest()
+    errors, evidence = coverage(root)
+    if errors:
+        raise Bad(errors[0])
+    h = hashlib.sha256("".join(sha(f) for f in files).encode())
+    for f in evidence:
+        h.update(f.relative_to(root).as_posix().encode() + b"\0" + sha(f).encode())
+    return h.hexdigest()
 
 
 def draft(root):
@@ -470,7 +559,7 @@ def draft(root):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    if len(sys.argv) != 3 or sys.argv[2] not in (*CHECKS, "tool-plan", "all", "draft", "inspect", "approval"):
+    if len(sys.argv) != 3 or sys.argv[2] not in (*CHECKS, "sheets", "coverage", "tool-plan", "all", "draft", "inspect", "approval"):
         print(__doc__)
         return 2
     root, what = Path(sys.argv[1]).resolve(), sys.argv[2]
@@ -480,7 +569,9 @@ def main():
                 print("FAIL", error)
                 return 1
             return 0
-        if what == "draft":
+        if what in ("sheets", "coverage"):
+            probs = coverage(root, what == "coverage")[0]
+        elif what == "draft":
             probs = draft(root)
         else:
             names = [what] if what in CHECKS else list(CHECKS)
@@ -497,7 +588,7 @@ def main():
     except Bad as e:
         print("FAIL", e)
         return 1
-    except (OSError, KeyError, ValueError) as e:
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, ImportError) as e:
         print("bad input:", repr(e))
         return 2
     probs = list(dict.fromkeys(probs))

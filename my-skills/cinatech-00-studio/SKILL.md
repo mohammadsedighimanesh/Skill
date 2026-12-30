@@ -3,6 +3,11 @@ name: cinatech-00-studio
 description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
 ---
 
+## پوشش الزامی تمام صحنه‌ها
+
+در شروع و ادامهٔ کار همهٔ صحنه‌ها را از فهرست مادر بازبینی کن. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](../cinatech-03-assets/scene-coverage.md)
+
+
 ## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
 (به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
 راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
