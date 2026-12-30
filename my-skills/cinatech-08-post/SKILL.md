@@ -1,6 +1,6 @@
 ---
 name: cinatech-08-post
-description: "سیناتک، مرحلهٔ ۸ از ۱۱: تدوین، رنگ و مستر. CinaTech hub, post-production with three entries - edit (cut to picture lock, edit.json contract), finish (lip sync, VFX, upscaling, colour, Persian titles, on path A FFmpeg or path B DaVinci Resolve via cinatech-tool-resolve) and master (final picture plus locked mix, sha256, Gate D). Open after cinatech-07-video; cinatech-09-sound runs beside finish; cinatech-10-qc follows master. Triggers - تدوین، قفل تصویر، پس‌تولید، اصلاح رنگ، بزرگ‌نمایی، زیرنویس، مستر"
+description: "سیناتک، مرحلهٔ ۸ از ۱۱: تدوین، رنگ و مستر. CinaTech hub, post-production with three entries - edit (cut to picture lock, edit.json contract), finish (lip sync, VFX, upscaling, colour, Persian titles, on path A FFmpeg or path B DaVinci Resolve via cinatech-tool-resolve) and master (final picture plus locked mix, sha256, Gate D). Open after cinatech-07-video; cinatech-09-sound runs beside finish; cinatech-10-qc follows master. Triggers - تدوین، قفل تصویر، پس‌تولید، اصلاح رنگ، بزرگ‌نمایی، زیرنویس، مستر، بازسازی تصویر ویدیوی موجود با Kling 4.0 فقط به درخواست مالک"
 ---
 
 در [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) با FFmpeg Skill و trim_window.py پنجرهٔ تدوین را از تعداد واقعی فریم و حدود گفتار و عمل انتخاب کن. برش را در سرعت اصلی با دو همسایه کنترل کن.
@@ -84,6 +84,14 @@ Top fields: `schema`, `edit_rev`, `base_rev`, `cut_authority`, `locked`, `timeba
 7. A timeline exported from Resolve is only a candidate. Convert it, compare it semantically with the current edit using `state_check.py edit-diff`, show the differences to the owner, and record a new `edit_rev` only after the owner agrees. Until then the master is BLOCKED. Byte equality of two timeline files is not the test either.
 8. After the picture enters Resolve for finishing, the cut is not changed there. A change of `edit.json` after import makes the Resolve timeline STALE.
 9. No final upscaling in `edit`. Exception: if a mask or track for an effect fails at original resolution, a limited trial at higher resolution is allowed; it never replaces the take.
+
+### بازسازی تصویر ویدیوی موجود با Kling 4.0 | اختیاری در F1
+
+- فقط وقتی مالک صریحاً بازسازی تصویر یا ترمیم چهرهٔ یک نمای ویدیویی موجود را خواست، Kling 4.0 را گزینهٔ ترجیحی بازسازی در Higgsfield قرار بده. اگر روش دیگری تعیین کرد همان روش را دنبال کن. درخواست کلی «کیفیت را بررسی کن»، تدوین معمول، تولید اولیه، عکس ثابت یا افزایش وضوح به‌تنهایی این مسیر را فعال نمی‌کند. اگر درخواست مبهم است فقط محلی بررسی کن.
+- پیش از هماهنگی نهایی لب، از نسخهٔ اصل و بازهٔ مشخص کپی بگیر. کادر کامل، نرخ و تعداد فریم، صدای مصوب و راکورد دو سر برش را ثبت کن. شیت مصوب و مراجع هم‌هویت موجود را بازبینی و دوباره استفاده کن. در آزمون B018 از فیلم، تصویر اصلاح‌شده و دو مرجع روبه‌رو و سه‌رخ استفاده شد. آن آزمون فقط برای مقایسهٔ چهره بود و دو سوی کادر تغییر کرد. برای نمای کامل از ورودی هم‌نسبت استفاده کن.
+- درخواست بازسازی فقط اجازهٔ آماده‌سازی است. طبق [رویهٔ درخواست پولی](../cinatech-tool-state/references/paid-requests.md) برای ارسال داده مجوز جداگانه بگیر. پشتیبانی زندهٔ ویرایش ویدیو و مراجع را بررسی کن. پیش از اجرا مدل دقیق، مدت، وضوح، تعداد برداشت و قیمت زنده را اعلام کن و برای یک برداشت با سقف اعتبار تأیید مستقل بگیر. در صورت ابهام، نبود مسیر یا تغییر هزینه توقف کن. تکرار، تعویض مدل و هزینهٔ خودکار ممنوع است.
+- در دستور ویرایش فقط بازیابی جزئیات طبیعی ناحیهٔ معیوب را بخواه. هویت، بازی، لب و پلک، نگاه، حرکت و محوی طبیعی، لباس، نور، محیط، هندسه، کادر و حرکت دوربین را ثابت نگه دار. صدای مصوب و زمان تدوین را حفظ کن.
+- خروجی را جدا از اصل با هش هر دو و مشخصات بازه ثبت کن. با ffprobe نرخ، مدت، ابعاد و تعداد فریم واقعی را بسنج. اصل و نتیجه را هم‌زمان در قاب کامل و بزرگ‌نمایی چهره، با سرعت عادی و فریم‌به‌فریم بررسی کن. تغییر هویت یا قاب، لغزش چشم یا لب، لرزش بافت، پرش، کمبود یا اضافهٔ فریم در بازهٔ تحویل را گزارش کن و نسخهٔ معیوب را وارد مستر نکن. نقص زمانی را با کشش یا تکرار پنهان نکن. اگر فقط بافت بهتر است، ترکیب موضعی با چشم و دهان اصلی را جداگانه بسنج. پس از کنترل دوبارهٔ لب، راکورد و تأیید مالک نسخهٔ منتخب را به تدوین بده. اصل را حفظ کن.
 
 ### Conditional finish order
 
