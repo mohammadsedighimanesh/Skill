@@ -7,6 +7,10 @@ description: Part 3 of locked-set-studio. Make 5 s clips in Vivix (or another fi
 
 Shared tools: `../../scripts/` (inside locked-set-studio). Paid: each clip needs a clear yes for that clip. Never auto-retry. Never print the API key.
 
+## 0. Episode image lock (always)
+No clip is made until the episode image lock exists (`~/.claude/skills/cinatech-06-image/references/episode-image-lock.md`): all keyframes of all shots made, checked and approved by the owner. The locked end keyframe of the previous clip is the planned first frame of this one. The REAL last frame of the accepted previous clip is compared with it before use: `roomfit.py` 1.000 / 0 px, identity spec (fingers, eyes, size, costume), colours with `python ~/.claude/skills/cinatech-06-image/scripts/check_continuity.py` `colors`, same mark, pose and held object. Match: use the real frame as below. No match: stop; the take is rejected or the owner decides; the locked keyframe is never replaced by a drifted frame.
+After each clip, check start, middle and end frames for costume colour and identity drift with the same script; drift is FAIL.
+
 ## Before each clip
 - first frame = REAL last frame of the previous accepted clip (extract: `ffmpeg -sseof -0.1 -i prev.mp4 -update 1 last.png`); last frame = PASS keyframe.
 - `roomfit.py first last` must be scale 1.000 / 0 px. If not, stop: rebuild the keyframe on that real frame (Part 2).
