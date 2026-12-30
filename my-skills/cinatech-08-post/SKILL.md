@@ -3,6 +3,20 @@ name: cinatech-08-post
 description: "سیناتک، مرحلهٔ ۸ از ۱۱: تدوین، رنگ و مستر. CinaTech hub, post-production with three entries - edit (cut to picture lock, edit.json contract), finish (lip sync, VFX, upscaling, colour, Persian titles, on path A FFmpeg or path B DaVinci Resolve via cinatech-tool-resolve) and master (final picture plus locked mix, sha256, Gate D). Open after cinatech-07-video; cinatech-09-sound runs beside finish; cinatech-10-qc follows master. Triggers - تدوین، قفل تصویر، پس‌تولید، اصلاح رنگ، بزرگ‌نمایی، زیرنویس، مستر، بازسازی تصویر ویدیوی موجود با Kling 4.0 فقط به درخواست مالک"
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 08
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `hyperframes-core` (اصلی) زمان‌بندی پیش‌نمایش
+- `hyperframes-media` (اصلی) هماهنگی رسانه و زیرنویس
+- `edit-video` (اختیاری) تدوین گفتار
+- `hyperframes-animation` (اختیاری) حرکت لایه‌ها
+- `madamefx-reference-style-editor` (اختیاری) سبک تدوین از مرجع
+- `openmontage` (اختیاری) مونتاژ پیشنهادی
+- `chat-motion-overlay` (اختیاری) گفتگو روی تصویر
+- `music-to-video` (اختیاری) برش روی ضرب
+
+
 در [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) با FFmpeg Skill و trim_window.py پنجرهٔ تدوین را از تعداد واقعی فریم و حدود گفتار و عمل انتخاب کن. برش را در سرعت اصلی با دو همسایه کنترل کن.
 
 ## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan

@@ -3,6 +3,15 @@ name: cinatech-07-video
 description: "سیناتک، مرحلهٔ ۷ از ۱۱: ساخت ویدیو. CinaTech hub, the per-clip video loop: Gate B, video prompt, paid-request procedure, review of each take with video-qa and continuity-check, the owner's choice of take, and extraction of the real last used frame from the original take. No upscaling here. Open it for every clip after cinatech-06-image (or cinatech-05-previs match) and before cinatech-08-post edit. Triggers - تولید ویدیو، ساخت کلیپ، برداشت، انتخاب برداشت، آخرین فریم، بازبینی کلیپ"
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 07
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `cinatech-madame-library` (اصلی) بازی و کنترل پایان نما
+- `madmae-plate-to-video` (اصلی) سنجش پیش‌نمایش و شرح نما
+- `seedance-saga-director` (اختیاری) اتصال پنل‌ها
+
+
 ## پوشش الزامی تمام صحنه‌ها
 
 پیش از ساخت هر برداشت، حتی در ادامهٔ پروژه، کنترل --before-video را اجرا کن. با تغییر مرجع، تأیید دوباره لازم است. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](../cinatech-03-assets/scene-coverage.md)

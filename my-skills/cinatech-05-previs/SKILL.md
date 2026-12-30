@@ -3,6 +3,22 @@ name: cinatech-05-previs
 description: "سیناتک، مرحلهٔ ۵ از ۱۱: استوری‌برد و چیدمان Blender. CinaTech hub (previsualization). Designs every shot before money is spent - 3D layout and cameras in Blender, storyboard, animatic, and camera matching to an approved start frame. Three entries - layout (after cinatech-02-route feasibility, conditional), board (after cinatech-03-assets and cinatech-04-voice), match (after a PASS start frame from cinatech-06-image, conditional). Followed by cinatech-02-route (pilot or final), or cinatech-07-video after match. Triggers - پیش‌نمایش، چیدمان، استوری‌برد، انیماتیک، تطبیق دوربین، پریویز، اتاق ثابت، بلندر."
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 05
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `threejs-world-generation` (اصلی) ثبات زمین و کوه‌ها
+- `path-control-camera` (اصلی) ترسیم مسیر دوربین
+- `cinatech-madame-library` (اصلی) بازی و کنترل پایان نما
+- `madmae-plate-to-video` (اصلی) سنجش پیش‌نمایش و شرح نما
+- `style-cinematography-director` (اصلی) زبان بصری فیلم
+- `storyboard-prompt-builder` (اصلی) استوری‌بورد متصل به شیت
+- `hyperframes-core` (اصلی) زمان‌بندی پیش‌نمایش
+- `claymation-explainer-director` (اختیاری) استوری‌بورد سبک خمیری
+- `hyperframes-animation` (اختیاری) حرکت لایه‌ها
+- `unrender` (اختیاری) تطبیق چندزاویهٔ Blender
+
+
 ## پوشش الزامی تمام صحنه‌ها
 
 در هر دو حالت layout و full3d پنل مستقل هر نما را در 05_previs/board ثبت کن. پیش از تأیید دستور coverage را اجرا کن. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](../cinatech-03-assets/scene-coverage.md)

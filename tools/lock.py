@@ -51,7 +51,7 @@ def main():
     pins = {(e["repo"], e.get("path", "")): e["ref"] for e in old.values()
             if e.get("repo") and re.fullmatch(r"[0-9a-f]{40}", e.get("ref") or "")}
     for name, s in sorted(reg["skills"].items()):
-        if s.get("plugin") or name in mine:
+        if s.get("plugin") or s.get("cinatech_addon") or name in mine:
             continue
         m = PAT.match(s.get("source") or "")
         if not m and os.path.isfile(os.path.join(VENDOR, name, "SKILL.md")):

@@ -35,7 +35,10 @@ def validate(reg):
         if s.get("domain") not in domains and s.get("domain") != "general":
             problems.append(f"{name}: unknown domain {s.get('domain')}")
         if not s.get("plugin") and not os.path.isfile(os.path.join(sd, name, "SKILL.md")):
-            problems.append(f"{name}: registered but not installed")
+            if s.get("cinatech_addon"):
+                problems.append(f"{name}: {s['cinatech_addon']} extension unavailable (local source required)")
+            else:
+                problems.append(f"{name}: registered but not installed")
     for d in reg["domains"]:
         for st in d["stages"]:
             for n in st["skills"]:
@@ -165,9 +168,10 @@ def link_codex(reg):
     sd, cd = C.skills_dir(), os.path.join(C.CODEX_DIR, "skills")
     os.makedirs(cd, exist_ok=True)
     n = 0
-    for name in sorted(os.listdir(C.MY_SKILLS)):
+    addons = {n for n, v in reg["skills"].items() if v.get("cinatech_addon")}
+    for name in sorted(set(os.listdir(C.MY_SKILLS)) | addons):
         src, dst = os.path.join(sd, name), os.path.join(cd, name)
-        if not name.startswith(tuple(reg.get("codex_links", []))) or not os.path.isfile(os.path.join(src, "SKILL.md")):
+        if (name not in addons and not name.startswith(tuple(reg.get("codex_links", [])))) or not os.path.isfile(os.path.join(src, "SKILL.md")):
             continue
         if not os.path.lexists(dst):
             if os.name == "nt":
@@ -200,7 +204,7 @@ def main():
     for n in reg.get("system", []):
         src = os.path.join(sd, n)
         for base in C.hub_dirs():
-            if os.path.isdir(src) and os.path.normcase(base) != os.path.normcase(sd):
+            if os.path.isdir(src) and os.path.realpath(base) != os.path.realpath(sd):
                 shutil.copytree(src, os.path.join(base, n), dirs_exist_ok=True)
     block = router_block(reg)
     for f in C.routing_files():

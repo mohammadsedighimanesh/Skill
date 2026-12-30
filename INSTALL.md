@@ -1,5 +1,8 @@
 # SkillClaude — installation guide (for people and for AI agents)
 
+## سیناتک و انتقال شخصی
+برای ۹ مکمل اصلی و ۱۲ گزینهٔ اختیاری [راهنمای انتقال](CINATECH_INSTALL.md) را بخوانید. از نصب موازی بستهٔ شخصی و نصب قدیمی در یک مقصد خودداری کنید. مواد خصوصی و مجوزهای حساب در مخزن قرار ندارند.
+
 This folder is a complete, portable skill system: 15 domain hubs (film, image, AI video, audio, music,
 editing, motion, book, research, docs, UI/UX and frontend, backend, apps, finance & risk, marketing),
 about 690 registered skills, the user's own skills (including the CinaTech AI-filmmaking hubs

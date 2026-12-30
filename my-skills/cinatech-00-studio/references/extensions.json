@@ -1,0 +1,226 @@
+[
+  {
+    "name": "threejs-world-generation",
+    "mode": "core",
+    "stages": [
+      "05",
+      "10"
+    ],
+    "purpose": "ثبات زمین و کوه‌ها",
+    "rule": "بذر، مختصات نشانه‌ها و مسیر دوربین را ثبت کن. یک پیش‌نمایش دوم با همان بذر بساز و خط‌الرأس را با دوربین ثابت مقایسه کن. مرجع هندسه Blender است.",
+    "runtime": "OpenMontage/threejs_world"
+  },
+  {
+    "name": "path-control-camera",
+    "mode": "core",
+    "stages": [
+      "05"
+    ],
+    "purpose": "ترسیم مسیر دوربین",
+    "rule": "فقط به درخواست مالک روی کپی مسیر، زمان و سرعت ورود و خروج را علامت بزن. پیش از تحویل، نبود خط راهنما و محوشدگی نامطلوب را کنترل کن.",
+    "runtime": "manual"
+  },
+  {
+    "name": "cinatech-madame-library",
+    "mode": "core",
+    "stages": [
+      "05",
+      "07",
+      "10"
+    ],
+    "purpose": "بازی و کنترل پایان نما",
+    "rule": "فقط مرجع مرتبط را با madame-routing.md بخوان. نگاه، حرکت، تماس، دو بازیگر و اتصال آخرین فریم را با قفل‌ها بسنج.",
+    "runtime": "manual"
+  },
+  {
+    "name": "madmae-plate-to-video",
+    "mode": "core",
+    "stages": [
+      "05",
+      "07"
+    ],
+    "purpose": "سنجش پیش‌نمایش و شرح نما",
+    "rule": "تناقض قاب خاکستری با ارتفاع دوربین و اندازهٔ شخصیت را قبل از نوشتن دستور تصویری حل کن. مدل و هزینه از این مرجع تعیین نمی‌شوند.",
+    "runtime": "manual"
+  },
+  {
+    "name": "script-structure",
+    "mode": "core",
+    "stages": [
+      "01"
+    ],
+    "purpose": "ساختار و زمان روایت",
+    "rule": "ضرب‌های زمانی، کنش و نقطهٔ برگشت را تحویل script-scene-writer بده. جمع زمان‌ها را با طول مصوب کنترل کن.",
+    "runtime": "local"
+  },
+  {
+    "name": "style-cinematography-director",
+    "mode": "core",
+    "stages": [
+      "03",
+      "05"
+    ],
+    "purpose": "زبان بصری فیلم",
+    "rule": "برای هر مکان یک برگهٔ لنز، نور، کنتراست و میزانسن بر پایهٔ سبک مصوب آماده کن. تغییر سبک مجوز جدا می‌خواهد.",
+    "runtime": "local"
+  },
+  {
+    "name": "storyboard-prompt-builder",
+    "mode": "core",
+    "stages": [
+      "05",
+      "06"
+    ],
+    "purpose": "استوری‌بورد متصل به شیت",
+    "rule": "هر پنل را به شناسهٔ نما، شیت و ابتدا و انتهای حرکت وصل کن. تصویر موجود را بازاستفاده کن. پنل گروهی جای قفل تک‌نما را نمی‌گیرد.",
+    "runtime": "manual"
+  },
+  {
+    "name": "hyperframes-core",
+    "mode": "core",
+    "stages": [
+      "05",
+      "08"
+    ],
+    "purpose": "زمان‌بندی پیش‌نمایش",
+    "rule": "در پیش‌نمایش وب زمان شروع، ترتیب لایه و مدت را با نقشهٔ حرکت یکسان نگه دار. در دو اجرای مستقل فریم‌های مرزی را تطبیق بده.",
+    "runtime": "HyperFrames"
+  },
+  {
+    "name": "hyperframes-media",
+    "mode": "core",
+    "stages": [
+      "08",
+      "09"
+    ],
+    "purpose": "هماهنگی رسانه و زیرنویس",
+    "rule": "در صورت استفاده از HyperFrames صدای مصوب را با زمان نما منطبق کن. ابتدا و انتهای زیرنویس و طول دقیق صدا را کنترل کن.",
+    "runtime": "HyperFrames"
+  },
+  {
+    "name": "chekhov-dramaturgy",
+    "mode": "optional",
+    "stages": [
+      "01"
+    ],
+    "purpose": "زیرمتن و مکث",
+    "rule": "برای بازنویسی درام، تغییر کنش و زیرمتن را روی نسخهٔ پیشنهادی مشخص کن. متن قفل‌شده حفظ شود.",
+    "runtime": "local"
+  },
+  {
+    "name": "claymation-explainer-director",
+    "mode": "optional",
+    "stages": [
+      "02",
+      "05"
+    ],
+    "purpose": "استوری‌بورد سبک خمیری",
+    "rule": "فقط در پروژهٔ سبک خمیری مصوب از آن برای برنامهٔ پنل‌ها استفاده کن.",
+    "runtime": "manual"
+  },
+  {
+    "name": "edit-video",
+    "mode": "optional",
+    "stages": [
+      "08"
+    ],
+    "purpose": "تدوین گفتار",
+    "rule": "روی کپی مصاحبه محل حذف سکوت و اشتباه را پیشنهاد کن. زمان نمای بازی و قفل دیالوگ محفوظ است.",
+    "runtime": "local"
+  },
+  {
+    "name": "get-available-resources",
+    "mode": "optional",
+    "stages": [
+      "00",
+      "02"
+    ],
+    "purpose": "ظرفیت سیستم مقصد",
+    "rule": "فقط موجودی محلی فضای آزاد و حافظه را به حد نیاز بررسی کن. اطلاعات خصوصی سیستم ثبت یا ارسال نشود.",
+    "runtime": "local"
+  },
+  {
+    "name": "hyperframes-animation",
+    "mode": "optional",
+    "stages": [
+      "05",
+      "08"
+    ],
+    "purpose": "حرکت لایه‌ها",
+    "rule": "حرکت متن یا عناصر گرافیکی را با زمان نما بسنج. مسیر دوربین و بازی مرجع را تغییر نده.",
+    "runtime": "HyperFrames"
+  },
+  {
+    "name": "madamefx-reference-style-editor",
+    "mode": "optional",
+    "stages": [
+      "08"
+    ],
+    "purpose": "سبک تدوین از مرجع",
+    "rule": "پس از تأیید مالک و بررسی اتصال محلی، روی نسخهٔ جدا زمان کات و بزرگ‌نمایی را مقایسه کن.",
+    "runtime": "MadameFX"
+  },
+  {
+    "name": "openmontage",
+    "mode": "optional",
+    "stages": [
+      "08"
+    ],
+    "purpose": "مونتاژ پیشنهادی",
+    "rule": "صرفاً وقتی مالک این مسیر را انتخاب کرد از پوشهٔ واقعی ابزار استفاده کن. فهرست برش را پیش از هر تغییر خط زمان تطبیق بده.",
+    "runtime": "OpenMontage"
+  },
+  {
+    "name": "screenplay-and-scene-writing",
+    "mode": "optional",
+    "stages": [
+      "01"
+    ],
+    "purpose": "دیالوگ و کنش",
+    "rule": "تنها برای اصلاح صحنه، تداوم کنش و دیالوگ را با طرح زمانی بسنج و یک نسخهٔ پیشنهادی بده.",
+    "runtime": "local"
+  },
+  {
+    "name": "seedance-saga-director",
+    "mode": "optional",
+    "stages": [
+      "06",
+      "07"
+    ],
+    "purpose": "اتصال پنل‌ها",
+    "rule": "هنگام انتخاب این روش اتصال پنل‌ها را با ابتدا و انتهای نما بسنج. انتخاب مدل و درخواست ابری مستقل است.",
+    "runtime": "manual"
+  },
+  {
+    "name": "unrender",
+    "mode": "optional",
+    "stages": [
+      "03",
+      "05"
+    ],
+    "purpose": "تطبیق چندزاویهٔ Blender",
+    "rule": "فقط در آزمایش جدا دوربین اصلی و دو زاویهٔ همسایه را با مرجع مقایسه کن. عامل‌های دیگر و نصب محیط هرکدام نیازمند درخواست صریح‌اند.",
+    "runtime": "Blender/tmux-agent-team"
+  },
+  {
+    "name": "chat-motion-overlay",
+    "mode": "optional",
+    "stages": [
+      "08"
+    ],
+    "purpose": "گفتگو روی تصویر",
+    "rule": "فقط برای نمایش پیام‌ها، ترتیب و خوانایی متن، نام‌ها و حاشیهٔ امن را کنترل کن.",
+    "runtime": "local"
+  },
+  {
+    "name": "music-to-video",
+    "mode": "optional",
+    "stages": [
+      "08",
+      "09"
+    ],
+    "purpose": "برش روی ضرب",
+    "rule": "فقط روی صدای مجاز مالک و با تأیید زمان تدوین، فهرست ضرب و محل برش پیشنهادی را بساز.",
+    "runtime": "HyperFrames"
+  }
+]

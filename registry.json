@@ -6606,6 +6606,132 @@
    "domain": "motion",
    "fa": "خروجی فانوس بگیر، خروجی فانوس، برش ریلز فانوس",
    "source": "my-skills"
+  },
+  "threejs-world-generation": {
+   "domain": "motion",
+   "fa": "ثبات زمین و کوه‌ها",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/threejs-world-generation",
+   "cinatech_addon": "core"
+  },
+  "path-control-camera": {
+   "domain": "film",
+   "fa": "ترسیم مسیر دوربین",
+   "source": "https://skill-manager.ai-madame.academy/s/path-control-camera",
+   "cinatech_addon": "core"
+  },
+  "cinatech-madame-library": {
+   "domain": "film",
+   "fa": "بازی و کنترل پایان نما",
+   "source": "local-owner",
+   "cinatech_addon": "core"
+  },
+  "madmae-plate-to-video": {
+   "domain": "film",
+   "fa": "سنجش پیش‌نمایش و شرح نما",
+   "source": "https://skill-manager.ai-madame.academy/s/madmae-plate-to-video",
+   "cinatech_addon": "core"
+  },
+  "script-structure": {
+   "domain": "film",
+   "fa": "ساختار و زمان روایت",
+   "source": "https://github.com/DenisHumen/cinema-skills/tree/main/skills/screenwriting/script-structure",
+   "cinatech_addon": "core"
+  },
+  "style-cinematography-director": {
+   "domain": "film",
+   "fa": "زبان بصری فیلم",
+   "source": "https://github.com/0xhughs/director-skills/tree/main/skills/style-cinematography-director",
+   "cinatech_addon": "core"
+  },
+  "storyboard-prompt-builder": {
+   "domain": "image",
+   "fa": "استوری‌بورد متصل به شیت",
+   "source": "https://skill-manager.ai-madame.academy/s/storyboard-prompt-builder",
+   "cinatech_addon": "core"
+  },
+  "hyperframes-core": {
+   "domain": "motion",
+   "fa": "زمان‌بندی پیش‌نمایش",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-core",
+   "cinatech_addon": "core"
+  },
+  "hyperframes-media": {
+   "domain": "motion",
+   "fa": "هماهنگی رسانه و زیرنویس",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-media",
+   "cinatech_addon": "core"
+  },
+  "chekhov-dramaturgy": {
+   "domain": "film",
+   "fa": "زیرمتن و مکث",
+   "source": "https://github.com/jtydhr88/screenwriting-skills/tree/main/plugins/screenwriting/skills/chekhov-dramaturgy",
+   "cinatech_addon": "optional"
+  },
+  "claymation-explainer-director": {
+   "domain": "film",
+   "fa": "استوری‌بورد سبک خمیری",
+   "source": "https://skill-manager.ai-madame.academy/s/claymation-explainer-director",
+   "cinatech_addon": "optional"
+  },
+  "edit-video": {
+   "domain": "edit",
+   "fa": "تدوین گفتار",
+   "source": "https://github.com/nateherkai/herk-edit-kit/tree/HEAD/.claude/skills/edit-video",
+   "cinatech_addon": "optional"
+  },
+  "get-available-resources": {
+   "domain": "general",
+   "fa": "ظرفیت سیستم مقصد",
+   "source": "local-owner",
+   "cinatech_addon": "optional"
+  },
+  "hyperframes-animation": {
+   "domain": "motion",
+   "fa": "حرکت لایه‌ها",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-animation",
+   "cinatech_addon": "optional"
+  },
+  "madamefx-reference-style-editor": {
+   "domain": "edit",
+   "fa": "سبک تدوین از مرجع",
+   "source": "https://skill-manager.ai-madame.academy/s/madamefx-reference-style-editor",
+   "cinatech_addon": "optional"
+  },
+  "openmontage": {
+   "domain": "edit",
+   "fa": "مونتاژ پیشنهادی",
+   "source": "vendor/openmontage",
+   "cinatech_addon": "optional"
+  },
+  "screenplay-and-scene-writing": {
+   "domain": "film",
+   "fa": "دیالوگ و کنش",
+   "source": "https://github.com/0xhughs/director-skills/tree/main/skills/screenplay-and-scene-writing",
+   "cinatech_addon": "optional"
+  },
+  "seedance-saga-director": {
+   "domain": "aivideo",
+   "fa": "اتصال پنل‌ها",
+   "source": "https://skill-manager.ai-madame.academy/s/seedance-saga-director",
+   "cinatech_addon": "optional"
+  },
+  "unrender": {
+   "domain": "film",
+   "fa": "تطبیق چندزاویهٔ Blender",
+   "source": "https://github.com/chingswy/unrender",
+   "cinatech_addon": "optional"
+  },
+  "chat-motion-overlay": {
+   "domain": "motion",
+   "fa": "گفتگو روی تصویر",
+   "source": "https://github.com/nexu-io/open-design/tree/main/skills/chat-motion-overlay",
+   "cinatech_addon": "optional"
+  },
+  "music-to-video": {
+   "domain": "motion",
+   "fa": "برش روی ضرب",
+   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/music-to-video",
+   "cinatech_addon": "optional"
   }
  },
  "system": [
@@ -10638,29 +10764,11 @@
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/character-rigging",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\character-rigging"
   },
-  "chat-motion-overlay": {
-   "domain": "motion",
-   "fa": "از متن یا اسکرین‌شات گفت‌وگو، حباب‌های چت متحرک با Remotion می‌سازد که روی ویدیو بنشیند.",
-   "source": "https://github.com/nexu-io/open-design/tree/main/skills/chat-motion-overlay",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\chat-motion-overlay"
-  },
-  "chekhov-dramaturgy": {
-   "domain": "film",
-   "fa": "نوشتن نمایشنامه و فیلمنامه به شیوه چخوف، برگرفته از آثار، نامه‌ها و یادداشت‌های تمرین آن‌ها.",
-   "source": "https://github.com/jtydhr88/screenwriting-skills/tree/main/plugins/screenwriting/skills/chekhov-dramaturgy",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\chekhov-dramaturgy"
-  },
   "director-skills": {
    "domain": "film",
    "fa": "درگاه اصلی مجموعهٔ فیلم‌سازی با هوش مصنوعی؛ از داستان و دکوپاژ تا پرامپت، کار را هدایت می‌کند.",
    "source": "https://github.com/0xhughs/director-skills",
    "path": "E:\\SkillClaude\\5_Archive\\film\\director-skills"
-  },
-  "edit-video": {
-   "domain": "film",
-   "fa": "تدوین کامل ویدیوی گفتاری: رونویسی، حذف سکوت و اشتباه، موشن، رندر",
-   "source": "https://github.com/nateherkai/herk-edit-kit/tree/HEAD/.claude/skills/edit-video",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\edit-video"
   },
   "elevenlabs-setup-api-key": {
    "domain": "film",
@@ -10776,12 +10884,6 @@
    "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/simple-deck",
    "path": "E:\\SkillClaude\\5_Archive\\uiux\\od-tpl-simple-deck"
   },
-  "openmontage": {
-   "domain": "film",
-   "fa": "مونتاژ و رندر فیلم با ابزار محلی OpenMontage.",
-   "source": "https://github.com/openmontageinc/openmontage",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\openmontage"
-  },
   "peer-review": {
    "domain": "research",
    "fa": "پیش‌نویس داوری علمی: بررسی ادعا و شواهد، روش، آمار و تکرارپذیری",
@@ -10848,35 +10950,11 @@
    "source": "https://github.com/remotion-dev/skills/tree/main/skills/remotion-markup",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\remotion-markup"
   },
-  "screenplay-and-scene-writing": {
-   "domain": "film",
-   "fa": "صحنه، دیالوگ، ضرباهنگ و کنش تصویری فیلمنامه را از ایدهٔ فیلم کوتاه یا طرح می‌نویسد و بازنویسی می‌کند.",
-   "source": "https://github.com/0xhughs/director-skills/tree/main/skills/screenplay-and-scene-writing",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\screenplay-and-scene-writing"
-  },
-  "script-structure": {
-   "domain": "film",
-   "fa": "ایده را به مقدمه، لاگ‌لاین و برگهٔ ضرباهنگ زمان‌بندی‌شده برای فیلم یا سریال تبدیل می‌کند.",
-   "source": "https://github.com/DenisHumen/cinema-skills/tree/main/skills/screenwriting/script-structure",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\script-structure"
-  },
   "soundtrack": {
    "domain": "motion",
    "fa": "موسیقی زمینه را با کد می‌سازد و آن را با برش‌های انیمیشن و تصویر هماهنگ می‌کند.",
    "source": "https://github.com/iart-ai/javascript-animation-skills/tree/main/skills/soundtrack",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\soundtrack"
-  },
-  "style-cinematography-director": {
-   "domain": "film",
-   "fa": "ژانر، لحن و مرجع‌های سینمایی را به راهنمای بصری لنز، نور، قاب و میزانسن برای نماها تبدیل می‌کند.",
-   "source": "https://github.com/0xhughs/director-skills/tree/main/skills/style-cinematography-director",
-   "path": "E:\\SkillClaude\\5_Archive\\film\\style-cinematography-director"
-  },
-  "threejs-world-generation": {
-   "domain": "motion",
-   "fa": "ساخت جهان سه‌بعدی قطعی و قابل ویرایش از متن یا brief: زمین، بیوم، مسیر دوربین",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/threejs-world-generation",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\threejs-world-generation"
   },
   "trade-performance-coach": {
    "domain": "finance",
@@ -10908,15 +10986,6 @@
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.claude/skills/video-translate",
    "path": "E:\\SkillClaude\\5_Archive\\film\\video-translate"
   },
-  "unrender": {
-   "domain": "film",
-   "fa": "تبدیل عکس صحنه یا شیء به کد Blender و رندر فوتورئال و نماهای تازه.",
-   "source": "https://github.com/chingswy/unrender",
-   "from_github_2026_12": true,
-   "path": "E:\\SkillClaude\\5_Archive\\film\\unrender",
-   "archived_reason": "needs tmux-agent-team, WSL and tmux; never installed on this Windows machine",
-   "archived_on": "2026-12-12"
-  },
   "tmux-agent-team": {
    "domain": "general",
    "fa": "اجرای چند عامل Claude/Codex موازی در tmux (لازم برای unrender).",
@@ -10926,19 +10995,6 @@
    "archived_reason": "its default config starts agents with --dangerously-skip-permissions; restore only on the owner's explicit request",
    "archived_on": "2026-12-12"
   },
-  "hyperframes-core": {
-   "domain": "motion",
-   "fa": "قرارداد ساختار کامپوزیشن HyperFrames: ویژگی‌های data-* برای زمان‌بندی، track ها و رندر قطعی",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-core",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-core"
-  },
-  "hyperframes-animation": {
-   "domain": "motion",
-   "fa": "کتابخانهٔ انیمیشن HyperFrames: قوانین حرکت، blueprint صحنه، transition و adapter های GSAP، Lottie و Three.js",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-animation",
-   "triage_risk": "scripts",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-animation"
-  },
   "hyperframes-creative": {
    "domain": "motion",
    "fa": "جهت‌گیری خلاقانه: palette، تایپوگرافی، روایت، برنامه‌ریزی ضرب و ویژوال هم‌زمان با صدا",
@@ -10946,24 +11002,11 @@
    "triage_risk": "scripts",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-creative"
   },
-  "hyperframes-media": {
-   "domain": "motion",
-   "fa": "صدا و رسانه برای کامپوزیشن‌های HyperFrames: TTS، موسیقی پس‌زمینه، جلوهٔ صوتی، رونویسی و زیرنویس",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/hyperframes-media",
-   "triage_risk": "scripts,network,credentials",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\hyperframes-media"
-  },
   "motion-graphics": {
    "domain": "motion",
    "fa": "موشن‌گرافیک کوتاه و طراحی‌محور (معمولاً زیر ۳۰ ثانیه): تایپوگرافی متحرک، شمارش عدد، لوگو و lower-third",
    "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/motion-graphics",
    "path": "E:\\SkillClaude\\5_Archive\\motion\\motion-graphics"
-  },
-  "music-to-video": {
-   "domain": "motion",
-   "fa": "ساخت ویدیوی هم‌ضرب با موسیقی (HyperFrames) از روی فایل صوتی و تحلیل ضرب‌آهنگ",
-   "source": "https://github.com/openmontageinc/openmontage/tree/main/.agents/skills/music-to-video",
-   "path": "E:\\SkillClaude\\5_Archive\\motion\\music-to-video"
   },
   "website-to-video": {
    "domain": "motion",

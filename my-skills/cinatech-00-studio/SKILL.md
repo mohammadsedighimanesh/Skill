@@ -3,6 +3,15 @@ name: cinatech-00-studio
 description: "سیناتک، مرحلهٔ ۰ از ۱۱: شروع و ادامهٔ پروژه. Entry hub of the CinaTech AI-filmmaking system. Open it first for any request to make a whole AI film, series or short drama from idea to release, at the start of every session on a CinaTech project, and whenever the owner says \"continue\" / «ادامه بده». It reads project state, takes the coordinator lock, verifies hashes, shows open work and picks the next cinatech hub (first one is cinatech-01-development). Triggers: سیناتک، فیلم با هوش مصنوعی، ساخت فیلم از ایده تا انتشار، ادامهٔ پروژهٔ فیلم، ادامه بده، سریال با هوش مصنوعی."
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 00
+
+در شروع، موجودی ۹ مکمل اصلی و ۱۲ اختیاری را از فهرست بخوان. فقط راهنمای مرتبط با مرحله را در پوشهٔ هم‌سطح باز کن. موارد غایب را اعلام کن. برای مسیرهای محلی ابتدا تنظیمات مقصد را بررسی کن.
+
+از [فهرست مکمل‌ها](references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `get-available-resources` (اختیاری) ظرفیت سیستم مقصد
+
+
 ## پوشش الزامی تمام صحنه‌ها
 
 در شروع و ادامهٔ کار همهٔ صحنه‌ها را از فهرست مادر بازبینی کن. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](../cinatech-03-assets/scene-coverage.md)

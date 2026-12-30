@@ -3,6 +3,14 @@ name: cinatech-03-assets
 description: "سیناتک، مرحلهٔ ۳ از ۱۱: شخصیت، لباس و مکان. CinaTech hub (assets). Builds and locks the platform-independent visual references of a film - look, characters, costumes, locations, props - as versioned, hashed assets with a bible, a look book and an image order package. Open after script lock and cinatech-02-route (feasibility); runs in parallel with cinatech-04-voice and previs layout; followed by cinatech-05-previs (board). Triggers - دارایی، شیت شخصیت، کتاب نگاه، لوک‌بوک، مودبورد، طراحی شخصیت، مرجع مکان، شیت لباس، قفل دارایی."
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 03
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `style-cinematography-director` (اصلی) زبان بصری فیلم
+- `unrender` (اختیاری) تطبیق چندزاویهٔ Blender
+
+
 ## پوشش الزامی تمام صحنه‌ها
 
 فهرست حضور و شیت‌ها را در 03_assets/scene_sheets.json ثبت و با دستور sheets بررسی کن. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](scene-coverage.md)
@@ -111,7 +119,7 @@ Open one or two skills per step. Start at the first step whose input is missing;
 | `short-drama-image-prompts` | the format is short drama only |
 | `higgsfield-soul` | the route uses Higgsfield sheets or Elements (also step 8) |
 | `higgsfield-soul-id` | the face of a real person is used, with written consent in `state/rights.csv` and decision 3; training is paid (decision 4) |
-| `style-cinematography-director` | only if restored from the archive; it is not on disk now |
+| `style-cinematography-director` | use the installed copy for the approved look sheet if available, otherwise retain the existing locked look |
 
 ## Ask the owner
 

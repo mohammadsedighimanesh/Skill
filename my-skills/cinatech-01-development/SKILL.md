@@ -3,6 +3,15 @@ name: cinatech-01-development
 description: "سیناتک، مرحلهٔ ۱ از ۱۱: فیلمنامه و فهرست نما. CinaTech development hub. Takes an idea or existing text to a locked screenplay and a timed shot list with fixed shot IDs, opening rights ledger rows and a draft master spec, and passes FilmGuard Gate A. Open at project start or on any script change. Preceded by cinatech-00-studio, followed by cinatech-02-route (feasibility). Triggers: توسعهٔ فیلمنامه، ایدهٔ فیلم، فیلمنامه، دکوپاژ، شات‌لیست، قفل متن، دفتر حقوق، تغییر فیلمنامه."
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 01
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `script-structure` (اصلی) ساختار و زمان روایت
+- `chekhov-dramaturgy` (اختیاری) زیرمتن و مکث
+- `screenplay-and-scene-writing` (اختیاری) دیالوگ و کنش
+
+
 ## پوشش الزامی تمام صحنه‌ها
 
 برای هر صحنه نما و برای هر نما character_ids را در shot.json ثبت کن. افراد گذری را هم بشمار. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](../cinatech-03-assets/scene-coverage.md)

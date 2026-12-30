@@ -23,7 +23,7 @@ def main():
         for name, s in sorted(reg["skills"].items()):
             src = os.path.join(sd, name)
             own = os.path.join(C.MY_SKILLS, name)
-            if s.get("plugin"):
+            if s.get("plugin") or s.get("cinatech_addon"):  # private/local import only
                 continue
             if os.path.isfile(os.path.join(own, "SKILL.md")):
                 src = own                      # the user's own skills: master copy, no local paths

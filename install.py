@@ -258,6 +258,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", choices=["claude", "codex", "both"])
     ap.add_argument("--snapshot")
+    ap.add_argument("--cinatech-source", help="Authorized local extension folders, never downloaded or published")
+    ap.add_argument("--cinatech-core", action="store_true", help="Skip 12 optional extension imports")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--update-own", action="store_true", help="refresh own skills (my-skills/) that changed; old copy is backed up")
     ap.add_argument("--tools", action="store_true", help="also install the free tools the skills need (FFmpeg, Real-ESRGAN, Python packages); see tools/setup_tools.py")
@@ -299,6 +301,10 @@ def main():
             shutil.move(o, bak)
             log(f"   renamed: {old} -> {new} (old copy in skills_backup)")
 
+    from pathlib import Path
+    from cinatech_portable import import_addons
+    personal = Path(a.cinatech_source) if a.cinatech_source else None
+    report.update(import_addons(personal, Path(sd), a.dry_run, a.cinatech_core))
     wanted = [n for n, s in reg["skills"].items() if not s.get("plugin") and n not in report]
     missing_lock = [n for n in wanted if n not in lock]
     wanted = [n for n in wanted if n in lock]
@@ -316,6 +322,9 @@ def main():
             report.update(from_github(lock, left, sd, a.dry_run))
     else:
         report.update(from_github(lock, wanted, sd, a.dry_run))
+    for addon, spec in reg["skills"].items():
+        if spec.get("cinatech_addon") and not report[addon].startswith(("exists","installed")):
+            log("  " + addon + " | " + report[addon] + " | " + spec.get("source",""))
     for n in missing_lock:
         report[n] = "no source in lock.json"
 

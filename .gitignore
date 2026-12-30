@@ -4,3 +4,8 @@ INSTALL_REPORT.md
 *.bak
 __pycache__/
 dist/tools/
+
+# Owner transfers and local-only configuration
+*CinaTech*PRIVATE*.zip
+payload.zip
+**/local-tools.json

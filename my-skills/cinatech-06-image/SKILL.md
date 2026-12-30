@@ -3,6 +3,14 @@ name: cinatech-06-image
 description: "سیناتک، مرحلهٔ ۶ از ۱۱: قاب‌های همهٔ نماهای قسمت و قفل تصویری. CinaTech hub (image). Makes ALL consumable frames of the whole episode first - start, end, bridge for every shot, whatever video model animates it - plus locked-set clean plates and promotional stills, checks identity spec, colours (ΔE2000), objects, Blender match and the end/start pair of neighbouring shots, then gets one episode image lock from the owner before any video is made; through one images_manifest.csv that yields a Word order sheet for the owner and a Codex handoff folder; every frame passes FilmGuard Gate C with an independent reviewer. Open once per episode after cinatech-02-route (final) and the approved shot-state table of cinatech-05-previs (a pilot permit may still make up to 3 clips first); followed by cinatech-05-previs (match) or cinatech-07-video. Triggers - قاب شروع، قاب پایان، قاب پل، قفل تصویری، پیوستگی نما به نما، پرش، رنگ لباس، بستهٔ تصویر، سفارش تصویر، پلیت، تحویل Codex، پوستر."
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 06
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `storyboard-prompt-builder` (اصلی) استوری‌بورد متصل به شیت
+- `seedance-saga-director` (اختیاری) اتصال پنل‌ها
+
+
 ## پوشش الزامی تمام صحنه‌ها
 
 پیش از تولید تصاویر نهایی، تأیید معتبر مرحلهٔ ۵ را با دستور approval بررسی کن. هر شخصیت حاضر شیت معتبر و هر نما استوری‌بورد تصویری لازم دارد. برای نمای بدون شخصیت علت را ثبت کن. از شیت مصوب موجود دوباره استفاده کن. کسری یا تغییر مدرک، تولید نهایی را تا بازبینی متوقف می‌کند. [قواعد و نمونهٔ ثبت](../cinatech-03-assets/scene-coverage.md)

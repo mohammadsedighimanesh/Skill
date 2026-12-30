@@ -3,6 +3,14 @@ name: cinatech-09-sound
 description: "سیناتک، مرحلهٔ ۹ از ۱۱: افکت، موسیقی و میکس. CinaTech hub, sound after picture lock: sound need list with rights and source, ready-made effects first, generated effects only when none fits, optional music, mix to the loudness and true-peak targets of master_spec, locked mix, stems and cue_sheet.csv. Open after cinatech-08-post edit, beside cinatech-08-post finish, before cinatech-08-post master. Triggers - صدا، افکت صوتی، فولی، موسیقی فیلم، میکس، بلندی صدا، قفل صدا"
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 09
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `hyperframes-media` (اصلی) هماهنگی رسانه و زیرنویس
+- `music-to-video` (اختیاری) برش روی ضرب
+
+
 در [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) اختلاف زمان تک‌تک عبارت‌ها و محرک‌های صوتی را پس از برش ثبت کن. همبستگی صدا جای مشاهدهٔ لب را نمی‌گیرد.
 
 # صدا: افکت، موسیقی، میکس و بلندی — cinatech-09-sound

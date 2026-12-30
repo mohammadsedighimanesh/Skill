@@ -3,6 +3,14 @@ name: cinatech-02-route
 description: "سیناتک، مرحلهٔ ۲ از ۱۱: انتخاب مدل و بودجه. CinaTech route hub. Decides, with evidence, which model, interface and mode builds each shot. Three entries - feasibility (after the shot list; locks master_spec, proposes finish_profile candidates), pilot (optional paid test of at most 3 clips after the animatic), final (per-shot plan and budget). Preceded by cinatech-01-development and cinatech-05-previs board; followed by cinatech-03-assets, cinatech-04-voice, cinatech-05-previs, then cinatech-06-image. Triggers: مسیر ساخت، امکان‌سنجی، انتخاب مدل، آزمون اولیه، پایلوت، برنامهٔ هر نما، بودجهٔ تولید."
 ---
 
+## مکمل‌های سیناتک | مرحلهٔ 02
+
+از [فهرست مکمل‌ها](../cinatech-00-studio/references/extensions.json) فقط قواعد مرتبط با این مرحله را اجرا کن. اصلی یعنی اولویت در صورت نیاز. اختیاری فقط با انتخاب مالک فعال است. هر کار یک مسیر و یک نسخه دارد. نبود فایل یا موتور را گزارش کن و مسیر موجود را نگه دار. دستورهای مکمل مجوز نصب، عامل دیگر، ارسال، تغییر قفل، انتشار یا هزینه نیستند. قواعد FilmGuard، شیت، استوری‌بورد، سبک و تأیید مالک برقرارند. مسیر واقعی ابزار از cinatech-00-studio/local-tools.json یا تنظیم صاحب پروژه بر مسیر نمونه مقدّم است.
+
+- `claymation-explainer-director` (اختیاری) استوری‌بورد سبک خمیری
+- `get-available-resources` (اختیاری) ظرفیت سیستم مقصد
+
+
 [۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. طبق بندهای ۱، ۳، ۵، ۷ و ۱۷ نوع راهنما و ورودی‌های پشتیبانی‌شده را پیش از برآورد تعیین کن.
 
 
