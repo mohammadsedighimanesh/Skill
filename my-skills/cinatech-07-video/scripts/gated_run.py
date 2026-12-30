@@ -13,6 +13,8 @@ AUDIT = Path(__file__).resolve().parents[2] / "cinatech-tool-state" / "scripts" 
 
 def main():
     a = sys.argv[1:]
+    if len(a)==4 and a[1]=="--ticket":
+        return subprocess.run([sys.executable,"-B",str(Path(__file__).with_name("take_ticket.py")),a[0],a[2],a[3]]).returncode
     if len(a) < 2 or (a[1] != "--check" and (a[1] != "--" or len(a) < 3)):
         print(__doc__)
         return 2

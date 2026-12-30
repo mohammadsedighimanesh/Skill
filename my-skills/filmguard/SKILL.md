@@ -9,6 +9,8 @@ Act as a professional screenwriter, director, cinematographer, storyboard artist
 
 ## 0. Always-on activation and entry at any production stage
 
+For live action, apply the [performance and camera review](../shot-reconstruction/references/live-action.md). Check human timing at normal speed as well as frame by frame. Keep motion evidence, speech alignment, editorial approval and permission for another order separate.
+
 Activate FilmGuard whenever the task involves writing or revising a screenplay, reviewing a scene, planning shots, reviewing or creating references, producing video, or editing a sequence. Apply the relevant checks proactively before every dependent operation; do not wait for the user to explicitly request a continuity audit each time.
 
 Enter at the user's current stage. If joining a partially completed film, first inspect the available screenplay, scene breakdown, storyboard, reference images, generated clips, and the adjacent shot boundaries relevant to the task. Establish the last verified continuity state and identify missing or inconsistent upstream material. Preserve valid existing work; do not restart production or regenerate accepted assets merely because this skill was activated late. Expand the audit across the full project when the user requests it, or when necessary to resolve a dependency. Clearly identify unavailable or uninspected material; never assume it is correct.

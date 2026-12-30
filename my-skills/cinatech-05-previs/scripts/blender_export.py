@@ -1,6 +1,6 @@
 """Export the director's layout of ONE location from Blender. Run inside Blender, never by hand-typing numbers.
 
-  blender -b EPISODE/05_previs/layout/LOC01.blend --python-exit-code 1 -P blender_export.py -- EPISODE [--render] [--guides] [--full3d] [--tolerance 0.3]
+  blender -b EPISODE/05_previs/layout/LOC01.blend --python-exit-code 1 -P blender_export.py -- EPISODE [--render] [--guides] [--flat] [--full3d] [--tolerance 0.3]
 
 Conventions inside the .blend (one file per location, metres, real scale):
   * one timeline marker per shot, named with the shot ID (SC01-SH003) and bound to that shot's camera
@@ -17,6 +17,10 @@ last frame of every shot from that shot's own camera. With --guides it also rend
 model-neutral guide videos any video model may need: <shot>_preview.mp4 (the staged motion from the shot camera)
 and <shot>_depth.mp4 (near = white, far = black). It also names the shot size (from how tall the main character
 is in frame) and the camera move (from the camera's real travel). It never saves or changes the .blend.
+With --flat (after the owner's yes for that shot; wide crowd shots) it also renders <shot>_flat.mp4: the same frames
+and camera, one flat colour per role, everything else grey. The custom property  ct_color = "R,G,B"  (0-1) is put on
+the ct_entity object of each person or prop, and on the ground path; children take the colour of their parent.
+A colour must not exist in any costume or place photo. Rules: shot-reconstruction/references/video-guide.md, step 8.
 With --full3d (owner's rule 2026-12-21, needed for every shot) it renders the shot as a finished 3D scene with
 its real materials and lights on the graphics card (Cycles with OptiX or CUDA, else EEVEE): <shot>_ref3d.mp4,
 the reference video every video model is given, and five stills in time order <shot>_ref3d_01.png .. _05.png
@@ -35,6 +39,7 @@ root = Path(argv[0]).resolve()
 render = "--render" in argv
 guides = "--guides" in argv
 full3d = "--full3d" in argv
+flat = "--flat" in argv
 tol = float(argv[argv.index("--tolerance") + 1]) if "--tolerance" in argv else 0.3
 blend = Path(bpy.data.filepath).resolve()
 layout = root / "05_previs" / "layout"
@@ -67,6 +72,28 @@ if problems:
     raise SystemExit("BLOCKED " + "; ".join(problems))
 
 
+def flat_color(o):
+    """ct_color of this object or of the nearest parent that has one, else None. Accepts "R,G,B" or three numbers."""
+    while o is not None:
+        v = o.get("ct_color")
+        if v is not None:
+            try:
+                c = tuple(float(x) for x in (v.split(",") if isinstance(v, str) else v))
+            except (TypeError, ValueError):
+                c = ()
+            if len(c) != 3 or not all(0 <= x <= 1 for x in c):
+                raise SystemExit(f"BLOCKED {o.name}: ct_color must be three numbers from 0 to 1, like 0.0,0.3,0.27")
+            return c
+        o = o.parent
+    return None
+
+
+if flat:
+    none = sorted(e for e, o in entities.items() if flat_color(o) is None)
+    if none:
+        raise SystemExit("BLOCKED --flat: no ct_color on " + ", ".join(none))
+
+
 def holder(o):
     """The entity that carries this object right now (parent chain or an active Child Of constraint)."""
     seen, cur = set(), o
@@ -80,6 +107,9 @@ def holder(o):
             return str(nxt["ct_entity"])
         cur = nxt
     return ""
+
+
+ground_objects=[o for o in scene.objects if o.type=="MESH" and o.get("ct_ground")]
 
 
 def snapshot(frame, cam):
@@ -99,6 +129,29 @@ def snapshot(frame, cam):
                     "height_in_frame": height_in_frame(o, cam) if visible else 0.0,
                     "state": str(o.get("ct_state", "")), "pose": str(o.get("ct_pose", "")),
                     "holding": str(o.get("ct_holding", ""))}
+        rig = o if o.type=="ARMATURE" else o.find_armature() or bpy.data.objects.get("RIG_"+eid)
+        if rig and rig.type=="ARMATURE":
+            from mathutils import Vector
+            contact={}
+            for b in rig.pose.bones:
+                key=b.name.split(":")[-1]
+                if key not in {side+part for side in ("Left","Right") for part in ("Hand","Foot","ToeBase","Heel")}: continue
+                world=rig.matrix_world @ b.head
+                uv=world_to_camera_view(scene,cam,world)
+                sample={"world":list(world),"uv":[uv.x,1-uv.y],"ground":None}
+                if not key.endswith("Hand"):
+                    hits=[]
+                    for surface in ground_objects:
+                        obj=surface.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                        mat=obj.matrix_world
+                        inv=mat.inverted_safe()
+                        hit,pt,_,_=obj.ray_cast(inv@(world+Vector((0,0,.45))),inv.to_3x3()@Vector((0,0,-1)))
+                        if hit and (mat@pt-world).length<1.5: hits.append(((mat@pt).z,obj.name,list(mat@pt)))
+                    if hits:
+                        _,name,pt=max(hits)
+                        sample.update(ground=pt,surface=name)
+                contact[key]=sample
+            out[eid]["contact_samples"]=contact
     cm = [round(x, 5) for row in cam.matrix_world for x in row]
     return out, cm, round(cam.data.lens, 4)
 
@@ -178,12 +231,15 @@ def depth_material(far):
     return m
 
 
-def movie(a, b, cam, name, depth_far=None):
+def movie(a, b, cam, name, depth_far=None, flat=False):
     """One guide video of frames a..b from this camera. Scene settings are restored afterwards."""
     r, vs, vl = scene.render, scene.view_settings, bpy.context.view_layer
     keep = (r.engine, r.filepath, r.image_settings.media_type, r.image_settings.file_format, r.ffmpeg.format,
             r.ffmpeg.codec, scene.frame_start, scene.frame_end, scene.camera, vs.view_transform, vl.material_override,
             r.film_transparent)
+    sh = scene.display.shading
+    look = ("light", "color_type", "show_shadows", "show_cavity", "show_object_outline")
+    keep_look, keep_color = {k: getattr(sh, k) for k in look}, {}
     f = layout / "guides" / name
     f.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -199,10 +255,21 @@ def movie(a, b, cam, name, depth_far=None):
             vl.material_override = depth_material(depth_far)
         else:
             r.engine = "BLENDER_WORKBENCH"
+        if flat:
+            vs.view_transform = "Standard"
+            sh.light, sh.color_type, sh.show_shadows, sh.show_cavity, sh.show_object_outline = "STUDIO", "OBJECT", False, True, False
+            for o in bpy.data.objects:  # also the members of instanced collections
+                if hasattr(o, "color"):
+                    keep_color[o] = tuple(o.color)
+                    o.color = (*(flat_color(o) or (0.33, 0.33, 0.33)), 1)
         bpy.ops.render.render(animation=True)
     finally:
         (r.engine, r.filepath, r.image_settings.media_type, r.image_settings.file_format, r.ffmpeg.format, r.ffmpeg.codec,
          scene.frame_start, scene.frame_end, scene.camera, vs.view_transform, vl.material_override, r.film_transparent) = keep
+        for k, v in keep_look.items():
+            setattr(sh, k, v)
+        for o, c in keep_color.items():
+            o.color = c
     return f
 
 
@@ -285,6 +352,13 @@ for i, m in enumerate(tl):
     a, b = m.frame, (tl[i + 1].frame - 1 if i + 1 < len(tl) else scene.frame_end)
     if b <= a:
         raise SystemExit(f"BLOCKED shot {m.name} has no length ({a}..{b})")
+    if "--contacts" in argv:
+        layout.mkdir(parents=True,exist_ok=True)
+        with (layout/(m.name+".contacts.jsonl")).open("w",encoding="utf8") as stream:
+            for frame in range(a,b+1):
+                entities_at_frame,_,_=snapshot(frame,cam)
+                samples={k:v["contact_samples"] for k,v in entities_at_frame.items() if v["visible"] and "contact_samples" in v}
+                stream.write(json.dumps({"frame":frame,"samples":samples})+"\n")
     es, ms, ls = snapshot(a, cam)
     ee, me, le = snapshot(b, cam)
     rec = {"shot": m.name, "camera": cam.name, "frame_start": a, "frame_end": b, "lens": [ls, le],
@@ -301,9 +375,10 @@ for i, m in enumerate(tl):
     rec["subject"] = lead
     rec["shot_size"] = [shot_size(rec["entities"][lead][m_]["height_in_frame"]) if lead else "" for m_ in ("start", "end")]
     far = max((Vector(ms[3::4][:3]) - o.matrix_world.translation).length for o in scene.objects if o.type == "MESH") * 1.2 if guides else 0
-    for kind, f in (("preview", layout / "guides" / f"{m.name}_preview.mp4"), ("depth", layout / "guides" / f"{m.name}_depth.mp4")):
-        if guides:
-            f = movie(a, b, cam, f.name, far if kind == "depth" else None)
+    for kind in ("preview", "depth", "flat"):
+        f = layout / "guides" / f"{m.name}_{kind}.mp4"
+        if flat if kind == "flat" else guides:
+            f = movie(a, b, cam, f.name, far if kind == "depth" else None, kind == "flat")
         if f.is_file():
             rec["guides"][kind] = {"file": f.relative_to(root).as_posix(), "sha256": sha(f)}
     if full3d:
@@ -326,5 +401,5 @@ data = {"schema": 1, "location": blend.stem, "blend": blend.relative_to(root).as
         "shots": shots}
 out = layout / (blend.stem + ".export.json")
 out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-print("EXPORTED", out, len(shots), "shots", "rendered" if render else "no render", "guides" if guides else "no guides",
+print("EXPORTED", out, len(shots), "shots", "rendered" if render else "no render", "guides" if guides else "no guides", "flat" if flat else "no flat",
       "full 3D" if full3d else "no full 3D")

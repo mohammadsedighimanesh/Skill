@@ -3,6 +3,20 @@ name: cinatech-10-qc
 description: "سیناتک، مرحلهٔ ۱۰ از ۱۱: کنترل کیفیت. CinaTech hub, quality control. Verifies the candidate master (full FilmGuard Gate D review, AI-artifact pass, technical specs measured with ffprobe, viewing tests, upscaled-range checks) and closes the rights, consent and AI-disclosure file. Never fixes a file itself. Open it after cinatech-08-post (entry master) has produced a candidate master with a sha256, and again after every correction; cinatech-11-export follows. Triggers - کنترل کیفیت، تأیید مستر، بازبینی نهایی، کیوسی، بستن حقوق، افشای هوش مصنوعی، QC"
 ---
 
+[۱۷ قاعدهٔ کارگردانی و راکورد سیناتک](../shot-reconstruction/references/directing-17.md) را بخوان. بندهای ۴ تا ۶، ۸ و ۱۷ را در تمام فریم‌ها و دو سوی برش با مدرک کنترل کن.
+
+
+## قرارداد حرکت انسانی و دوربین
+
+طبق [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) فاز اتکا، تأخیر تا گرفتن بار، واکنش مستقل جمعیت، تراکم رویدادها و زمان گفتار را روی خروجی نهایی با شواهد جداگانه بسنج.
+در راهنمای ساده فقط کادر، هندسه، مسیر و زمان جای‌گیری را دنبال کن. بازی انسان و جانور را از آدمک تقلید نکن. [روش و کنترل](../shot-reconstruction/references/video-guide.md#performance)
+ابتدا با سرعت واقعی، سپس فریم‌به‌فریم چرخش، اتکای پا، مکث بی‌هدف، زمان رها کردن، سرعت پیش از کات و شروع و پایان هر جمله را با مرجع بسنج. نبود برخورد به تنهایی نشانهٔ بازی طبیعی نیست.
+
+
+## قرارداد مشترک راهنمای حرکت و راکورد
+گزارش take_qc و نتایج مراحل ۳، ۵ و ۷ را بخوان. برای نمای متحرک دو عمق و برای هر فرد دو دست، پشت، بند، هویت و قدم را با شاهد بررسی کن. تا رفع نامشخص‌ها قفل نکن. [دستور کار](../shot-reconstruction/references/madame-routing.md)
+
+
 ## سیاست جاری سیناتک | اول Blender محلی، بعد Flash یا Happy Wan
 (به‌روز ۲۰۲۶-۱۲-۲۴، جمع دستورهای مالک) اول ابزار محلی: صحنه، دوربین، زمان، حرکت و برش هر نما در Blender ساخته می‌شود و سبک و قفل‌های قبلی حفظ می‌شود. ویدیوی نهایی با Seedance 2.6 Flash یا Happy Wan در Higgsfield ساخته می‌شود؛ Happy Wan Prime استفاده نمی‌شود و پیش‌نویس 480p گرفته نمی‌شود. هر آپلود و هر برداشت پولی «بله»ی جدای مالک می‌خواهد، با نام مدل، وضوح و قیمت زنده. اتصال Bridge، تکرار، ارتقای وضوح و هر کار ابریِ خودکار ممنوع است. حالت راهنما (`layout` یا `full3d`) را مالک برای هر قسمت انتخاب می‌کند: وقتی مدل کنار ویدیوی راهنما عکس مرجع هم می‌گیرد، راهنمای سادهٔ `layout` پیشنهاد می‌شود تا ظاهر سه‌بعدی به ویدیو نرسد. این بند دروازهٔ قسمت را برنمی‌دارد. روش: [راهنمای حرکت Blender برای ساخت ویدیو](../shot-reconstruction/references/video-guide.md).
 راهنمای اجرایی در shot-reconstruction/references/shot-tools.md است. پس از قفل، model_kit.json را محلی تحویل بده. انتخاب و اجرای مدل مقصد مرحلهٔ جداگانه است.
