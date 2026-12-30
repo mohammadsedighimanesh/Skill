@@ -2,10 +2,11 @@ r"""QA for one export set. Read-only on the outputs; writes images + qa.json int
 
   python check_exports.py plan.json
 
-Checks: every expected file exists; sizes, durations, frame rate; the four films have the same
+Checks: every expected file exists; sizes, durations, frame rate; the films made have the same
 length; loudness (-14 LUFS +-1, true peak below -1) on FINAL and both teasers; Instagram teaser 1080x1920,
 site teaser 1280x720, both 40-65 s and under 10 MB; Instagram film 1280x720 and at most 50 MB; covers;
-the three Word forms; no extra file of this version. Pictures: one frame per watermark corner (from FINAL_WM)
+the three Word forms; no extra file of this version. Only the outputs in plan["outputs"] are expected
+(owner's choice, 2026-12-30); a plan without that list expects every output. Pictures: one frame per watermark corner (from FINAL_WM)
 next to the approved corner samples, and a contact sheet of each teaser.
 """
 import json
@@ -29,6 +30,7 @@ def main():
     plan = pj["plan"]
     out = Path(plan["out_dir"])
     n = plan["names"]
+    outs = plan.get("outputs", C.OUTPUTS)
     qa = out / n["qa_dir"]
     qa.mkdir(exist_ok=True)
     res, fails = {}, []
@@ -42,7 +44,10 @@ def main():
     need("IRANSans" in fa_font and "IRANSans" in en_font,
          f"cards use {fa_font} / {en_font}, not IRANSans: install IRANSans and build the cards again")
 
+    res["outputs"] = outs
     for key in ("final", "final_wm", "web", "instagram", "teaser", "teaser_site"):
+        if key not in outs:
+            continue
         p = out / n[key]
         if not p.exists():
             fails.append(f"missing {p.name}")
@@ -83,15 +88,17 @@ def main():
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / n[key]), "-vf",
                             f"fps=1/{step:.3f},scale={scale},tile={tile}", "-frames:v", "1",
                             str(qa / f"{key}_contact_sheet.jpg")], check=True)
-    if "final_wm" in res:
+    wm_key = next((k for k in ("final_wm", "web", "instagram") if k in res), None)  # corners from the best film made
+    if wm_key:
         samples = sorted((C.ASSETS / "samples").glob("corner*.png"))
-        dur = res["final_wm"]["sec"]
+        dur = res[wm_key]["sec"]
+        res["corner_check_from"] = wm_key
         rows = []
         for k, t in enumerate([30, 90, 150, 210]):
             if t >= dur:
                 break
             f = qa / f"corner{k + 1}_{t}s.jpg"
-            frame(out / n["final_wm"], t, f, "960:540")
+            frame(out / n[wm_key], t, f, "960:540")
             rows.append((f, samples[k] if k < len(samples) else None))
         for f, s in rows:
             if s:
@@ -102,6 +109,8 @@ def main():
         need(res["web"]["mb"] <= res["final_wm"]["mb"], "WEB is not smaller than FINAL_WM")
     from PIL import Image
     for key, size, mx in (("cover_instagram", (1080, 1920), None), ("cover_web", (1280, 720), 2.0)):
+        if key not in outs:
+            continue
         p = out / n[key]
         if not p.exists():
             fails.append(f"missing {p.name}")
@@ -113,12 +122,12 @@ def main():
         if mx:
             need(mb < mx, f"{p.name} is {mb} MB (YouTube limit 2 MB)")
     for key in ("info_instagram", "info_youtube", "info_site"):
-        if not (out / n[key]).exists():
+        if key in outs and not (out / n[key]).exists():
             fails.append(f"missing {n[key]}")
     # Instagram parts of a film longer than 3 minutes (parts.py)
     pjs = qa / "parts.json"
     part_names = set()
-    if "final" in res and res["final"]["sec"] > 180:
+    if "instagram" in outs and "final" in res and res["final"]["sec"] > 180:
         need(pjs.exists(), "the film is longer than 3 minutes but there is no parts.json (run parts.py)")
     if pjs.exists():
         pp = json.loads(pjs.read_text(encoding="utf-8"))
@@ -144,7 +153,7 @@ def main():
             need(i is not None and abs(i + 14) <= 1.0, f"{f.name} loudness {i} (want -14)")
             with Image.open(c) as im:
                 need(im.size == (1080, 1920), f"{c.name} is {im.size}, want (1080, 1920)")
-    allowed = {n[k] for k in C.OUTPUTS} | {n["qa_dir"]} | part_names
+    allowed = {n[k] for k in outs} | {n["qa_dir"]} | part_names
     extra = sorted(x.name for x in out.iterdir() if x.name not in allowed and f"_v{plan['version']:03d}" in x.name)
     if extra:
         fails.append(f"extra files of this version in the export folder: {extra}")

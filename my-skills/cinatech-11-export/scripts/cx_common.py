@@ -97,6 +97,49 @@ def names(base, ver):
 OUTPUTS = ["final", "final_wm", "web", "instagram", "cover_instagram", "cover_web", "teaser", "teaser_site",
            "info_instagram", "info_youtube", "info_site"]
 
+# Owner's rule 2026-12-30: the owner chooses which outputs an export makes.
+# "final" (titled film without watermark, the archive master) is always made.
+GROUPS = {
+    "site": ["web", "cover_web", "teaser_site", "info_youtube", "info_site"],          # YouTube + website
+    "instagram": ["instagram", "cover_instagram", "teaser", "info_instagram"],          # + parts if longer than 3 min
+}
+GROUPS["all"] = GROUPS["site"] + GROUPS["instagram"]
+WORDS = {  # what the owner may type after the skill name, Persian or English
+    "site": "site web youtube yt سایت یوتیوب وب",
+    "instagram": "instagram insta ig reels اینستاگرام اینستا ریلز",
+    "all": "all both همه هردو هر‌دو کامل",
+    "final_wm": "final_wm wm-full master_wm باکیفیت_واترمارک",
+}
+
+
+FILLER = {"و", "and", "&", "فقط", "only", "just", "خروجی", "خروجی‌های", "outputs", "output", "برای", "for", "export"}
+
+
+def resolve_outputs(spec):
+    """Turn the owner's choice into the ordered list of output keys.
+    spec: None (old form: every output, as before 2026-12-30), a string such as "اینستاگرام" or
+    "site,-teaser_site", or a list of group names, output keys and "-key" to drop one.
+    Returns (keys, problems)."""
+    if spec is None:
+        return list(OUTPUTS), []
+    if isinstance(spec, str):
+        spec = [x for x in re.split(r"[\s,،+]+", spec.strip()) if x and x not in FILLER]
+    want, drop, problems = set(), set(), []
+    for raw in spec:
+        tok = str(raw).strip().lower()
+        neg = tok.startswith("-")
+        tok = tok.lstrip("-")
+        key = next((g for g, w in WORDS.items() if tok in w.split()), tok)
+        keys = GROUPS.get(key, [key])
+        if any(k not in OUTPUTS for k in keys):
+            problems.append(f"خروجی ناشناخته: {raw} (مجاز: site، instagram، all یا نام یک خروجی)")
+            continue
+        (drop if neg else want).update(keys)
+    keys = [k for k in OUTPUTS if k == "final" or (k in want and k not in drop)]
+    if keys == ["final"] and not problems:
+        problems.append("هیچ بسته‌ای انتخاب نشده است: site (یوتیوب و سایت)، instagram یا all.")
+    return keys, problems
+
 
 def measure_loudness(path, start=None, dur=None):
     """Integrated LUFS and true peak via ebur128."""

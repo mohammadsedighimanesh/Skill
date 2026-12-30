@@ -131,7 +131,7 @@ Run order of the 12 working hubs. `||` = parallel. A hub starts at the first sub
 | K | `cinatech-09-sound` | After picture lock | Picture lock | Sound lock | `cinatech-08-post` : master |
 | L | `cinatech-08-post` : master | Finish and sound both locked | Final picture + mix on one `edit_rev` | — | `cinatech-10-qc` |
 | M | `cinatech-10-qc` | Once, and after every fix | Candidate master with hash | Master approved, full viewing | `cinatech-11-export` |
-| N | `cinatech-11-export` | Once: titles, the fixed output list, clean-up | Approved master | Owner approves the outputs and the deletion list, publishes by hand | end of project (series: next episode at `cinatech-00-studio`) |
+| N | `cinatech-11-export` | Once: titles, the outputs the owner chooses (site/YouTube, Instagram or all), clean-up | Approved master | Owner approves the outputs and the deletion list, publishes by hand | end of project (series: next episode at `cinatech-00-studio`) |
 
 Return paths: FAIL at video goes back to the same clip only (new permission). Before the episode image lock a failed frame is fixed inside stage 06; after it, any change to a frame, a costume, a colour or an object is a change request that redoes every shot showing it (`~/.claude/skills/cinatech-06-image/references/episode-image-lock.md`). FAIL at post:edit goes to image or video for that shot. FAIL at qc goes to the hub that owns the failed item. A script change goes to `cinatech-01-development`, then STALE propagation. A cover or stills request from export goes back to `cinatech-06-image`. `cinatech-tool-state` is a shared service, not a hub.
 

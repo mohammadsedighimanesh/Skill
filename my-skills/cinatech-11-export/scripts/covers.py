@@ -63,49 +63,56 @@ def title_block(form, scale=1.0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
-    ap.add_argument("--ig-t", type=float, required=True)
+    ap.add_argument("--ig-t", type=float, help="second of FINAL for the Instagram cover (with instagram)")
     ap.add_argument("--ig-x", type=float, default=0.5)
-    ap.add_argument("--web-t", type=float, required=True)
+    ap.add_argument("--web-t", type=float, help="second of FINAL for the YouTube/site cover (with site)")
     a = ap.parse_args()
     pj = json.loads(Path(a.plan).read_text(encoding="utf-8"))
     form, plan = pj["form"], pj["plan"]
     out, n = Path(plan["out_dir"]), plan["names"]
+    outs = plan.get("outputs", C.OUTPUTS)
     src = out / n["final"]
-    dig, dweb = out / n["cover_instagram"], out / n["cover_web"]
+    dig = out / n["cover_instagram"] if "cover_instagram" in outs else None
+    dweb = out / n["cover_web"] if "cover_web" in outs else None
+    if not (dig or dweb):
+        sys.exit("No cover is in this plan's outputs.")
+    if dig and a.ig_t is None or dweb and a.web_t is None:
+        sys.exit("Give --ig-t for the Instagram cover and --web-t for the YouTube/site cover.")
     for d in (dig, dweb):
-        if d.exists():
+        if d and d.exists():
             sys.exit(f"Already exists, nothing was changed: {d}")
     with tempfile.TemporaryDirectory() as work:
-        # Instagram 1080x1920: crop 9:16 from the frame around --ig-x
-        f = grab(src, a.ig_t, work)
-        cw = int(f.height * 9 / 16)
-        x0 = int(min(max(a.ig_x * f.width - cw / 2, 0), f.width - cw))
-        ig = f.crop((x0, 0, x0 + cw, f.height)).resize((1080, 1920), Image.LANCZOS)
-        shade(ig, 900, 1640)
-        blk = title_block(form, 1.4)
-        if blk.width > 1000:
-            blk = blk.resize((1000, int(blk.height * 1000 / blk.width)), Image.LANCZOS)
-        O.paste_center(ig, O.shadow(blk, 10, 0.8), top=1600 - blk.height + 4)
-        O.paste_center(ig, blk, top=1600 - blk.height)          # bottom edge 1600 < 285+1350: inside 4:5
-        O.paste_center(ig, O.mark(64), top=330)
-        ig.convert("RGB").save(dig, quality=92)
-        # YouTube + site 1280x720
-        f = grab(src, a.web_t, work).resize((1280, 720), Image.LANCZOS)
-        shade(f, 330, 720, 225)
-        blk = title_block(form, 0.8)
-        if blk.width > 1180:
-            blk = blk.resize((1180, int(blk.height * 1180 / blk.width)), Image.LANCZOS)
-        O.paste_center(f, O.shadow(blk, 8, 0.8), top=690 - blk.height + 3)
-        O.paste_center(f, blk, top=690 - blk.height)
-        f.alpha_composite(O.mark(44), (1280 - 44 * 216 // 120 - 28, 26))
-        q = 92
-        while True:
-            f.convert("RGB").save(dweb, quality=q)
-            if dweb.stat().st_size < 1.9e6 or q <= 70:
-                break
-            q -= 6
-    print(json.dumps({"cover_instagram": str(dig), "cover_web": str(dweb),
-                      "web_kb": round(dweb.stat().st_size / 1024)}, ensure_ascii=False))
+        if dig:
+            # Instagram 1080x1920: crop 9:16 from the frame around --ig-x
+            f = grab(src, a.ig_t, work)
+            cw = int(f.height * 9 / 16)
+            x0 = int(min(max(a.ig_x * f.width - cw / 2, 0), f.width - cw))
+            ig = f.crop((x0, 0, x0 + cw, f.height)).resize((1080, 1920), Image.LANCZOS)
+            shade(ig, 900, 1640)
+            blk = title_block(form, 1.4)
+            if blk.width > 1000:
+                blk = blk.resize((1000, int(blk.height * 1000 / blk.width)), Image.LANCZOS)
+            O.paste_center(ig, O.shadow(blk, 10, 0.8), top=1600 - blk.height + 4)
+            O.paste_center(ig, blk, top=1600 - blk.height)          # bottom edge 1600 < 285+1350: inside 4:5
+            O.paste_center(ig, O.mark(64), top=330)
+            ig.convert("RGB").save(dig, quality=92)
+        if dweb:  # YouTube + site 1280x720
+            f = grab(src, a.web_t, work).resize((1280, 720), Image.LANCZOS)
+            shade(f, 330, 720, 225)
+            blk = title_block(form, 0.8)
+            if blk.width > 1180:
+                blk = blk.resize((1180, int(blk.height * 1180 / blk.width)), Image.LANCZOS)
+            O.paste_center(f, O.shadow(blk, 8, 0.8), top=690 - blk.height + 3)
+            O.paste_center(f, blk, top=690 - blk.height)
+            f.alpha_composite(O.mark(44), (1280 - 44 * 216 // 120 - 28, 26))
+            q = 92
+            while True:
+                f.convert("RGB").save(dweb, quality=q)
+                if dweb.stat().st_size < 1.9e6 or q <= 70:
+                    break
+                q -= 6
+    print(json.dumps({"cover_instagram": str(dig) if dig else None, "cover_web": str(dweb) if dweb else None,
+                      "web_kb": round(dweb.stat().st_size / 1024) if dweb else None}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

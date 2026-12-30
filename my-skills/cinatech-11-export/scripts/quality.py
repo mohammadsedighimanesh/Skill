@@ -7,12 +7,13 @@ Measured on QC EP01 (3D animated storybook look, 24 fps), with VMAF against loss
 
 Targets
   - YouTube/site: the highest CRF (smallest file) whose worst sample keeps VMAF >= 97 (no visible loss);
+    searched 18..28 in 0.5 steps with preset veryslow (2026-12-30). H.264 so every browser plays it;
     YouTube re-encodes anyway, so a transparent upload is all that is needed.
   - Instagram film: the lowest bitrate whose worst sample keeps phone-VMAF >= 93; never above 48 MB
     (hard limit 50 MB). Short films land under 20 MB by themselves.
   - Teaser: same rule, never above 9.5 MB (owner's hard limit: under 10 MB).
 
-  python quality.py yt  <film.mp4>            # prints the chosen CRF and the sample scores
+  python quality.py yt  <film.mp4> [strict|balanced]   # prints the chosen CRF, the sample scores and the MB
   python quality.py ig  <film.mp4> [max_mb]   # prints the chosen bitrate, expected MB and scores
 """
 import json
@@ -27,7 +28,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cx_common as C  # noqa: E402
 
 X264 = ["-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p"]
+# site/YouTube master: slower preset = same picture in fewer bytes (owner's rule 2026-12-30); still plain H.264
+X264_WEB = ["-c:v", "libx264", "-preset", "veryslow", "-tune", "animation", "-pix_fmt", "yuv420p"]
 YT_VMAF_MIN = 97.0
+# site/YouTube rule (form "web_quality"): (worst sample at least, average at least)
+#   strict   (default, owner's rule 2026-12): every sample VMAF >= 97, no visible loss anywhere
+#   balanced (owner may choose, 2026-12-30): average >= 97 and no sample under 95; much smaller when one scene
+#            is hard (QC EP01, 2026-12-30: CRF 23 ≈ 325 MB instead of CRF 18.5 ≈ 591 MB), the hard scene may lose a little
+WEB_RULES = {"strict": (97.0, None), "balanced": (95.0, 97.0)}
 PHONE_VMAF_MIN = 93.0
 IG_MAX_MB, TEASER_MAX_MB = 48.0, 9.5   # teaser: owner rule, under 10 MB
 IG_SHORT_MAX_MB = 19.5                 # owner rule 2026-12-19: a film of 3 minutes or less, and every part, under 20 MB
@@ -70,23 +78,51 @@ def vmaf(dist, ref, w, h, phone=False):
     return round(float(m.group(1)), 1)
 
 
-def pick_crf(src, skip=None, crfs=(22, 21, 20, 19, 18)):
-    """Highest CRF whose worst sample keeps VMAF >= YT_VMAF_MIN. Falls back to 18."""
+def pick_crf(src, skip=None, lo=18.0, hi=28.0, step=0.5, rule="strict"):
+    """Smallest site/YouTube file without visible loss (owner's rule 2026-12-30: push the size down as far
+    as quality allows). Searches CRF lo..hi in `step` steps with the slower X264_WEB settings and keeps the
+    highest CRF that passes WEB_RULES[rule] (strict: the WORST sample still has VMAF >= 97). Falls back to lo."""
+    worst, mean = WEB_RULES[rule]
     info = C.probe(src)
-    w, h = info["width"], info["height"]
+    w, h, dur = info["width"], info["height"], info["duration"]
     with tempfile.TemporaryDirectory() as work:
         refs = samples(src, work, skip=skip)
         tried = {}
-        for crf in crfs:
-            scores = []
-            for r in refs:
-                d = Path(work) / f"yt{crf}_{r.stem}.mp4"
-                _run(["ffmpeg", "-v", "error", "-y", "-i", r, *X264, *SAME, "-crf", crf, d])
-                scores.append(vmaf(d, r, w, h))
-            tried[crf] = scores
-            if min(scores) >= YT_VMAF_MIN:
-                return {"crf": crf, "vmaf": scores, "tried": tried}
-    return {"crf": 18, "vmaf": tried.get(18), "tried": tried}
+
+        def score(crf):
+            if crf not in tried:
+                s, size = [], 0
+                for r in refs:
+                    d = Path(work) / f"yt{crf}_{r.stem}.mp4"
+                    _run(["ffmpeg", "-v", "error", "-y", "-i", r, *X264_WEB, *SAME, "-crf", crf, d])
+                    s.append(vmaf(d, r, w, h))
+                    size += d.stat().st_size
+                    d.unlink()
+                kbps = size * 8 / (len(refs) * C.probe(refs[0])["duration"]) / 1000
+                tried[crf] = {"vmaf": s, "kbps": round(kbps)}
+            v = tried[crf]["vmaf"]
+            return min(v) >= worst and (mean is None or sum(v) / len(v) >= mean)
+
+        if score(hi):
+            best = hi
+        elif not score(lo):
+            best = lo
+        else:
+            while hi - lo > step:
+                mid = round((lo + hi) / 2 / step) * step
+                if mid in (lo, hi):
+                    break
+                if score(mid):
+                    lo = mid
+                else:
+                    hi = mid
+            best = lo
+        score(best)
+    crf = int(best) if float(best).is_integer() else best
+    r = tried[best]
+    return {"crf": crf, "rule": rule, "vmaf": r["vmaf"], "video_kbps": r["kbps"],
+            "expected_mb": round(r["kbps"] * dur / 8000, 1), "settings": " ".join(X264_WEB),
+            "tried": {str(k): v for k, v in sorted(tried.items())}}
 
 
 def _encode_2pass(src, dst, kbps, vf, log):
@@ -146,7 +182,7 @@ if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     if sys.argv[1] == "yt":
-        print(json.dumps(pick_crf(sys.argv[2]), indent=1))
+        print(json.dumps(pick_crf(sys.argv[2], rule=sys.argv[3] if len(sys.argv) > 3 else "strict"), indent=1))
     else:
         mx = float(sys.argv[3]) if len(sys.argv) > 3 else IG_MAX_MB
         print(json.dumps(pick_bitrate(sys.argv[2], 1280, 720, mx, IG_AUDIO_K), indent=1))

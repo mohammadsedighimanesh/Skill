@@ -1,6 +1,6 @@
 ---
 name: cinatech-11-export
-description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes exactly these outputs in the episode's own 11_export folder: full film without watermark, full film with watermark, small watermarked film for site and YouTube, small watermarked Instagram film, Instagram cover, YouTube/site cover, a vertical Instagram teaser and a horizontal site teaser (same template, each under 10 MB), three Word info forms (Instagram, YouTube, site); finally audits storage and deletes only proven obsolete versions while preserving original sources and approved finals. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
+description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خروجی‌ها و پاک‌سازی قسمت. خروجی نهایی فیلم‌های سیناتک (CinaTech final export). Use when a CinaTech film or episode is final, or when the owner gives the folder of an older film: adds the opening title (series, season and episode) and end credits, checks the film, then makes the outputs the owner chooses (site/YouTube, Instagram or all) in the episode's own 11_export folder: full film without watermark (always), site/YouTube group (smallest watermarked film without visible loss, 1280×720 cover, horizontal site teaser under 10 MB, YouTube and site Word forms), Instagram group (720p watermarked film, parts under 3 minutes for a longer film, vertical cover, vertical teaser under 10 MB, Instagram Word form), full-quality watermarked film only on request; finally audits storage and deletes only proven obsolete versions while preserving original sources and approved finals. No backup anywhere else and nothing extra. Triggers: /cinatech-11-export، /cinatech-11-export اینستاگرام، /cinatech-11-export یوتیوب و سایت، خروجی اینستاگرام، خروجی یوتیوب و سایت، خروجی نهایی، تیتراژ، واترمارک، تیزر، کاور، پاک‌سازی نسخه‌ها; final export, titles, credits, watermark, teaser, cover, clean-up."
 ---
 
 برای [کارگردانی حرکت زنده](../shot-reconstruction/references/live-action.md) هنگام بازخوانی خروجی، تعداد فریم، دو سر آخرین عبارت و رویدادهای مرزی را با پنجرهٔ تدوین پذیرفته‌شده تطبیق بده.
@@ -11,7 +11,8 @@ description: "سیناتک، مرحلهٔ ۱۱ از ۱۱: تیتراژ، خرو�
 برای پروژهٔ سیناتک، حتی اگر مستقیماً از وسط کار وارد شدی، ابتدا ../cinatech-tool-state/references/audit-guide.md را بخوان. پس از بررسی قفل و وضعیت، در شروع، قبل و بعد هر کار و به درخواست «از اول چک کن» دستور python -B ~/.claude/skills/cinatech-tool-state/scripts/episode_audit.py EPISODE را با مسیر واقعی اجرا کن. برای قسمت قدیمی شواهد ثبت‌نشده را از اول بازرسی و پس از تأیید ثبت کن. جدول تیک‌دار و نخستین نقص و اصلاح لازم را به فارسی نشان بده. قبولی واقعی را با --record و شواهد ثبت کن. هیچ خروجی تأییدنشده تیک ندارد. پیش از ویدیو --before-video اجباری است. قفل کل تصاویر قسمت بر استثنای پایلوت همان قسمت مقدم است. برای VACE به ../shot-reconstruction/references/vace-local.md رجوع کن.
 
 
-Owner's rule (2026-12-15): this hub makes **exactly** the list below and nothing else. Speak Persian to the
+Owner's rule (2026-12-15, changed 2026-12-30): this hub makes **only** the outputs of the list below that the owner
+chose for this film (see «Which outputs»), and nothing else. Speak Persian to the
 owner; file names, commands and technical terms stay in English. Also follow `filmguard` and `video-qa`.
 Scripts are in `scripts/` (Python 3 + ffmpeg with libvmaf; Pillow, arabic_reshaper, python-bidi,
 faster-whisper). Run them with `PYTHONIOENCODING=utf-8`. No script overwrites a file.
@@ -49,6 +50,27 @@ and no backup is made elsewhere.
 | 7 | info forms (Word) | `..._INFO_INSTAGRAM_vNNN.docx` · `..._INFO_YOUTUBE_vNNN.docx` · `..._INFO_SITE_vNNN.docx` | from `references/publish_templates.md` |
 | 8 | clean-up | — | retain originals, dependencies and approved finals. Remove verified obsolete versions only |
 
+## Which outputs (owner's choice, 2026-12-30)
+
+Some films need no Instagram output, some only Instagram. The owner picks a group; every step below makes, checks
+and protects only what was picked.
+
+| What the owner types | Group | Outputs |
+|---|---|---|
+| `/cinatech-11-export یوتیوب و سایت` · `site` · `youtube` | `site` | 3 WEB film, 5 YouTube/site cover, 6 site teaser, 7 YouTube and site forms |
+| `/cinatech-11-export اینستاگرام` · `instagram` | `instagram` | 4 Instagram film, 4b parts (film over 3 minutes), 5 Instagram cover, 6 Instagram teaser, 7 Instagram form |
+| `/cinatech-11-export همه` · `all` · nothing typed and the owner says «همه» | `all` | both groups |
+| add `final_wm` | — | 2 full-quality watermarked film (not in any group; only when asked) |
+| `-<key>` after a group, e.g. `site -teaser_site` | — | drops one output (keys: `web instagram cover_web cover_instagram teaser teaser_site info_youtube info_site info_instagram`) |
+
+0 (titles) and 1 (FINAL without watermark, the archive master) are always made, and 8 (clean-up) always runs.
+When the owner typed nothing after the skill name, ask once in the form (row «خروجی‌ها»); never assume a group.
+The choice goes into `form.json` as `"outputs"` (text or list) and into `plan.json` as the resolved list
+`plan.outputs`; `export_film.py`, `teaser.py`, `covers.py`, `parts.py`, `check_exports.py` and `cleanup.py` follow it.
+**Later another group:** to add Instagram to an episode that already has the site group (or the reverse), fill the
+form with `"version": N` (the existing vNNN) and the new group. FINAL, titles and film check of that version are
+reused, only the missing outputs are made, and the check covers the whole version. Without `version` a new vNNN starts.
+
 Not made any more (owner's decision): SRT, cover prompts for Codex, publish texts beside the films, archive
 copies, a cost retrospective, an export report inside `11_export` (the report goes to `گزارش‌ها` only).
 
@@ -81,6 +103,8 @@ The owner types only `/cinatech-11-export` (or gives a folder). Never ask them t
 | # | مورد | مقدار پیش‌فرض | توضیح |
 |---|---|---|---|
 | ۰ | مسیر ذخیرهٔ خروجی‌ها | `...\EP01\11_export` | پوشهٔ خروجی خود همین قسمت |
+| ۰ب | خروجی‌ها | (آنچه مالک بعد از نام اسکیل نوشت، وگرنه ؟) | یوتیوب و سایت / اینستاگرام / همه؛ «+ final_wm» برای فیلم کامل باکیفیت با واترمارک؛ «- نام» برای حذف یک مورد |
+| ۰ج | کیفیت فیلم سایت و یوتیوب | سخت‌گیر | فقط با «یوتیوب و سایت»: سخت‌گیر = هیچ صحنه‌ای افت دیدنی ندارد / متعادل = حجم خیلی کمتر، صحنهٔ سخت ممکن است کمی افت کند |
 | ۱ | فایل فیلم نهایی | `...\<film>.mp4` | آخرین فیلم تأییدشده (۱۹۲۰×۱۰۸۰، مدت) |
 | ۲ | نوع اثر | سریال | سریال / فیلم تک |
 | ۳ | نام سریال | قصه‌های شب چله | |
@@ -97,8 +121,10 @@ The owner types only `/cinatech-11-export` (or gives a folder). Never ask them t
 
    Mark guesses with «(حدس)» and empty fields with «؟». Under the table: «اگر همه درست است بنویسید «اوکی». اگر نه، فقط شمارهٔ ردیف و مقدار درست را بنویسید، مثلاً: ۸: The Giggling Pumpkin». Show the whole table again after each correction.
 3. A new series code: ask once for code (2–5 capital letters), Persian and English series names and world colour; add it to `series_codes.json`.
-4. Save the answers as `form.json` in the scratchpad (`titles`: true/false, `credits`: list of lines), run
-   `python scripts/form.py plan form.json` and show its table (folder, version, every file name). Start after a yes.
+4. Save the answers as `form.json` in the scratchpad (`titles`: true/false, `credits`: list of lines,
+   `outputs`: row ۰ب, `web_quality`: row ۰ج `strict` or `balanced`, `version`: only when adding a group to an existing version), run
+   `python scripts/form.py plan form.json` and show its table (folder, version, every file that will be made and
+   the row «ساخته نمی‌شود»). Start after a yes.
 
 Naming: `CODE_S01_E01_<TYPE>_vNNN` (single film: `CODE_FILM_<TYPE>_vNNN`). Version = next free number in `11_export`.
 
@@ -114,16 +140,22 @@ Naming: `CODE_S01_E01_<TYPE>_vNNN` (single film: `CODE_FILM_<TYPE>_vNNN`). Versi
    FAIL stops the export: report the fault and where it comes from; fixing the film belongs to `cinatech-08-post`
    or `cinatech-09-sound`. Owner and coordinator watch the titled film once before the outputs.
 
-## Step 3 — the four films
+## Step 3 — the films
 
 `python scripts/export_film.py form.json` (long: run in the background). It refuses to start without a passed
-`film_check.json`. It writes outputs 1–4 and `QA_vNNN/plan.json`. The watermark rotates corners every 60 s
+`film_check.json`. It writes FINAL and only the chosen films (2 with `final_wm`, 3 with `site`, 4 with `instagram`)
+and `QA_vNNN/plan.json`. WEB (site/YouTube) is the smallest file without visible loss: `quality.py` searches CRF
+18–28 in 0.5 steps with x264 `preset veryslow` (H.264, plays in every browser) and keeps the highest CRF that passes
+the rule of row ۰ج: `strict` (default) = the worst of three samples still has VMAF ≥ 97; `balanced` = average ≥ 97 and
+no sample under 95. Measured on QC EP01 (2026-12-30): one hard scene holds `strict` at CRF 18.5 (≈ 591 MB of a
+713 MB FINAL; the old search gave CRF 18 ≈ 661 MB); `balanced` reaches CRF 23 (≈ 325 MB). `quality.json` records the rule, CRF, scores, expected MB
+and every CRF tried; report them to the owner. The watermark rotates corners every 60 s
 (BL→BR→TR→TL, 1.2 s cross-fades) and never covers the title cards (window from `titles.json`).
 Only 16:9 at 1080p or 2160p is accepted. Report the chosen CRF and bitrate, sizes and scores
 (`QA_vNNN/quality.json`). If the Instagram film cannot reach phone-VMAF 93 under 48 MB (`limited_by_size`), say so
 and ask before going below 720p.
 
-## Step 3b — Instagram parts (only when the film is longer than 3 minutes)
+## Step 3b — Instagram parts (only with `instagram`, and only when the film is longer than 3 minutes)
 
 Owner's rule (2026-12-19, changed 2026-12-21): a Reel must stay under 3 minutes, so a longer film is also delivered
 as parts, each one a whole Reel under 3 minutes. Use as few parts as possible: a 4-minute film becomes 2 parts
@@ -183,7 +215,11 @@ Steps:
 4. Check frames (opening, each cut, end) and run `transcribe.py` on the teaser to confirm no clipped words.
    If something is wrong, fix `cuts.json` and rebuild under a new name; the rejected teaser is deleted in the clean-up step.
 
-**Site teaser (owner's rule 2026-12-16):** after the Instagram teaser is approved, run the same command with
+Make only the teasers of the chosen groups: the Instagram teaser with `instagram`, the site teaser with `site`
+(`teaser.py` refuses a teaser that is not in the plan). With `site` alone, write `cuts.json` the same way and run
+only the `--site` command below.
+
+**Site teaser (owner's rule 2026-12-16):** after the Instagram teaser is approved (or directly, without `instagram`), run the same command with
 `--site` and the same `cuts.json` (and the same voice file, if any):
 `python scripts/teaser.py QA_vNNN/plan.json cuts.json --site [--vo ...]` → `_TEASER_SITE_vNNN_WM.mp4`.
 Same three parts in 16:9: opening card, the cuts as whole frames (`x` and `mode` are ignored), the films'
@@ -193,13 +229,14 @@ under 10 MB. Look at its contact sheet too.
 ## Step 6 — covers
 
 Look at frames of `FINAL` (a clear face, the main character, no motion blur, no AI fault, nothing from the ending),
-then `python scripts/covers.py QA_vNNN/plan.json --ig-t <s> --ig-x <0..1> --web-t <s>`:
+then `python scripts/covers.py QA_vNNN/plan.json --ig-t <s> --ig-x <0..1> --web-t <s>` (give `--ig-t/--ig-x` only
+with `instagram` and `--web-t` only with `site`; only the covers in the plan are made):
 - `_COVER_INSTAGRAM_vNNN.jpg` 1080×1920 (Reels cover); the title block stays inside the middle 4:5 so the grid crop shows it.
 - `_COVER_YOUTUBE_SITE_vNNN.jpg` 1280×720, under 2 MB (YouTube's limit); the same file is used on the site.
 Text on both: series name, «فصل n · قسمت n», episode name (gold), CinaTech mark. Look at both; if a face is
 covered, pick another second and make them again under the next version name.
 
-## Step 7 — the three Word info forms
+## Step 7 — the Word info forms (only those of the chosen groups)
 
 Draft each as Markdown in the scratchpad from `references/publish_templates.md`, then
 `python scripts/to_word.py <draft.md> <11_export>\<name>.docx` (names from `plan.json`):
@@ -210,7 +247,8 @@ Kids' content: Made for kids = Yes. Never write «به‌زودی» or how many 
 
 ## Step 8 — final check
 
-`python scripts/check_exports.py QA_vNNN/plan.json` → `QA_vNNN/qa.json`: every output present, sizes and limits
+`python scripts/check_exports.py QA_vNNN/plan.json` → `QA_vNNN/qa.json` (only the outputs in `plan.outputs`; the watermark corners are
+checked on FINAL_WM, or on WEB or the Instagram film when there is no FINAL_WM): every output present, sizes and limits
 (both teasers under 10 MB, Instagram ≤ 50 MB, WEB smaller than FINAL_WM, cover sizes; for a film longer than 3 minutes every part present, consecutive, each under 3 minutes, under 20 MB, with its cover), loudness, lengths equal,
 watermark corners against `assets/samples`, a contact sheet of each teaser, and no extra file of this version in `11_export`.
 Look at every image yourself. Tell the owner what to watch and approve. This hub never uploads anything; the owner

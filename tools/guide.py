@@ -70,6 +70,78 @@ if "--commands" in sys.argv:   # separate Word file: only the command list of ou
         "- بعد از دستور، خواسته‌تان را به زبان عادی بنویسید؛ مثلا `/novarvand-Thesis-TopicSearch ارشد مدیریت ورزشی، روش کمی`.",
         "- چند مرحله را می‌توانید در یک پیام بنویسید و بگویید «به ترتیب انجام بده»؛ فقط سر هزینه، ارسال آنلاین و انتخاب‌های شما می‌ایستد.",
         "- توضیح کامل هر مسیر در `راهنمای_جامع.docx` است.",""]+[l.replace("### ","## ",1) for l in own_commands().split("\n")])
+LOCAL_ONLY=False
+if "--own" in sys.argv:   # full guide of our own skills, built on this computer (real paths + list of reports); not committed
+    LOCAL_ONLY=True
+    NAME="راهنمای_کامل_اسکیل‌های_خودمان.docx"; TITLE="راهنمای کامل اسکیل‌های خودمان (Claude و Codex)"
+    g=os.path.join(ROOT,"1_Guides"); out=os.path.join(g if os.path.isdir(g) else os.path.join(SYS,"docs"),NAME)
+    HOME=os.path.expanduser("~"); CS=os.path.join(HOME,".claude","skills"); XS=os.path.join(HOME,".codex","skills")
+    cl=tuple(reg.get("codex_links",[])); sysk=set(reg.get("system",[]))
+    own=sorted(n for n in os.listdir(os.path.join(SYS,"my-skills")) if os.path.isfile(os.path.join(SYS,"my-skills",n,"SKILL.md")))
+    extra={"account-handoff":"نگه‌داشتن وضعیت هر پروژه در STATUS.md برای ادامهٔ کار در اکانت، چت یا کامپیوتر دیگر.",
+           "skill-manager":"افزودن، بایگانی، بازگرداندن و بررسی اسکیل‌ها و ساخت دستهٔ تازه."}
+    def desc(n):
+        s=reg["skills"].get(n,{}).get("fa") or extra.get(n)
+        if s: return s
+        m=re.search(r'^description:\s*"?(.+?)"?\s*$',io.open(os.path.join(SYS,"my-skills",n,"SKILL.md"),encoding="utf-8").read(),re.M)
+        return (m.group(1)[:220]+"…") if m else ""
+    def files(n,sub):
+        d=os.path.join(SYS,"my-skills",n,sub)
+        return sorted(f for f in os.listdir(d) if not f.startswith(("__","test_"))) if os.path.isdir(d) else []
+    groups=[("سیناتک: فیلم با هوش مصنوعی، مرحله به مرحله",lambda n:n.startswith("cinatech-") and "-tool-" not in n),
+            ("سیناتک: ابزارهای کمکی",lambda n:n.startswith("cinatech-tool-")),
+            ("فیلم: کنترل تداوم، بازسازی نما و تدوین",lambda n:n in ("filmguard","shot-reconstruction","davinci-cinematic-edit","frame-continuity-review") or n.startswith(("locked-set-","blender-","higgsfield"))),
+            ("فانوس موشن",lambda n:n.startswith("fanoos-Motion-")),
+            ("نوآروند: مقاله، پایان‌نامه و کتاب",lambda n:n.split("-")[1:2] in (["Article"],["Thesis"],["Book"]) and n.startswith("novarvand-")),
+            ("نوآروند: موشن‌گرافیک، فرانت، بک‌اند و اپ",lambda n:n.split("-")[1:2] in (["Motion"],["Frontend"],["Backend"],["App"]) and n.startswith("novarvand-")),
+            ("نوآروند: مالی، بازاریابی و موسیقی",lambda n:n.startswith("novarvand-")),
+            ("نگه‌داری سیستم",lambda n:n in sysk),
+            ("اسکیل‌های دیگر خودمان",lambda n:True)]
+    L=["# "+TITLE,"",f"به‌روز شده در {datetime.date.today().isoformat()} روی همین کامپیوتر. در این فایل همهٔ {FAD(len(own))} اسکیلی که خودمان ساخته‌ایم آمده است: کار هر کدام، دستور آن در Claude و Codex، ابزارهایش و مسیر فایل‌هایش.","","[[TOC]]","",
+       "## کجا هستند","",
+       tab(["چه چیزی","مسیر"],[["مخزن گیت‌هاب (همگام با همهٔ کامپیوترها)","`https://github.com/mohammadsedighimanesh/Skill`"],
+           ["سیستم (همان مخزن)",f"`{SYS}`"],["نسخهٔ اصلی اسکیل‌های خودمان (فقط این‌جا ویرایش شود)",f"`{os.path.join(SYS,'my-skills')}`"],
+           ["اسکیل‌های نصب‌شده برای Claude",f"`{CS}`"],["اسکیل‌های Codex (پیوند به همان پوشهٔ Claude)",f"`{XS}`"],
+           ["قانون مسیریابی Claude",f"`{os.path.join(HOME,'.claude','CLAUDE.md')}`"],["قانون مسیریابی Codex",f"`{os.path.join(HOME,'.codex','AGENTS.md')}`"],
+           ["فهرست همهٔ اسکیل‌ها و هاب‌ها",f"`{os.path.join(SYS,'registry.json')}`"],["بایگانی (اسکیل پاک نمی‌شود، این‌جا می‌رود)",f"`{os.path.join(ROOT,'5_Archive')}`"],
+           ["راهنماها (Word)",f"`{os.path.join(ROOT,'1_Guides')}`"],["گزارش‌ها و پروندهٔ پروژه",f"`{os.path.join(ROOT,'گزارش‌ها')}`"]]),"",
+       "## در Claude چطور استفاده کنیم","",
+       "- در Claude Code (برنامهٔ دسکتاپ، بخش Code، یا `claude` در ترمینال) نام اسکیل را با `/` بنویسید و بعد خواسته‌تان را به زبان عادی، مثلا `/cinatech-11-export اینستاگرام` یا `/novarvand-Thesis-TopicSearch ارشد مدیریت ورزشی`.",
+       "- لازم نیست نام را بدانید: اگر کار را توضیح دهید، قانون مسیریابی در `CLAUDE.md` هاب درست را خودش باز می‌کند (مثلا «فیلم» → `film-studio`، «سیناتک» → `cinatech-00-studio`).",
+       "- برای کار طولانی یک پوشهٔ پروژه انتخاب کنید تا گزارش‌ها و `STATUS.md` در همان پوشه بماند.",
+       "- چند مرحله را در یک پیام بنویسید و بگویید «به ترتیب انجام بده»؛ فقط سر هزینه، ارسال آنلاین و انتخاب‌های شما می‌ایستد.",
+       "- بعد از هر به‌روزرسانی، Claude را یک بار ببندید و باز کنید.","",
+       "## در Codex چطور استفاده کنیم","",
+       "- در Codex (برنامه یا `codex` در ترمینال) به‌جای `/` علامت `$` بگذارید: `$cinatech-11-export اینستاگرام`. فهرست اسکیل‌ها با تایپ `$` باز می‌شود.",
+       "- Codex فقط پوشهٔ خودش را می‌بیند؛ اسکیل‌های خودمان در آن پیوند (junction) به همان پوشهٔ Claude هستند، پس هر تغییر در هر دو یکی است.",
+       "- اسکیلی که در جدول‌ها «از راه هاب» دارد، پیوند مستقیم ندارد: نامش را در پیام بیاورید یا هاب آن را صدا بزنید؛ Codex فایل `SKILL.md` آن را از پوشهٔ Claude می‌خواند.",
+       "- قانون مسیریابی Codex در `AGENTS.md` همان قانون Claude است؛ گزارش‌ها هم همان قواعد را دارند.",
+       "- بعد از هر به‌روزرسانی، Codex را یک بار ببندید و باز کنید.","",
+       "## به‌روزرسانی این کامپیوتر از گیت‌هاب","",
+       "در PowerShell، هر دستور جدا:","",
+       f"1. `cd {SYS}`","2. `git pull`","3. `python install.py --target both --update-own`","4. `python tools/build.py --check` (باید «ok» بدهد)","",
+       "نسخهٔ قبلی هر اسکیلی که عوض شده به `skills_backup` کنار پوشهٔ اسکیل‌ها می‌رود و پاک نمی‌شود.",""]
+    left=list(own)
+    for title,f in groups:
+        names=[n for n in left if f(n)]
+        if not names: continue
+        left=[n for n in left if n not in names]
+        L+=[f"## {title}","",tab(["اسکیل","Claude","Codex"],[[n,f"`/{n}`",f"`${n}`" if (n.startswith(cl) or n in sysk) else "از راه هاب"] for n in names]),""]
+        for n in names:
+            sc,rf=files(n,"scripts"),files(n,"references")
+            L+=[f"### {n}","",desc(n),"",
+                f"- در Claude: `/{n}` و بعد خواسته‌تان",
+                f"- در Codex: "+(f"`${n}`" if (n.startswith(cl) or n in sysk) else f"از راه هاب، یا بنویسید «اسکیل {n} را بخوان و اجرا کن»"),
+                f"- نسخهٔ اصلی: `{os.path.join(SYS,'my-skills',n)}`",f"- نصب‌شده: `{os.path.join(CS,n)}`"]
+            if sc: L.append("- اسکریپت‌ها ("+FAD(len(sc))+"): "+"، ".join(f"`{x}`" for x in sc[:18])+(" …" if len(sc)>18 else ""))
+            if rf: L.append("- مرجع‌ها ("+FAD(len(rf))+"): "+"، ".join(f"`{x}`" for x in rf[:12])+(" …" if len(rf)>12 else ""))
+            L.append("")
+    rd=os.path.join(ROOT,"گزارش‌ها")
+    if os.path.isdir(rd):
+        reps=sorted(f for f in os.listdir(rd) if re.match(r"\d{4}-\d{2}-\d{2}_\d{4}_",f))
+        L+=["## گزارش‌هایی که تا امروز نوشته‌ایم","",f"همه در `{rd}`. پروندهٔ پیوستهٔ کار: `پرونده_پروژه.md` در همان پوشه.","",
+            tab(["تاریخ","ساعت","موضوع"],[[f[:10],f[11:13]+":"+f[13:15],os.path.splitext(f[16:])[0].replace("_"," ")] for f in reps]),""]
+    md="\n".join(L)
 FA="۰۱۲۳۴۵۶۷۸۹"; fa=lambda n:"".join(FA[int(d)] for d in str(n))
 d=Document()
 sec=d.sections[0]; sec.left_margin=sec.right_margin=Cm(1.8); sec.top_margin=sec.bottom_margin=Cm(1.8)
@@ -237,5 +309,5 @@ while i<len(lines):
 d.core_properties.title=TITLE; d.core_properties.author="SkillClaude"
 os.makedirs(os.path.dirname(out),exist_ok=True); d.save(out); print(out)
 g=os.path.join(ROOT,"1_Guides")
-if os.path.isdir(g): shutil.copyfile(out,os.path.join(g,NAME)); print(os.path.join(g,NAME))
+if os.path.isdir(g) and not LOCAL_ONLY: shutil.copyfile(out,os.path.join(g,NAME)); print(os.path.join(g,NAME))
 

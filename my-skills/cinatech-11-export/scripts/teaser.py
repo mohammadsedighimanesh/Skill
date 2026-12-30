@@ -82,7 +82,10 @@ def main():
     out_dir = Path(plan["out_dir"])
     n = plan["names"]
     src = out_dir / n["final"]
-    dst = out_dir / n["teaser_site" if a.site else "teaser"]
+    key = "teaser_site" if a.site else "teaser"
+    if key not in plan.get("outputs", C.OUTPUTS):
+        sys.exit(f"{key} is not in this plan's outputs (owner's choice); nothing was made.")
+    dst = out_dir / n[key]
     if dst.exists():
         sys.exit(f"Already exists, nothing was changed: {dst}")
     cj = json.loads(Path(a.cuts).read_text(encoding="utf-8"))

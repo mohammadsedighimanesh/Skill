@@ -40,6 +40,8 @@ def load(plan_path):
     pj = json.loads(Path(plan_path).read_text(encoding="utf-8"))
     form, plan = pj["form"], pj["plan"]
     out, n = Path(plan["out_dir"]), plan["names"]
+    if "instagram" not in plan.get("outputs", C.OUTPUTS):
+        sys.exit("Instagram is not in this plan's outputs (owner's choice): no parts are made.")
     return form, plan, out, n, out / n["final"], out / n["qa_dir"]
 
 

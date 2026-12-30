@@ -23,11 +23,12 @@ FADE = 1.2
 START = 0.8
 
 
-def render(src, dst, height, video, audio, wm_start=START, wm_end=None):
+def render(src, dst, height, video, audio, wm_start=START, wm_end=None, x264=None):
     """Watermark shows from wm_start to wm_end (default: whole film). Corners change every HOLD s from wm_start.
     video: {"crf": n} (one pass) or {"kbps": n} (two-pass, exact size); a bare int means CRF."""
     if isinstance(video, int):
         video = {"crf": video}
+    x264 = x264 or Q.X264
     info = C.probe(src)
     fps, duration = info["fps"], info["duration"]
     wm_end = duration if wm_end is None else min(wm_end, duration)
@@ -63,7 +64,7 @@ def render(src, dst, height, video, audio, wm_start=START, wm_end=None):
         for f in Path(log).parent.glob(Path(log).name + "*"):
             f.unlink()
     else:
-        subprocess.run(cmd + ["-map", "0:a?", *Q.X264, "-crf", str(video["crf"]), *tags, *audio,
+        subprocess.run(cmd + ["-map", "0:a?", *x264, "-crf", str(video["crf"]), *tags, *audio,
                               "-movflags", "+faststart", str(dst)], check=True)
     print(f"\n{Path(dst).name}: {Path(dst).stat().st_size / 1e6:.0f} MB")
 
@@ -71,8 +72,8 @@ def render(src, dst, height, video, audio, wm_start=START, wm_end=None):
 FULL_CRF = 16   # output 2: full film with watermark at full quality (VMAF ~98.6 on EP01)
 
 
-def all_watermarked(final, full, web, insta, wm_start=START, wm_end=None):
-    """The three watermarked films (owner's list, 2026-12-15):
+def all_watermarked(final, full, web, insta, wm_start=START, wm_end=None, web_rule="strict"):
+    """The watermarked films (owner's list, 2026-12-15); a path that is None is not made (owner's choice, 2026-12-30):
     2. full: same height, CRF 16 (full quality), audio copied.
     3. web (site + YouTube): same height, highest CRF with VMAF >= 97 on samples (smallest file
        without visible loss), audio copied.
@@ -82,21 +83,30 @@ def all_watermarked(final, full, web, insta, wm_start=START, wm_end=None):
     info = C.probe(final)
     height = info["height"]
     for path in (full, web, insta):
-        if Path(path).exists():
+        if path and Path(path).exists():
             sys.exit(f"Already exists, nothing was changed: {path}")
     skip = (wm_start, wm_end or info["duration"])
-    yt = Q.pick_crf(final, skip=skip)
-    print(f"site/YouTube: CRF {yt['crf']} (VMAF {yt['vmaf']})", flush=True)
-    # A film that fits one Reel (3 minutes or less) is aimed under 20 MB; a longer one keeps the 48 MB limit
-    # and is also cut into parts by parts.py.
-    ig_max = Q.IG_SHORT_MAX_MB if info["duration"] <= 180 else Q.IG_MAX_MB
-    ig = Q.pick_bitrate(final, 1280, 720, ig_max, Q.IG_AUDIO_K, skip=skip)
-    print(f"Instagram: {ig['kbps']} kb/s, about {ig['expected_mb']} MB (phone VMAF {ig['phone_vmaf']})", flush=True)
-    render(final, full, height, {"crf": FULL_CRF}, ["-c:a", "copy"], wm_start, wm_end)
-    render(final, web, height, {"crf": yt["crf"]}, ["-c:a", "copy"], wm_start, wm_end)
-    render(final, insta, 720, {"kbps": ig["kbps"]},
-           ["-c:a", "aac", "-b:a", f"{Q.IG_AUDIO_K}k", "-ar", "48000"], wm_start, wm_end)
-    return {"full": {"crf": FULL_CRF}, "web": yt, "instagram": ig}
+    res = {}
+    if web:
+        yt = Q.pick_crf(final, skip=skip, rule=web_rule)
+        print(f"site/YouTube: CRF {yt['crf']} (VMAF {yt['vmaf']}, about {yt.get('expected_mb')} MB)", flush=True)
+        res["web"] = yt
+    if insta:
+        # A film that fits one Reel (3 minutes or less) is aimed under 20 MB; a longer one keeps the 48 MB limit
+        # and is also cut into parts by parts.py.
+        ig_max = Q.IG_SHORT_MAX_MB if info["duration"] <= 180 else Q.IG_MAX_MB
+        ig = Q.pick_bitrate(final, 1280, 720, ig_max, Q.IG_AUDIO_K, skip=skip)
+        print(f"Instagram: {ig['kbps']} kb/s, about {ig['expected_mb']} MB (phone VMAF {ig['phone_vmaf']})", flush=True)
+        res["instagram"] = ig
+    if full:
+        render(final, full, height, {"crf": FULL_CRF}, ["-c:a", "copy"], wm_start, wm_end)
+        res["full"] = {"crf": FULL_CRF}
+    if web:
+        render(final, web, height, {"crf": yt["crf"]}, ["-c:a", "copy"], wm_start, wm_end, x264=Q.X264_WEB)
+    if insta:
+        render(final, insta, 720, {"kbps": ig["kbps"]},
+               ["-c:a", "aac", "-b:a", f"{Q.IG_AUDIO_K}k", "-ar", "48000"], wm_start, wm_end)
+    return res
 
 
 def main():

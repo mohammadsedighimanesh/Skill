@@ -39,7 +39,7 @@ def protected(root):
         out = Path(pl["out_dir"])
         pj = plans[-1].parent / "parts.json"
         extra = [x for p_ in json.loads(pj.read_text(encoding="utf-8"))["parts"] for x in (p_["file"], p_["cover"])] if pj.exists() else []
-        for k in [*C.OUTPUTS, *extra]:
+        for k in [*pl.get("outputs", C.OUTPUTS), *extra]:
             f = out / (pl["names"][k] if k in pl["names"] else k)
             if f.exists() and root in f.resolve().parents:
                 keep.add(rel(root, f.resolve()))

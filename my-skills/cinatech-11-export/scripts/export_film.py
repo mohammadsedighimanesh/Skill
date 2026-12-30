@@ -1,13 +1,14 @@
-r"""Make the four film outputs from a confirmed plan, after titles.py and film_check.py.
+r"""Make the film outputs the owner chose, from a confirmed plan, after titles.py and film_check.py.
 
   python export_film.py form.json
 
 Source: the titled film from titles.py (<QA_vNNN>/titles/titled.mp4); stops if it is missing.
 1. FINAL: full film without watermark; picture copied when it is H.264 yuv420p,
    audio loudness-normalised to -14 LUFS / true peak below -1 (AAC 320k, 48 kHz).
-2. FINAL_WM: full quality with the rotating watermark.
-3. WEB_WM: site + YouTube, watermark, smallest file without visible loss.
-4. INSTAGRAM_WM: 720p, watermark, small file (never over 48 MB).
+2. FINAL_WM: full quality with the rotating watermark (only when "final_wm" is in plan outputs).
+3. WEB_WM: site + YouTube, watermark, smallest file without visible loss (only with "site").
+4. INSTAGRAM_WM: 720p, watermark, small file, never over 48 MB (only with "instagram").
+FINAL is always made.
 The watermark window comes from titles.json (never on the title cards). Never overwrites.
 """
 import json
@@ -60,18 +61,26 @@ def main():
     if not fc.exists() or json.loads(fc.read_text(encoding="utf-8"))["verdict"] == "FAIL":
         sys.exit("film_check.py has not passed; fix the film first (or get the owner's yes and set verdict by hand).")
     final = out / n["final"]
-    make_final(titles["titled"], final)
+    todo = p["new_outputs"] if p.get("new_outputs") is not None else p["outputs"]
+    if p.get("new_outputs") is not None and final.exists():
+        print(f"{final.name}: kept (adding {todo} to v{p['version']:03d})")
+    else:
+        make_final(titles["titled"], final)
     win = {"wm_start": titles["wm_start"], "wm_end": titles["wm_end"]}
     for k in ("wm_start", "wm_end"):
         if form.get(k) is not None:
             win[k] = form[k]
     print(f"watermark window: {win}")
-    q = W.all_watermarked(final, out / n["final_wm"], out / n["web"], out / n["instagram"],
-                          win["wm_start"], win.get("wm_end"))
-    (qa / "quality.json").write_text(json.dumps(q, indent=1), encoding="utf-8")
-    print(json.dumps({"final": str(final), "final_wm": str(out / n["final_wm"]), "web": str(out / n["web"]),
-                      "instagram": str(out / n["instagram"]),
-                      "plan": str(qa / "plan.json")}, ensure_ascii=False, indent=2))
+    outs = p["outputs"]
+    films = {k: (out / n[k] if k in todo else None) for k in ("final_wm", "web", "instagram")}
+    q = W.all_watermarked(final, films["final_wm"], films["web"], films["instagram"],
+                          win["wm_start"], win.get("wm_end"), web_rule=form.get("web_quality", "strict"))
+    qf = qa / "quality.json"
+    if qf.exists():  # keep the scores of the outputs made earlier in this version
+        q = {**json.loads(qf.read_text(encoding="utf-8")), **q}
+    qf.write_text(json.dumps(q, indent=1), encoding="utf-8")
+    made = {"final": str(final), **{k: str(v) for k, v in films.items() if v}}
+    print(json.dumps({**made, "outputs": outs, "plan": str(qa / "plan.json")}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

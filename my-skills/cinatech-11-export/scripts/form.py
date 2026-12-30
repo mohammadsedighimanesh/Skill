@@ -6,6 +6,12 @@ r"""Pre-fill the export form and show the plan.
 form.json keys: src, kind (series|film), code, series_fa, series_en, season, episode,
 title_fa, title_en, kids (bool), teaser_voice (film|local|elevenlabs|file), voice_file,
 titles (bool: add opening title and end credits, default true), credits (list of "نقش: نام" lines),
+outputs = which outputs to make (owner's rule 2026-12-30): "site" (YouTube + website), "instagram", "all",
+  or a list such as ["site", "-teaser_site", "final_wm"]; the titled FINAL without watermark is always made,
+  FINAL_WM (full quality with watermark) only when named. A form without "outputs" makes every output (old behaviour).
+web_quality = "strict" (default: every sample VMAF >= 97) or "balanced" (average >= 97, none under 95): smaller WEB file.
+version = (optional) add outputs to an existing export version instead of starting a new one: the titled FINAL,
+  titles and film check of that version are reused and only the outputs it does not have yet are made.
 out_dir = the folder where every output is saved: the episode's own 11_export folder
 (<episode folder>\11_export). Nothing is saved anywhere else.
 """
@@ -56,7 +62,7 @@ def guess(arg):
     form = {"src": str(src) if src else None, "kind": "series", "code": None, "series_fa": None,
             "series_en": None, "season": 1, "episode": None, "title_fa": None, "title_en": None,
             "kids": None, "teaser_voice": "film", "voice_file": None, "titles": True,
-            "credits": ["ساخت: سیناتک"]}
+            "credits": ["ساخت: سیناتک"], "outputs": "all"}
     if src:
         root, code = series_root_of(src)
         if code:
@@ -106,11 +112,15 @@ def plan(form):
     for k, fa in (("title_fa", "نام فارسی"), ("title_en", "نام انگلیسی")):
         if not form.get(k):
             problems.append(f"{fa} خالی است.")
+    if form.get("web_quality", "strict") not in ("strict", "balanced"):
+        problems.append("کیفیت فیلم سایت یکی از strict (پیش‌فرض) یا balanced است.")
     voice = form.get("teaser_voice", "film")
     if voice not in ("film", "local", "elevenlabs", "file"):
         problems.append("صدای تیزر یکی از film / local / elevenlabs / file است.")
     if voice == "file" and not (form.get("voice_file") and Path(form["voice_file"]).exists()):
         problems.append("برای «فایل خودم» مسیر فایل صدا لازم است و باید وجود داشته باشد.")
+    outputs, bad = C.resolve_outputs(form.get("outputs"))
+    problems += bad
     season = None if film else form.get("season", 1)
     episode = None if film else form.get("episode")
     if form.get("out_dir"):
@@ -122,14 +132,32 @@ def plan(form):
     else:
         out_dir = episode_root_of(src) / "11_export"
     base = C.base_name(code or "XX", season, episode)
-    ver = C.next_version(out_dir, base)
+    new_outputs = None
+    if form.get("version"):  # add outputs to an existing version (owner's rule 2026-12-30)
+        ver = int(form["version"])
+        old = out_dir / f"QA_v{ver:03d}" / "plan.json"
+        if not old.exists():
+            problems.append(f"نسخهٔ v{ver:03d} در این پوشه پیدا نشد ({old}).")
+        else:
+            prev = json.loads(old.read_text(encoding="utf-8"))["plan"].get("outputs", C.OUTPUTS)
+            new_outputs = [k for k in outputs if k not in prev]
+            outputs = [k for k in C.OUTPUTS if k in prev or k in outputs]
+            if not new_outputs:
+                problems.append(f"همهٔ خروجی‌های خواسته‌شده در v{ver:03d} از قبل هست؛ چیزی برای ساختن نمانده.")
+            if not (out_dir / C.names(base, ver)["final"]).exists():
+                problems.append(f"فیلم FINAL نسخهٔ v{ver:03d} پیدا نشد؛ آن را دوباره از ابتدا بسازید.")
+    else:
+        ver = C.next_version(out_dir, base)
     info = C.probe(src) if src.exists() else {}
     if info and not (info["width"] * 9 == info["height"] * 16 and info["height"] in (1080, 2160)):
         problems.append(f"فیلم باید ۱۶:۹ با ۱۰۸۰ یا ۲۱۶۰ باشد؛ این فایل {info['width']}×{info['height']} است.")
     known = C.load_codes()["series"]
     new_code = bool(code) and code not in known
+    dur = info.get("duration") or 0
     return {"ok": not problems, "problems": problems, "out_dir": str(out_dir), "base": base,
-            "version": ver, "names": C.names(base, ver), "src_info": info, "new_series_code": new_code}
+            "version": ver, "names": C.names(base, ver), "outputs": outputs, "new_outputs": new_outputs,
+            "instagram_parts": "instagram" in outputs and dur > 180,
+            "src_info": info, "new_series_code": new_code}
 
 
 def table(p):
@@ -141,7 +169,15 @@ def table(p):
               "teaser_site": "۶. تیزر سایت (افقی)، زیر ۱۰ مگابایت",
               "info_instagram": "۷. فرم اطلاعات اینستاگرام", "info_youtube": "۷. فرم اطلاعات یوتیوب",
               "info_site": "۷. فرم اطلاعات سایت"}
-    rows += [(labels[k], p["names"][k]) for k in labels]
+    outs = p.get("outputs", C.OUTPUTS)
+    fresh = p.get("new_outputs")
+    rows += [(labels[k] + ("" if fresh is None or k in fresh else " (از قبل هست)"), p["names"][k])
+             for k in labels if k in outs]
+    if p.get("instagram_parts"):
+        rows.append(("۴ب. بخش‌های اینستاگرام (فیلم بلندتر از ۳ دقیقه)", f"{p['base']}_INSTAGRAM_P01ofNN_v{p['version']:03d}_WM.mp4 …"))
+    skipped = [labels[k] for k in labels if k not in outs]
+    if skipped:
+        rows.append(("ساخته نمی‌شود (انتخاب شما)", " · ".join(s.split(". ", 1)[-1] for s in skipped)))
     out = "| مورد | مقدار |\n|---|---|\n" + "\n".join(f"| {a} | `{b}` |" for a, b in rows)
     if p["problems"]:
         out += "\n\nمشکل‌ها:\n" + "\n".join(f"- {x}" for x in p["problems"])
