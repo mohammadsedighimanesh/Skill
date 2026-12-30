@@ -39,6 +39,9 @@ def copy_dir(src, dst, dry):
     return "installed"
 
 
+LOCAL_FILES = ("local-tools.json",)
+
+
 def same_tree(a, b):
     """True when every file of the package copy a is present and identical in b."""
     import filecmp
@@ -81,6 +84,9 @@ def update_own(src, dst, dry):
         os.makedirs(os.path.dirname(bak), exist_ok=True)
         shutil.move(dst, bak)
         shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", ".github", "node_modules", "__pycache__"))
+        for f in LOCAL_FILES:         # this computer's own tool paths survive an update
+            if os.path.isfile(os.path.join(bak, f)) and not os.path.exists(os.path.join(dst, f)):
+                shutil.copy2(os.path.join(bak, f), os.path.join(dst, f))
     return "installed (updated, old copy kept in skills_backup)"
 
 

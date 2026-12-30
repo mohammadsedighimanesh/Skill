@@ -20,4 +20,5 @@ if __name__ == "__main__":
         sys.exit(f"Already exists, nothing was changed: {dst}")
     m.USE_HEADING_STYLES = True
     m.convert(str(src), str(dst))
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Persian names on a cp1252 console
     print(dst)
