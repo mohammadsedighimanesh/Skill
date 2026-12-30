@@ -49,7 +49,7 @@ def same_tree(a, b):
             y = os.path.join(b, os.path.relpath(x, a))
             if not os.path.isfile(y):
                 return False
-            if f == "SKILL.md":       # localise() rewrites paths in the installed copy
+            if f == "SKILL.md" and root == a:   # localise() rewrites only the top SKILL.md; nested ones must match
                 continue
             if not filecmp.cmp(x, y, shallow=False):
                 return False
