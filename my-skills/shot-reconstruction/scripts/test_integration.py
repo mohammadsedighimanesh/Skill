@@ -51,11 +51,24 @@ class Checks(unittest.TestCase):
         pk=dict(files=[dict(role="image",sha256="x",approved=True,subjects=[dict(id="King",neutral=True)])],
                 cast=[dict(id="King",span=[1,120],start=["A","load"],end=["A","none"],ref="x"),
                       dict(id="Walker",span=[1,24],start=["A","none"],end=["A","none"],near=False,description="walker")],shot="T",sequence="S")
+        # A distant walker's description alone cannot replace the identity file.
         data=[dict(scene="S",shot="T",moment=m,entity=c["id"],in_picture="yes",state="A",holding=c[m][1],event="drop") for c in pk["cast"] for m in ("start","end")]
         def check():
             with patch("lock_cast.records",side_effect=[data,[dict(asset_id=k) for k in ("King","Walker")]]):
                 lc.cast_check(pk,self.p,motion(),"walker")
+        with self.assertRaisesRegex(ValueError, "independent"):
+            check()
+        pk["cast"][1]["ref"]="y"
+        pk["files"].append(dict(role="image",sha256="y",approved=True,subjects=[dict(id="Walker",neutral=True)]))
         check()
+        pk["files"][0]["subjects"].append(dict(id="Walker",neutral=True))
+        with self.assertRaisesRegex(ValueError, "single-subject"):
+            check()
+        pk["files"][0]["subjects"].pop()
+        pk["files"][0]["guide_frame"]=1
+        with self.assertRaisesRegex(ValueError, "separate"):
+            check()
+        pk["files"][0]["guide_frame"]=None
         data[1]["event"]=""
         with self.assertRaises(ValueError):check()
         data[1]["event"]="drop"
@@ -63,6 +76,45 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError):check()
         pk["cast"].pop()
         with self.assertRaises(ValueError):check()
+    def test_separate_images(self):
+        d = motion()
+        shots = [dict(from_f=1, board_frames=[1, 13, 24]), dict(from_f=25, board_frames=[25, 120])]
+        images = [dict(role="image", sha256=str(i), media_id=f"id{i}", tag=f"@Image{i}",
+                       frame=n, guide_frame=n) for i, n in enumerate([None, None, 1, 13, 24, 25, 120], 1)]
+        pk = dict(shots=shots, files=images)
+        lc.separate_inputs(pk, d)
+        auto = dict(d, cuts=[], camera=[[0, 0, 0, 0]] * 24 + [[2, 0, 0, 0]] * 96)
+        lc.separate_inputs(pk, auto)
+        for change in (
+            lambda p: p["files"][0].update(subjects=[dict(id="King"), dict(id="Walker")]),
+            lambda p: p["files"].pop(3),
+            lambda p: p["files"][3].update(sha256="1"),
+            lambda p: p["files"][3].update(media_id="id1"),
+            lambda p: p["files"][3].update(tag="@Image6"),
+            lambda p: p["files"][3].update(frame=1),
+            lambda p: p["files"][3].update(guide_frame=None),
+            lambda p: p["shots"][0].pop("board_frames"),
+            lambda p: p["shots"][0].update(board_frames=[1, 24, 13]),
+            lambda p: p["shots"][0].update(board_frames=[1, 24]),
+            lambda p: p["shots"][1].update(board_frames=[24, 25, 120]),
+        ):
+            trial = copy.deepcopy(pk)
+            change(trial)
+            with self.subTest(trial=trial), self.assertRaises(ValueError):
+                lc.separate_inputs(trial, d)
+        images[-2]["also_frames"] = [120]
+        images.pop()
+        lc.separate_inputs(pk, d)
+
+    def test_single_shot_anchors(self):
+        pk = dict(shots=[dict(from_f=101)], files=[
+            dict(role="image", sha256=str(i), tag=f"@image{i}", guide_frame=i, frame=n)
+            for i, n in enumerate([101, 102], 1)])
+        lc.separate_inputs(pk, dict(start=101, end=102))
+        pk["files"].pop()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            lc.separate_inputs(pk, dict(start=101, end=102))
+
     def test_ticket(self):
         db=sqlite3.connect(":memory:");self.addCleanup(db.close)
         def op(action,key="one",h="hash",receipt=None):

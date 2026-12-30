@@ -56,7 +56,6 @@ def cast_check(pk, root, d, prompt):
     cast={c["id"]:c for c in pk["cast"]}
     if not wanted or set(cast)!=wanted or len(cast)!=len(pk["cast"]):
         raise ValueError("cast missing, extra or duplicate: "+str(wanted^set(cast)))
-    used={}
     pending=[]
     for k,c in cast.items():
         if ids.count(k)!=1: raise ValueError(k+" asset missing or duplicated")
@@ -70,18 +69,17 @@ def cast_check(pk, root, d, prompt):
             if prior and prior!=pair and not r.get("event"): raise ValueError(k+" unexplained transition")
             prior=pair
             ref=c.get(moment+"_ref",c.get("ref"))
-            if not ref:
-                if c.get("near") is not False or not c.get("description") or c["description"] not in prompt:
-                    raise ValueError(k+" needs a matching reference")
-                continue
+            if not ref or ref not in cards:
+                raise ValueError(k+" needs an independent character sheet")
             card=cards[ref]
+            if (card.get("anchor") or card.get("guide_frame") is not None or
+                card.get("frame") is not None or
+                {s.get("id") for s in card.get("subjects", [])} != {k}):
+                raise ValueError(k+" needs a single-subject sheet, separate from storyboards")
             if card.get("approved") is not True: pending.append(k)
             region=c.get("region",[])
             if region and (len(region)!=4 or not (0<=region[0]<region[2]<=1 and 0<=region[1]<region[3]<=1)):
                 raise ValueError(k+" invalid region")
-            key=(ref,tuple(region))
-            if any(a==ref and (not b or not region) and v!=k for (a,b),v in used.items()) or used.setdefault(key,k)!=k:
-                raise ValueError("ambiguous shared sheet")
             target=next(t for t in card["subjects"] if t["id"]==k and t.get("region",[])==region)
             if target.get("neutral") and target.get("state"): raise ValueError("neutral sheet must not prescribe a load")
             if not target.get("neutral") and target.get("state")!=list(pair):
@@ -89,9 +87,63 @@ def cast_check(pk, root, d, prompt):
 
     if pending: raise ValueError("unapproved: "+", ".join(sorted(set(pending))))
 
+def separate_inputs(pk, motion):
+    """Compare selected storyboard frames with independently attached images."""
+    import motion_map
+    shots = pk.get("shots", [])
+    if not shots or not motion:
+        raise ValueError("missing shot or motion data")
+    starts = [s["from_f"] for s in shots]
+    if starts != [motion["start"], *sorted(motion_map.find_cuts(motion))]:
+        raise ValueError("shot order does not match the guide")
+    required = set()
+    for shot, stop in zip(shots, starts[1:] + [motion["end"] + 1]):
+        start = shot["from_f"]
+        frames = shot.get("board_frames")
+        if "board_frames" not in shot and len(shots) == 1:
+            frames = sorted({start, stop - 1})
+        if (not isinstance(frames, list) or not frames or
+            any(type(n) is not int or not start <= n < stop for n in frames)
+            or frames != sorted(set(frames))):
+            raise ValueError(f"missing or invalid board_frames at {start}")
+        required.update(frames)
+
+    hashes, media, attached = set(), set(), set()
+    slot = 0
+    for f in pk["files"]:
+        if f["role"] not in ("image", "start_image", "end_image"):
+            continue
+        if f["role"] == "image":
+            slot += 1
+            if str(f.get("tag", "")).lower() != f"@image{slot}":
+                raise ValueError(f"expected @Image{slot} in image order")
+        sha = f["sha256"]
+        if not sha or sha in hashes:
+            raise ValueError("missing or repeated image hash")
+        hashes.add(sha)
+        if "media_id" in f:
+            mid = f["media_id"]
+            if not isinstance(mid, str) or not mid.strip() or mid.strip() in media:
+                raise ValueError("missing or repeated image media_id")
+            media.add(mid.strip())
+        if f.get("frame") is None and f.get("guide_frame") is None and not f.get("anchor") and "also_frames" not in f:
+            if len({s.get("id") for s in f.get("subjects", [])}) > 1:
+                raise ValueError("multi-person review sheets are not model inputs")
+            continue
+        if type(f.get("guide_frame")) is not int or not isinstance(f.get("also_frames", []), list):
+            raise ValueError("storyboard needs a guide frame and valid frame list")
+        for n in [f.get("frame"), *f.get("also_frames", [])]:
+            if type(n) is not int or n in attached:
+                raise ValueError(f"missing or duplicate storyboard frame {n}")
+            attached.add(n)
+    if required != attached:
+        raise ValueError(f"storyboard missing {sorted(required-attached)}, extra {sorted(attached-required)}")
+
+
 def strict(pk,folder,d,prompt,row):
     root=(folder/pk["episode"]).resolve()
-    for name, check in (("active lock",lambda:lock_check(pk,root,d)),("cast",lambda:cast_check(pk,root,d,prompt))):
+    for name, check in (("active lock",lambda:lock_check(pk,root,d)),("cast",lambda:cast_check(pk,root,d,prompt)),
+                        ("separate images",lambda:separate_inputs(pk,d))):
         try: check()
         except (OSError,KeyError,TypeError,IndexError,StopIteration,ValueError) as e:
             row(name,"FAIL",str(e) or "missing evidence")
